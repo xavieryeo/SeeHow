@@ -4,22 +4,28 @@ The desktop app shows a React welcome screen inside a native Tauri window. React
 
 ## Set up on Ubuntu
 
-Run the commands from the repository root on an x86-64 Ubuntu machine.
-Install Node.js, pnpm, Rust and build tools/libraries.
+Run the commands from the repository root on an x86-64 Ubuntu machine. Install the native build tools and libraries first.
 
 ```sh
 sudo apt-get update
-
-sudo apt-get install nodejs curl wget file
-sudo apt-get install -y build-essential pkg-config libwebkit2gtk-4.1-dev \
+sudo apt-get install -y curl wget file build-essential pkg-config libwebkit2gtk-4.1-dev \
   libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-corepack enable pnpm
 ```
 
-Activate the project toolchains and install the JavaScript dependencies. Corepack selects the pnpm version pinned in `package.json`.
+Install Rust with rustup, then load Cargo into the current shell. Running `rustc` from the repository root selects the toolchain pinned in `rust-toolchain.toml`.
 
 ```sh
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+. "$HOME/.cargo/env"
+rustc --version
+```
+
+Install and load nvm in your shell, then run the commands below. nvm reads the Node.js version from `.nvmrc`, and Corepack selects the pnpm version pinned in `package.json`. [nvm installation instructions](https://github.com/nvm-sh/nvm#installing-and-updating)
+
+```sh
+nvm install
+nvm use
+corepack enable pnpm
 pnpm install --frozen-lockfile
 ```
 
@@ -32,7 +38,7 @@ pnpm install --frozen-lockfile
 pnpm run check
 pnpm run build
 cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
-cargo clippy --manifest-path src-tauri/Cargo.toml --locked--all-targets -- -D warnings
+cargo clippy --manifest-path src-tauri/Cargo.toml --locked --all-targets -- -D warnings
 cargo test --manifest-path src-tauri/Cargo.toml --locked
 pnpm run desktop:dev
 pnpm run desktop:build
