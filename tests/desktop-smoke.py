@@ -38,15 +38,22 @@ def check_window(driver):
 
     control("Maximize")
     wid = wait.until(lambda _: window_id())
+    # A double-click should maximize without starting a move.
+    command("xdotool", "mousemove", "--window", wid, "250", "18", "click", "--repeat", "2", "1")
+    control("Restore").click()
+    control("Maximize")
     # Drag the actual title area with the system pointer, then resize from the WM.
     x, y, width, height = geometry(wid)
     center = driver.find_element(By.CSS_SELECTOR, ".window-title").rect
     command("xdotool", "mousemove", "--window", wid, str(int(center["x"] + center["width"]/2)),
             str(int(center["y"] + center["height"]/2)), "mousedown", "1", "sleep", "0.3",
-            "mousemove_relative", "--", "45", "30", "mouseup", "1")
+            "mousemove_relative", "--", "8", "3", "sleep", "0.3",
+            "mousemove_relative", "--", "45", "30", "sleep", "0.1", "mouseup", "1")
     wait.until(lambda _: geometry(wid)[:2] != (x, y), "Title drag did not move the window")
     command("wmctrl", "-ir", wid, "-e", "0,-1,-1,540,440")
     wait.until(lambda _: geometry(wid)[2:] == (540, 440), "Window did not resize")
+    wait.until(lambda d: d.execute_script("return [innerWidth, innerHeight]") == [540, 440],
+               "WebKit did not lay out the resized window")
     control("Maximize").click()
     control("Restore")
     wait.until(lambda _: "MAXIMIZED_VERT" in command("xprop", "-id", wid, "_NET_WM_STATE"))
@@ -61,6 +68,9 @@ def check_window(driver):
     command("wmctrl", "-ia", wid)
     wait.until(lambda _: "Normal" in command("xprop", "-id", wid, "WM_STATE"))
     command("wmctrl", "-ir", wid, "-e", f"0,-1,-1,{width},{height}")
+
+    wait.until(lambda d: d.execute_script("return [innerWidth, innerHeight]") == [width, height],
+               "WebKit did not return to its original size")
 
     # A real, read-only Tauri operation outside the capability must be rejected.
     rejection = driver.execute_async_script("""

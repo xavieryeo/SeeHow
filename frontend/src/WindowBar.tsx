@@ -19,6 +19,7 @@ export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
   const menuButton = useRef<HTMLElement>(null);
   const about = useRef<HTMLDialogElement>(null);
   const closing = useRef(false);
+  const dragOrigin = useRef<{ x: number; y: number } | null>(null);
 
   const request = useRef(0);
   const syncState = useCallback(async () => {
@@ -189,12 +190,25 @@ export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
         </details>
         <span
           className="window-title"
-          onMouseDown={(e) => {
-            if (!custom || e.button !== 0) return;
-            e.preventDefault();
-            void run(() =>
-              e.detail === 2 ? toggleSize() : desktop.startDragging(),
-            );
+          onPointerDown={(e) => {
+            if (!custom || e.button !== 0 || !e.isPrimary) return;
+            dragOrigin.current = { x: e.clientX, y: e.clientY };
+            e.currentTarget.setPointerCapture(e.pointerId);
+          }}
+          onPointerMove={(e) => {
+            const start = dragOrigin.current;
+            if (!start || !e.isPrimary || e.buttons !== 1) return;
+            if (Math.hypot(e.clientX - start.x, e.clientY - start.y) < 4)
+              return;
+            dragOrigin.current = null;
+            e.currentTarget.releasePointerCapture(e.pointerId);
+            void run(() => desktop.startDragging());
+          }}
+          onLostPointerCapture={() => {
+            dragOrigin.current = null;
+          }}
+          onDoubleClick={() => {
+            if (custom) void run(toggleSize);
           }}
         >
           lets-see
