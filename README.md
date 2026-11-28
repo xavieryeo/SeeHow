@@ -2,9 +2,9 @@
 
 The desktop app shows a React welcome screen inside a native Tauri window. React code lives in `frontend/src/`, React tests in `frontend/tests/`, and the native host in `src-tauri/`. The top-level `tests/` directory holds checks that read the desktop project or launch the built app.
 
-## Set up on Ubuntu
+## Set up on Ubuntu 26.04 LTS
 
-Run the commands from the repository root on an x86-64 Ubuntu machine. Install the native build tools and libraries first.
+Ubuntu 26.04 LTS (x86-64) is the project’s only target platform for development, builds, testing and packaging. Run these commands from the repository root on that platform. [Platform decision](docs/architecture/adr/ADR-014-platform-support.md)
 
 ```sh
 sudo apt-get update
@@ -29,7 +29,7 @@ corepack enable pnpm
 pnpm install --frozen-lockfile
 ```
 
-To run the desktop smoke test, also install the WebKit driver and virtual display tools. The command below is for Ubuntu 26.04 (the CI runner). On Ubuntu 24.04, use `webkit2gtk-driver` in place of `webkitgtk-webdriver`.
+To run the desktop smoke test, install the same WebKit driver and virtual display tools used by CI.
 
 ```sh
 sudo apt-get install -y webkitgtk-webdriver python3-selenium xvfb xauth dbus-daemon

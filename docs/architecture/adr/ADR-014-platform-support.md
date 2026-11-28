@@ -1,23 +1,21 @@
-# ADR-014 — Initial Linux platform scope
+# ADR-014 — Ubuntu 26.04 LTS (x86-64) platform scope
 
-- **Status:** Scope direction recorded; implementation and verification pending
+- **Status:** Platform selected. Component verification is tracked separately.
 - **Issue:** [#168](https://github.com/xavieryeo/lets-see/issues/168)
 - **Related:** [ADR-001](ADR-001-desktop-shell.md), [DEV-001 #223](https://github.com/xavieryeo/lets-see/issues/223), [DEV-007 #229](https://github.com/xavieryeo/lets-see/issues/229)
 
 ## Decision and rationale
 
-Linux is the only initial desktop, runtime and secure-execution engineering target. Use Ubuntu 24.04 x86-64 and WebKitGTK as the initial native desktop build and verification environment. This supersedes the previous dual-platform desktop proposal and reduces the build, packaging and validation burden during the learning curriculum.
+Ubuntu 26.04 LTS (x86-64) is the project's only target platform. Use it for desktop and headless development, builds, CI, interactive verification, packaging, benchmarks and execution-security engineering. A single release keeps system dependencies, WebKitGTK behavior and test results comparable. The GitHub Actions runner is `ubuntu-26.04`.
 
-| Concern | Initial target |
+| Component | Verification on Ubuntu 26.04 LTS (x86-64) |
 | --- | --- |
-| Desktop UI and Tauri host | Linux x86-64 |
-| Native CI and interactive verification | Ubuntu 24.04 |
-| Desktop IPC, CSP and supply-chain assurance | Required |
-| Headless runtime | Linux, subject to runtime design |
-| Independent trusted execution broker, nono and OS isolation | Linux, subject to applicable security gates |
-| Other operating systems | Out of scope; no compatibility or support commitment |
+| Desktop UI and Tauri host | Build with WebKitGTK and exercise the packaged window and controls. |
+| Headless runtime | Run the applicable lifecycle and integration tests. |
+| Desktop IPC and privileged operations | Check CSP, capability permissions and dependency provenance. |
+| Independent execution broker and isolation backends | Verify enforcement and failure behavior for each backend before claiming a guarantee. |
 
-These are targets, not evidence of a working application or verified security guarantees. Desktop build success does not establish agent isolation.
+Test records should identify the environment actually used. A past run on another distribution or Ubuntu release is historical evidence. Adding a target requires a new platform decision.
 
 ## Security and fail-closed behavior
 
@@ -25,10 +23,10 @@ Desktop IPC minimization, content security policy, input validation and dependen
 
 ## Alternatives
 
-- Linux only (selected): one native build environment and a single initial platform for OS-enforced isolation.
+- Ubuntu 26.04 LTS (x86-64) gives the project one native build environment and one platform for validating isolation.
 - Dual-platform desktop with Linux-only enforcement: preserves more desktop portability but adds CI and validation effort that is not needed now.
 - Full multi-platform security parity: increases platform-specific implementation and verification substantially.
 
 ## Verification and follow-up
 
-DEV-001 verifies the Linux native desktop build, lockfiles and interactive smoke checks. DEV-007 covers Linux installer packaging and measured compatibility. Do not add native builds, platform-specific code or packaging for other operating systems without a new scope decision. Retain framework-neutral runtime boundaries and avoid needless Linux coupling in the frontend. ADR-001 remains provisional; #168 remains open for validation evidence.
+DEV-001 tracks the native desktop build, lockfiles and interactive smoke checks. DEV-007 tracks installer packaging and measured compatibility on Ubuntu 26.04 LTS (x86-64). Retain framework-neutral runtime boundaries. ADR-001 remains provisional, and #168 tracks validation evidence.
