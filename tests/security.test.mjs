@@ -14,7 +14,7 @@ const host = readFileSync(
   "utf8",
 );
 
-test("only the local Linux main window has the six title-bar permissions", () => {
+test("only the local Linux main window has the five title-bar permissions", () => {
   // The page should have no global Tauri API. Only the main window should be
   // listed, with an exact permission list and local content only.
   assert.equal(config.app.withGlobalTauri, false);
@@ -26,7 +26,6 @@ test("only the local Linux main window has the six title-bar permissions", () =>
       platforms: ["linux"],
       permissions: [
         "core:window:allow-is-maximized",
-        "core:window:allow-set-decorations",
         "core:window:allow-start-dragging",
         "core:window:allow-toggle-maximize",
         "core:window:allow-minimize",

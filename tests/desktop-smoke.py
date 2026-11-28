@@ -52,13 +52,6 @@ def check_window(driver, seat, process):
     def viewport():
         return driver.execute_script("return [innerWidth, innerHeight]")
 
-    def switch_bar(label):
-        keys(68)  # F10
-        wait.until(lambda d: d.switch_to.active_element.text == "About lets-see")
-        keys(15)  # Tab
-        wait.until(lambda d: d.switch_to.active_element.text == label)
-        keys(28)  # Enter
-
     wait.until(lambda d: d.execute_script("return document.hasFocus()"), "Wayland keyboard focus")
     control("Maximize")
     title = driver.find_element(By.CSS_SELECTOR, ".window-title")
@@ -67,12 +60,6 @@ def check_window(driver, seat, process):
     control("Maximize").click()
     control("Restore")
     wait.until(lambda _: viewport() == MONITOR, "Mutter did not maximize the window")
-    switch_bar("Use system title bar")
-    wait.until(conditions.invisibility_of_element_located((By.CSS_SELECTOR, ".window-buttons")))
-    wait.until(lambda _: viewport()[1] < MONITOR[1], "GTK did not allocate space for its title bar")
-    switch_bar("Use custom title bar")
-    control("Restore")
-    wait.until(lambda _: viewport() == MONITOR, "GTK did not remove the system title bar")
 
     # The maximized, undecorated client fills the virtual output. Move the
     # compositor pointer to a known corner before targeting the title in CSS pixels.
@@ -107,6 +94,10 @@ def check_window(driver, seat, process):
 
     keys(68)
     wait.until(lambda d: d.switch_to.active_element.text == "About lets-see")
+    keys(15)  # Tab goes straight from About to Quit.
+    wait.until(lambda d: d.switch_to.active_element.get_attribute("aria-keyshortcuts") == "Control+Q")
+    keys(42, 15)  # Shift+Tab
+    wait.until(lambda d: d.switch_to.active_element.text == "About lets-see")
     keys(28)
     wait.until(conditions.visibility_of_element_located((By.CSS_SELECTOR, "dialog[open]")))
     keys(1)  # Escape
@@ -114,7 +105,7 @@ def check_window(driver, seat, process):
 
     rejection = driver.execute_async_script("""
       const done = arguments[arguments.length - 1];
-      window.__TAURI_INTERNALS__.invoke("plugin:window|is_always_on_top", {label: "main"})
+      window.__TAURI_INTERNALS__.invoke("plugin:window|set_decorations", {label: "main", value: true})
         .then(() => done("allowed"), e => done(String(e)));
     """)
     assert "not allowed" in rejection.lower() or "denied" in rejection.lower(), rejection

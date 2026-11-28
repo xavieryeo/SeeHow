@@ -5,9 +5,6 @@ import { WindowBar } from "../src/WindowBar";
 
 const desktop = {
   isMaximized: vi.fn(async () => false),
-  setDecorations: vi
-    .fn<(decorated: boolean) => Promise<void>>()
-    .mockResolvedValue(undefined),
   startDragging: vi.fn(async () => {}),
   toggleMaximize: vi.fn(async () => {}),
   minimize: vi.fn(async () => {}),
@@ -36,14 +33,6 @@ function button(label: string) {
   );
   if (!el) throw new Error(`Missing ${label} button`);
   return el;
-}
-function menuAction(label: string) {
-  const action = [...host.querySelectorAll(".menu-items button")].find(
-    (el) => el.textContent === label,
-  );
-  if (!(action instanceof HTMLButtonElement))
-    throw new Error(`Missing ${label} action`);
-  return action;
 }
 async function key(key: string, options: KeyboardEventInit = {}) {
   await act(() => {
@@ -107,36 +96,24 @@ it("moves keyboard focus into and out of the menu and ignores held shortcuts", a
   await key("q", { ctrlKey: true, altKey: true });
   expect(desktop.close).toHaveBeenCalledTimes(1);
 });
-it("keeps system decorations if initialization is denied", async () => {
-  desktop.isMaximized.mockRejectedValue(new Error("denied"));
+it("keeps the custom controls usable when the initial state query fails", async () => {
+  desktop.isMaximized.mockRejectedValueOnce(new Error("denied"));
   await render();
-  expect(desktop.setDecorations).not.toHaveBeenCalled();
-  expect(host.querySelector(".window-buttons")).toBeNull();
   expect(host.querySelector('[role="alert"]')?.textContent).toContain(
-    "system title bar",
+    "Window state unavailable",
   );
+  await act(() => button("Minimize").click());
+  expect(desktop.minimize).toHaveBeenCalledTimes(1);
+  await act(() => button("Close window").click());
+  expect(desktop.close).toHaveBeenCalledTimes(1);
 });
-it("reports a rejected command and can switch back to native controls", async () => {
+
+it("reports a rejected window action and keeps the custom controls", async () => {
   desktop.minimize.mockRejectedValue(new Error("denied"));
   await render();
   await act(() => button("Minimize").click());
   expect(host.querySelector('[role="alert"]')?.textContent).toContain(
-    "unavailable",
+    "Window action unavailable",
   );
-  await act(() => menuAction("Use system title bar").click());
-  expect(desktop.setDecorations).toHaveBeenLastCalledWith(true);
-  expect(host.querySelector(".window-buttons")).toBeNull();
-
-  desktop.setDecorations.mockRejectedValueOnce(new Error("denied"));
-  await act(() => menuAction("Use custom title bar").click());
-  expect(host.querySelector(".window-buttons")).toBeNull();
-  expect(host.querySelector('[role="alert"]')?.textContent).toContain(
-    "unavailable",
-  );
-
-  desktop.isMaximized.mockResolvedValue(true);
-  await act(() => menuAction("Use custom title bar").click());
-  expect(desktop.setDecorations).toHaveBeenLastCalledWith(false);
-  expect(button("Restore")).toBeTruthy();
-  expect(menuAction("Use system title bar").disabled).toBe(false);
+  expect(button("Maximize")).toBeTruthy();
 });

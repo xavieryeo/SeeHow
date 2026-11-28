@@ -3,18 +3,10 @@ import type { Window as TauriWindow } from "@tauri-apps/api/window";
 
 type DesktopWindow = Pick<
   TauriWindow,
-  | "isMaximized"
-  | "setDecorations"
-  | "startDragging"
-  | "toggleMaximize"
-  | "minimize"
-  | "close"
+  "isMaximized" | "startDragging" | "toggleMaximize" | "minimize" | "close"
 >;
 
 export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
-  const [titleBar, setTitleBar] = useState<"system" | "custom" | null>(null);
-  const [switchingTitleBar, setSwitchingTitleBar] = useState(false);
-  const custom = titleBar === "custom";
   const [maximized, setMaximized] = useState(false);
   const [message, setMessage] = useState("");
   const menu = useRef<HTMLDetailsElement>(null);
@@ -30,39 +22,20 @@ export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
       const value = await desktop.isMaximized();
       if (current === request.current) setMaximized(value);
     } catch {
-      if (current === request.current)
-        setMessage(
-          "Window state unavailable. Use the system title bar from the application menu.",
-        );
+      if (current === request.current) setMessage("Window state unavailable.");
     }
   }, [desktop]);
 
   useEffect(() => {
-    let active = true;
-    async function enableTitleBar() {
-      try {
-        const value = await desktop.isMaximized();
-        if (!active) return;
-        setMaximized(value);
-        await desktop.setDecorations(false);
-        if (active) {
-          setTitleBar("custom");
-          void syncState();
-        }
-      } catch {
-        if (active) setMessage("Using the system title bar.");
-      }
-    }
-    void enableTitleBar();
+    void syncState();
     window.addEventListener("resize", syncState);
     window.addEventListener("focus", syncState);
     return () => {
-      active = false;
       ++request.current;
       window.removeEventListener("resize", syncState);
       window.removeEventListener("focus", syncState);
     };
-  }, [desktop, syncState]);
+  }, [syncState]);
 
   async function toggleSize() {
     await desktop.toggleMaximize();
@@ -81,9 +54,7 @@ export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
       setMessage("");
       await action();
     } catch {
-      setMessage(
-        "Window action unavailable. Use your desktop’s window controls.",
-      );
+      setMessage("Window action unavailable.");
     }
   }
 
@@ -166,22 +137,6 @@ export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
             >
               About lets-see
             </button>
-            {titleBar !== null && (
-              <button
-                disabled={switchingTitleBar}
-                onClick={() => {
-                  dismissMenu();
-                  setSwitchingTitleBar(true);
-                  void run(async () => {
-                    await desktop.setDecorations(custom);
-                    setTitleBar(custom ? "system" : "custom");
-                    if (!custom) await syncState();
-                  }).finally(() => setSwitchingTitleBar(false));
-                }}
-              >
-                {custom ? "Use system title bar" : "Use custom title bar"}
-              </button>
-            )}
             <button
               aria-keyshortcuts="Control+Q"
               onClick={() => {
@@ -196,7 +151,7 @@ export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
         <span
           className="window-title"
           onMouseDown={(e) => {
-            if (!custom || e.button !== 0) return;
+            if (e.button !== 0) return;
             // The window manager takes the mouse grab once dragging begins.
             // Leave DOM pointer capture off so WebKit can target the next click.
             e.preventDefault();
@@ -216,37 +171,33 @@ export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
           onMouseLeave={() => {
             dragOrigin.current = null;
           }}
-          onDoubleClick={() => {
-            if (custom) void run(toggleSize);
-          }}
+          onDoubleClick={() => void run(toggleSize)}
         >
           lets-see
         </span>
-        {custom && (
-          <div className="window-buttons">
-            <button
-              aria-label="Minimize"
-              title="Minimize"
-              onClick={() => void run(() => desktop.minimize())}
-            >
-              −
-            </button>
-            <button
-              aria-label={maximized ? "Restore" : "Maximize"}
-              title={maximized ? "Restore" : "Maximize"}
-              onClick={() => void run(toggleSize)}
-            >
-              {maximized ? "❐" : "□"}
-            </button>
-            <button
-              aria-label="Close window"
-              title="Close window"
-              onClick={() => void run(quit)}
-            >
-              ×
-            </button>
-          </div>
-        )}
+        <div className="window-buttons">
+          <button
+            aria-label="Minimize"
+            title="Minimize"
+            onClick={() => void run(() => desktop.minimize())}
+          >
+            −
+          </button>
+          <button
+            aria-label={maximized ? "Restore" : "Maximize"}
+            title={maximized ? "Restore" : "Maximize"}
+            onClick={() => void run(toggleSize)}
+          >
+            {maximized ? "❐" : "□"}
+          </button>
+          <button
+            aria-label="Close window"
+            title="Close window"
+            onClick={() => void run(quit)}
+          >
+            ×
+          </button>
+        </div>
       </header>
       {message && (
         <p className="window-message" role="alert">

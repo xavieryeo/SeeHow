@@ -19,7 +19,7 @@
         "height": 620,
         "minWidth": 420,
         "minHeight": 380,
-        "decorations": true,
+        "decorations": false,
         "resizable": true
       }
     ],
@@ -34,7 +34,6 @@
           "platforms": ["linux"],
           "permissions": [
             "core:window:allow-is-maximized",
-            "core:window:allow-set-decorations",
             "core:window:allow-start-dragging",
             "core:window:allow-toggle-maximize",
             "core:window:allow-minimize",

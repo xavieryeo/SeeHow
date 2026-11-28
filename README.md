@@ -42,11 +42,11 @@ sudo apt-get install -y webkitgtk-webdriver python3-selenium python3-dbus procps
 
 ## Window controls on Wayland
 
-Drag the title in the center of the bar to move the window. Double-click it or use the square button to maximize or restore. The adjacent buttons minimize and close. Choose **Menu → Use system title bar** to show your desktop’s controls. To switch back in the same session, choose **Menu → Use custom title bar**. The window starts with the system frame and keeps it if custom controls cannot initialize. Browser preview uses the browser’s own window controls.
+The desktop app always uses its custom title bar. Drag the title in the center to move the window. Double-click it or use the square button to maximize or restore. The adjacent buttons minimize and close. The Menu contains About and Quit. Browser preview uses the browser’s own window controls.
 
 Press **F10** to open the application menu, **Tab** to move between actions, **Enter** to activate one, and **Escape** to dismiss the menu or About dialog. **Ctrl+Q** closes the single window. The About dialog returns keyboard focus to Menu.
 
-The local main window can query maximization, toggle it, start dragging, minimize, close, and switch decorations. The UI re-reads maximization when the viewport resizes or regains focus. The application registers no custom Rust commands. The production content policy permits connections to the local Tauri IPC endpoint.
+The local main window can query maximization, toggle it, start dragging, minimize and close. The UI re-reads maximization when the viewport resizes or regains focus. The application registers no custom Rust commands. The production content policy permits connections to the local Tauri IPC endpoint.
 
 ## Run the tests
 
@@ -69,7 +69,7 @@ cargo clippy --manifest-path src-tauri/Cargo.toml --locked --all-targets -- -D w
 cargo test --locked --manifest-path src-tauri/Cargo.toml
 ```
 
-**3. Test the built app.** Compile the release executable using the frontend assets from step 1. The smoke test starts a private Mutter Wayland session with XWayland disabled. It checks title-bar switching in both directions, drag and double-click, resizing, maximize/restore, minimize/reactivate, keyboard navigation and close. It also checks the startup error for an unavailable Wayland display, rejection of an ungranted window query, and the welcome button. It saves `desktop-smoke.png` in the repository root.
+**3. Test the built app.** Compile the release executable using the frontend assets from step 1. The smoke test starts a private Mutter Wayland session with XWayland disabled. It checks the custom title bar, drag and double-click, resizing, maximize/restore, minimize/reactivate, keyboard navigation and close. It also checks the startup error for an unavailable Wayland display, rejection of a request to enable system decorations, and the welcome button. It saves `desktop-smoke.png` in the repository root.
 
 ```sh
 cargo build --locked --release --features tauri/custom-protocol --manifest-path src-tauri/Cargo.toml
