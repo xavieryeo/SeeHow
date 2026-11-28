@@ -1,0 +1,12 @@
+node_modules/
+/dist/
+/frontend/dist/
+/coverage/
+/frontend/coverage/
+/src-tauri/target/
+/src-tauri/gen/schemas/
+*.local
+.env
+.env.*
+!.env.example
+*.log

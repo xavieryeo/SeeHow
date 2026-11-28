@@ -1,0 +1,40 @@
+{
+  "name": "lets-see",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": "24.22.3"
+  },
+  "scripts": {
+    "dev": "vite frontend",
+    "build": "pnpm run typecheck && vite build frontend",
+    "typecheck": "tsc --project frontend",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write frontend/src frontend/tests frontend/index.html frontend/vite.config.ts eslint.config.mjs tests package.json frontend/tsconfig.json src-tauri/tauri.conf.json",
+    "format:check": "prettier --check frontend/src frontend/tests frontend/index.html frontend/vite.config.ts eslint.config.mjs tests package.json frontend/tsconfig.json src-tauri/tauri.conf.json",
+    "test": "vitest run --root frontend && node --test tests/security.test.mjs",
+    "check": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run test",
+    "tauri": "tauri",
+    "desktop:dev": "tauri dev",
+    "desktop:build": "tauri build --no-bundle"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tauri-apps/cli": "2.12.6",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "eslint": "10.15.0",
+    "jsdom": "28.1.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.72.1",
+    "vite": "7.3.8",
+    "vitest": "4.1.0"
+  }
+}
