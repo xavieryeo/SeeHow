@@ -29,20 +29,16 @@ corepack enable pnpm
 pnpm install --frozen-lockfile
 ```
 
-## Development and build commands
-
-Run these commands from the repository root on Linux.
+To run the desktop smoke test, also install the WebKit driver and virtual display tools. The command below is for Ubuntu 26.04 (the CI runner). On Ubuntu 24.04, use `webkit2gtk-driver` in place of `webkitgtk-webdriver`.
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm run check
-pnpm run build
-cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
-cargo clippy --manifest-path src-tauri/Cargo.toml --locked --all-targets -- -D warnings
-cargo test --manifest-path src-tauri/Cargo.toml --locked
-pnpm run desktop:dev
-pnpm run desktop:build
+sudo apt-get install -y webkitgtk-webdriver python3-selenium xvfb xauth dbus-daemon
 ```
+
+## Develop and build
+
+- To work on the app, run `pnpm run desktop:dev` from a graphical desktop session. It opens the native window and reloads the frontend as you edit.
+- To build a release executable, run `pnpm run desktop:build`. It builds the frontend and writes the desktop executable to `src-tauri/target/release/lets-see`.
 
 ## What the seven tests check
 
@@ -60,26 +56,26 @@ Tests 1 and 2 render React in a simulated browser. Test 7 repeats the interactio
 
 ## Run the tests
 
-After installing the JavaScript dependencies, run the two React tests and three security checks together.
+After setup, run these steps in order from the repository root to reproduce the CI checks.
+
+**1. Check the frontend and security settings.** The first two commands check formatting and lint. `pnpm test` runs the two React tests and three security checks. The build then type-checks the frontend and produces the assets used by both desktop steps below.
 
 ```sh
+pnpm run format:check
+pnpm run lint
 pnpm test
+pnpm run build
 ```
 
-For the Rust window test, build the frontend assets that Tauri reads, then run Cargo.
+**2. Check the native host.** Check Rust formatting, run Clippy, and run the window configuration test.
 
 ```sh
-pnpm run build
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml --locked --all-targets -- -D warnings
 cargo test --locked --manifest-path src-tauri/Cargo.toml
 ```
 
-For the desktop smoke test, install the WebKit driver and virtual display tools once. On Ubuntu 26.04 (the CI runner), use the command below. On Ubuntu 24.04, use `webkit2gtk-driver` in place of `webkitgtk-webdriver`.
-
-```sh
-sudo apt-get install -y webkitgtk-webdriver python3-selenium xvfb xauth dbus-daemon
-```
-
-After the frontend build, compile the release executable and run the smoke test under a virtual display.
+**3. Test the built app.** Compile the release executable using the frontend assets from step 1. The smoke test launches it under a virtual display, clicks and resets the button, and saves `desktop-smoke.png`.
 
 ```sh
 cargo build --locked --release --features tauri/custom-protocol --manifest-path src-tauri/Cargo.toml
