@@ -1,5 +1,7 @@
 """Check the bundled WebKitGTK application under an X11 window manager."""
+import shlex
 import subprocess
+import tempfile
 from pathlib import Path
 
 from selenium import webdriver
@@ -119,7 +121,7 @@ def check_window(driver):
     wait.until(lambda _: wid not in window_ids(), "Close left the native window open")
 
 
-def main():
+def test_bundled_app():
     app = Path("src-tauri/target/release/lets-see").resolve(strict=True)
     options = ArgOptions()
     options.set_capability("webkitgtk:browserOptions", {"binary": str(app)})
@@ -131,10 +133,24 @@ def main():
                 check_window(driver)
             except Exception:
                 print("X11 clients at failure:", command("wmctrl", "-lpG"), flush=True)
+                print(command("xwininfo", "-root", "-tree"), flush=True)
                 raise
     finally:
         service.stop()
 
 
 if __name__ == "__main__":
-    main()
+    # Openbox signals when startup and initial client management are complete.
+    # Starting WebKit concurrently can race the first map of the GTK window.
+    with tempfile.TemporaryDirectory() as temp:
+        ready = Path(temp, "openbox-ready")
+        with subprocess.Popen(["openbox", "--sm-disable", "--startup",
+                               "touch " + shlex.quote(str(ready))]) as wm:
+            try:
+                WebDriverWait(wm, 15).until(lambda p: ready.exists() or p.poll() is not None,
+                                            "Openbox did not finish startup")
+                if wm.poll() is not None:
+                    raise RuntimeError("Openbox exited during startup")
+                test_bundled_app()
+            finally:
+                wm.terminate()
