@@ -101,11 +101,23 @@ footer {
   color: #9baac0;
 }
 
+.desktop-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+/* Keep the WebKitGTK overlay scrollbar below the window controls. */
+.desktop-shell .window-content {
+  flex: 1;
+  overflow: auto;
+}
+
 .window-bar {
+  flex: none;
   display: flex;
   align-items: stretch;
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 1;
   background: #1a202b;
   border-bottom: 1px solid #364253;
