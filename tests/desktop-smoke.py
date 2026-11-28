@@ -14,11 +14,10 @@ def command(*args):
     return subprocess.check_output(args, text=True).strip()
 
 
-def window_id():
-    for line in command("wmctrl", "-l").splitlines():
-        if line.split(maxsplit=3)[-1] == "lets-see":
-            return line.split()[0]
-    return None
+def window_ids():
+    # The test starts one app on a dedicated Xvfb display. Window titles can
+    # vary by WebKitGTK version and by the automation session.
+    return [line.split()[0] for line in command("wmctrl", "-l").splitlines()]
 
 
 def geometry(wid):
@@ -37,16 +36,33 @@ def check_window(driver):
         ))
 
     control("Maximize")
-    wid = wait.until(lambda _: window_id())
+    clients = wait.until(lambda _: window_ids(), "Openbox did not list the application window")
+    assert len(clients) == 1, command("wmctrl", "-lpG")
+    wid = clients[0]
+
+    def pointer_at(element):
+        # WebDriver's element coordinates can lag GTK during a native resize.
+        # Use the live layout and send real pointer events through X11.
+        x, y = driver.execute_script("""
+          const r = arguments[0].getBoundingClientRect();
+          return [Math.floor(r.x + r.width / 2), Math.floor(r.y + r.height / 2)];
+        """, element)
+        command("xdotool", "mousemove", "--window", wid, str(x), str(y))
+
+    def click_control(label):
+        pointer_at(control(label))
+        command("xdotool", "click", "1")
+
     # A double-click should maximize without starting a move.
-    command("xdotool", "mousemove", "--window", wid, "250", "18", "click", "--repeat", "2", "1")
-    control("Restore").click()
+    title = driver.find_element(By.CSS_SELECTOR, ".window-title")
+    pointer_at(title)
+    command("xdotool", "click", "--repeat", "2", "1")
+    click_control("Restore")
     control("Maximize")
     # Drag the actual title area with the system pointer, then resize from the WM.
     x, y, width, height = geometry(wid)
-    center = driver.find_element(By.CSS_SELECTOR, ".window-title").rect
-    command("xdotool", "mousemove", "--window", wid, str(int(center["x"] + center["width"]/2)),
-            str(int(center["y"] + center["height"]/2)), "mousedown", "1", "sleep", "0.3",
+    pointer_at(title)
+    command("xdotool", "mousedown", "1", "sleep", "0.3",
             "mousemove_relative", "--", "8", "3", "sleep", "0.3",
             "mousemove_relative", "--", "45", "30", "sleep", "0.1", "mouseup", "1")
     wait.until(lambda _: geometry(wid)[:2] != (x, y), "Title drag did not move the window")
@@ -54,16 +70,16 @@ def check_window(driver):
     wait.until(lambda _: geometry(wid)[2:] == (540, 440), "Window did not resize")
     wait.until(lambda d: d.execute_script("return [innerWidth, innerHeight]") == [540, 440],
                "WebKit did not lay out the resized window")
-    control("Maximize").click()
+    click_control("Maximize")
     control("Restore")
     wait.until(lambda _: "MAXIMIZED_VERT" in command("xprop", "-id", wid, "_NET_WM_STATE"))
     # Change state externally and confirm the accessible control follows it.
     command("wmctrl", "-ir", wid, "-b", "remove,maximized_vert,maximized_horz")
     control("Maximize")
     command("wmctrl", "-ir", wid, "-b", "add,maximized_vert,maximized_horz")
-    control("Restore").click()
+    click_control("Restore")
     control("Maximize")
-    control("Minimize").click()
+    click_control("Minimize")
     wait.until(lambda _: "Iconic" in command("xprop", "-id", wid, "WM_STATE"))
     command("wmctrl", "-ia", wid)
     wait.until(lambda _: "Normal" in command("xprop", "-id", wid, "WM_STATE"))
@@ -97,10 +113,8 @@ def check_window(driver):
     wait.until(conditions.text_to_be_present_in_element(status, "Ready to test."))
 
     # Send the final click from X11; the webview goes away during this action.
-    close = control("Close window").rect
-    command("xdotool", "mousemove", "--window", wid, str(int(close["x"] + close["width"]/2)),
-            str(int(close["y"] + close["height"]/2)), "click", "1")
-    wait.until(lambda _: window_id() is None, "Close left the native window open")
+    click_control("Close window")
+    wait.until(lambda _: wid not in window_ids(), "Close left the native window open")
 
 
 def main():
@@ -111,7 +125,11 @@ def main():
     service.start()
     try:
         with webdriver.Remote(command_executor=service.service_url, options=options) as driver:
-            check_window(driver)
+            try:
+                check_window(driver)
+            except Exception:
+                print("X11 clients at failure:", command("wmctrl", "-lpG"), flush=True)
+                raise
     finally:
         service.stop()
 

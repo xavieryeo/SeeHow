@@ -59,6 +59,7 @@ jobs:
         timeout-minutes: 3
         env:
           TAURI_WEBVIEW_AUTOMATION: "true"
+          GDK_BACKEND: x11
         run: dbus-run-session -- xvfb-run -a sh -c 'openbox & exec /usr/bin/python3 tests/desktop-smoke.py'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

@@ -73,7 +73,7 @@ cargo test --locked --manifest-path src-tauri/Cargo.toml
 
 ```sh
 cargo build --locked --release --features tauri/custom-protocol --manifest-path src-tauri/Cargo.toml
-TAURI_WEBVIEW_AUTOMATION=true dbus-run-session -- xvfb-run -a sh -c 'openbox & exec /usr/bin/python3 tests/desktop-smoke.py'
+GDK_BACKEND=x11 TAURI_WEBVIEW_AUTOMATION=true dbus-run-session -- xvfb-run -a sh -c 'openbox & exec /usr/bin/python3 tests/desktop-smoke.py'
 ```
 
 Pull requests that change only Markdown files, files under `docs/`, or the root `LICENSE` skip CI. A pull request that also changes code, tests, or configuration runs the checks in the **Desktop / linux-x64** job. A successful run publishes the tested executable and the `desktop-smoke-screenshot` artifact. [CI workflow](.github/workflows/ci.yml)

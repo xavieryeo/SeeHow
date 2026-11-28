@@ -190,21 +190,25 @@ export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
         </details>
         <span
           className="window-title"
-          onPointerDown={(e) => {
-            if (!custom || e.button !== 0 || !e.isPrimary) return;
+          onMouseDown={(e) => {
+            if (!custom || e.button !== 0) return;
+            // The window manager takes the mouse grab once dragging begins.
+            // Leave DOM pointer capture off so WebKit can target the next click.
+            e.preventDefault();
             dragOrigin.current = { x: e.clientX, y: e.clientY };
-            e.currentTarget.setPointerCapture(e.pointerId);
           }}
-          onPointerMove={(e) => {
+          onMouseMove={(e) => {
             const start = dragOrigin.current;
-            if (!start || !e.isPrimary || e.buttons !== 1) return;
+            if (!start || e.buttons !== 1) return;
             if (Math.hypot(e.clientX - start.x, e.clientY - start.y) < 4)
               return;
             dragOrigin.current = null;
-            e.currentTarget.releasePointerCapture(e.pointerId);
             void run(() => desktop.startDragging());
           }}
-          onLostPointerCapture={() => {
+          onMouseUp={() => {
+            dragOrigin.current = null;
+          }}
+          onMouseLeave={() => {
             dragOrigin.current = null;
           }}
           onDoubleClick={() => {

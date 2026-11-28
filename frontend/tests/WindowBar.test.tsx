@@ -64,26 +64,22 @@ it("reads the initial OS state and refreshes after resize, focus and toggle", as
 it("keeps buttons outside the drag target", async () => {
   await render();
   const title = host.querySelector<HTMLSpanElement>(".window-title")!;
-  title.setPointerCapture = vi.fn();
-  title.releasePointerCapture = vi.fn();
   function pointer(type: string, x: number) {
-    return new PointerEvent(type, {
+    return new MouseEvent(type, {
       bubbles: true,
       buttons: 1,
-      isPrimary: true,
-      pointerId: 1,
       clientX: x,
     });
   }
   await act(() => {
-    title.dispatchEvent(pointer("pointerdown", 10));
-    title.dispatchEvent(pointer("pointermove", 11));
+    title.dispatchEvent(pointer("mousedown", 10));
+    title.dispatchEvent(pointer("mousemove", 11));
   });
   expect(desktop.startDragging).not.toHaveBeenCalled();
   await act(() => {
-    title.dispatchEvent(pointer("pointermove", 25));
-    button("Minimize").dispatchEvent(pointer("pointerdown", 10));
-    button("Minimize").dispatchEvent(pointer("pointermove", 25));
+    title.dispatchEvent(pointer("mousemove", 25));
+    button("Minimize").dispatchEvent(pointer("mousedown", 10));
+    button("Minimize").dispatchEvent(pointer("mousemove", 25));
     button("Minimize").click();
   });
   expect(desktop.startDragging).toHaveBeenCalledTimes(1);
