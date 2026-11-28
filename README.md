@@ -2,6 +2,30 @@
 
 The desktop app shows a React welcome screen inside a native Tauri window. React code lives in `frontend/src/`, React tests in `frontend/tests/`, and the native host in `src-tauri/`. The top-level `tests/` directory holds checks that read the desktop project or launch the built app.
 
+## Set up on Ubuntu
+
+Run the commands from the repository root on an x86-64 Ubuntu machine. Install nvm to select the Node version in `.nvmrc` and rustup to select the Rust toolchain in `rust-toolchain.toml`. [nvm installation](https://github.com/nvm-sh/nvm#installing-and-updating) · [rustup installation](https://rustup.rs/)
+
+Install the native build tools and libraries for the desktop window.
+
+```sh
+sudo apt-get update
+sudo apt-get install -y build-essential pkg-config libwebkit2gtk-4.1-dev \
+  libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+```
+
+Activate the project toolchains and install the JavaScript dependencies. Corepack selects the pnpm version pinned in `package.json`.
+
+```sh
+nvm install
+nvm use
+corepack enable pnpm
+pnpm install --frozen-lockfile
+rustc --version
+```
+
+From a graphical desktop session, run `pnpm run desktop:dev` to open the welcome screen. To build the release executable, run `pnpm run desktop:build`. The executable is written to `src-tauri/target/release/lets-see`.
+
 ## What the seven tests check
 
 | Test | What passing tells you | Source |
@@ -18,25 +42,30 @@ Tests 1 and 2 render React in a simulated browser. Test 7 repeats the interactio
 
 ## Run the tests
 
-Run these commands from the repository root with the pinned Node and pnpm versions. The first five checks need only the JavaScript dependencies.
+After installing the JavaScript dependencies, run the two React tests and three security checks together.
 
 ```sh
-pnpm install --frozen-lockfile
 pnpm test
 ```
 
-For the window test, install the Rust toolchain and Linux desktop build dependencies, then build the frontend assets that Tauri reads. See the [Linux setup guide](docs/engineering/dev-001-bootstrap.md#run-on-linux-ubuntu-2404).
+For the Rust window test, build the frontend assets that Tauri reads, then run Cargo.
 
 ```sh
 pnpm run build
 cargo test --locked --manifest-path src-tauri/Cargo.toml
 ```
 
-For the smoke test, use the Linux build and smoke-test prerequisites listed in the [CI workflow](.github/workflows/ci.yml). After the frontend build, compile the release executable and run it under a virtual display.
+For the desktop smoke test, install the WebKit driver and virtual display tools once. On Ubuntu 26.04 (the CI runner), use the command below. On Ubuntu 24.04, use `webkit2gtk-driver` in place of `webkitgtk-webdriver`.
+
+```sh
+sudo apt-get install -y webkitgtk-webdriver python3-selenium xvfb xauth dbus-daemon
+```
+
+After the frontend build, compile the release executable and run the smoke test under a virtual display.
 
 ```sh
 cargo build --locked --release --features tauri/custom-protocol --manifest-path src-tauri/Cargo.toml
 TAURI_WEBVIEW_AUTOMATION=true dbus-run-session -- xvfb-run -a /usr/bin/python3 tests/desktop-smoke.py
 ```
 
-On pull requests, the **Desktop / linux-x64** job runs all seven checks. A successful run publishes the tested executable and the `desktop-smoke-screenshot` artifact.
+Pull requests that change only Markdown files, files under `docs/`, or the root `LICENSE` skip CI. A pull request that also changes code, tests, or configuration runs all seven checks in the **Desktop / linux-x64** job. A successful run publishes the tested executable and the `desktop-smoke-screenshot` artifact. [CI workflow](.github/workflows/ci.yml)
