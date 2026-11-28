@@ -4,39 +4,51 @@ The desktop app shows a React welcome screen inside a native Tauri window. React
 
 ## Set up on Ubuntu
 
-Run the commands from the repository root on an x86-64 Ubuntu machine. Install nvm to select the Node version in `.nvmrc` and rustup to select the Rust toolchain in `rust-toolchain.toml`. [nvm installation](https://github.com/nvm-sh/nvm#installing-and-updating) · [rustup installation](https://rustup.rs/)
-
-Install the native build tools and libraries for the desktop window.
+Run the commands from the repository root on an x86-64 Ubuntu machine.
+Install Node.js, pnpm, Rust and build tools/libraries.
 
 ```sh
 sudo apt-get update
+
+sudo apt-get install nodejs curl wget file
 sudo apt-get install -y build-essential pkg-config libwebkit2gtk-4.1-dev \
   libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+corepack enable pnpm
 ```
 
 Activate the project toolchains and install the JavaScript dependencies. Corepack selects the pnpm version pinned in `package.json`.
 
 ```sh
-nvm install
-nvm use
-corepack enable pnpm
 pnpm install --frozen-lockfile
-rustc --version
 ```
 
-From a graphical desktop session, run `pnpm run desktop:dev` to open the welcome screen. To build the release executable, run `pnpm run desktop:build`. The executable is written to `src-tauri/target/release/lets-see`.
+## Development and build commands
+
+Run these commands from the repository root on Linux.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run check
+pnpm run build
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml --locked--all-targets -- -D warnings
+cargo test --manifest-path src-tauri/Cargo.toml --locked
+pnpm run desktop:dev
+pnpm run desktop:build
+```
 
 ## What the seven tests check
 
-| Test | What passing tells you | Source |
-| --- | --- | --- |
-| 1. Welcome screen | On first render, the screen shows the app name, explains that agent execution is still unavailable, and says “Ready to test.” | [React tests](frontend/tests/App.test.tsx) |
-| 2. Click and reset | Clicking “Run UI check” changes the status and offers “Reset check.” Clicking again restores the original button and status. | [React tests](frontend/tests/App.test.tsx) |
-| 3. Desktop permissions | The main window has an empty native permission list. The configuration disables the global Tauri API and local-file protocol, grants remote pages no access, and points development at the local server. | [Security tests](tests/security.test.mjs) |
-| 4. Web content policy | The production policy blocks outgoing connections and embedded objects. The development policy allows the local WebSocket that sends live updates. | [Security tests](tests/security.test.mjs) |
-| 5. Native commands and plugins | The Rust entry point contains no custom command declarations, command handler registration, or plugin registration. | [Security tests](tests/security.test.mjs) |
-| 6. Desktop window | Tauri’s compiled configuration defines one window labeled `main`, titled `lets-see`, with the system title bar and controls. | [Rust test](src-tauri/src/main.rs) |
-| 7. Built app | The Linux executable opens, loads its bundled welcome screen, and completes the click-and-reset flow in WebKitGTK. The test saves a screenshot after the first click. | [Desktop smoke test](tests/desktop-smoke.py) |
+| Test                           | What passing tells you                                                                                                                                                                                   | Source                                       |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| 1. Welcome screen              | On first render, the screen shows the app name, explains that agent execution is still unavailable, and says “Ready to test.”                                                                            | [React tests](frontend/tests/App.test.tsx)   |
+| 2. Click and reset             | Clicking “Run UI check” changes the status and offers “Reset check.” Clicking again restores the original button and status.                                                                             | [React tests](frontend/tests/App.test.tsx)   |
+| 3. Desktop permissions         | The main window has an empty native permission list. The configuration disables the global Tauri API and local-file protocol, grants remote pages no access, and points development at the local server. | [Security tests](tests/security.test.mjs)    |
+| 4. Web content policy          | The production policy blocks outgoing connections and embedded objects. The development policy allows the local WebSocket that sends live updates.                                                       | [Security tests](tests/security.test.mjs)    |
+| 5. Native commands and plugins | The Rust entry point contains no custom command declarations, command handler registration, or plugin registration.                                                                                      | [Security tests](tests/security.test.mjs)    |
+| 6. Desktop window              | Tauri’s compiled configuration defines one window labeled `main`, titled `lets-see`, with the system title bar and controls.                                                                             | [Rust test](src-tauri/src/main.rs)           |
+| 7. Built app                   | The Linux executable opens, loads its bundled welcome screen, and completes the click-and-reset flow in WebKitGTK. The test saves a screenshot after the first click.                                    | [Desktop smoke test](tests/desktop-smoke.py) |
 
 Tests 1 and 2 render React in a simulated browser. Test 7 repeats the interaction in the built desktop app so it also checks that Tauri can load and run the bundled frontend.
 
