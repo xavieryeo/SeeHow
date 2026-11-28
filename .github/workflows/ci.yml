@@ -12,10 +12,10 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  frontend:
-    name: Frontend
+  linux:
+    name: Desktop / linux-x64
     runs-on: ubuntu-26.04
-    timeout-minutes: 10
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -32,34 +32,12 @@ jobs:
         run: pnpm test
       - name: Type-check and build production assets
         run: pnpm run build
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: frontend-dist
-          path: dist/
-          if-no-files-found: error
-          retention-days: 1
-
-  linux:
-    name: Desktop / linux-x64
-    needs: frontend
-    runs-on: ubuntu-26.04
-    timeout-minutes: 45
-    defaults:
-      run:
-        working-directory: src-tauri
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
       - name: Verify native toolchain and formatting
+        working-directory: src-tauri
         run: cargo fmt -- --check
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: src-tauri
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: frontend-dist
-          path: dist/
       - name: Install Linux build and smoke-test prerequisites
         run: |
           sudo apt-get update
@@ -67,16 +45,18 @@ jobs:
             build-essential pkg-config libwebkit2gtk-4.1-dev libxdo-dev libssl-dev \
             libayatana-appindicator3-dev librsvg2-dev webkit2gtk-driver python3-selenium xvfb xauth
       - run: cargo clippy --locked --all-targets -- -D warnings
+        working-directory: src-tauri
       - run: cargo test --locked
+        working-directory: src-tauri
       - name: Build the production desktop executable
+        working-directory: src-tauri
         run: cargo build --locked --release --features tauri/custom-protocol
       - name: Test the bundled welcome screen in WebKitGTK
         timeout-minutes: 3
-        working-directory: .
         env:
           TAURI_WEBVIEW_AUTOMATION: "true"
         run: dbus-run-session -- xvfb-run -a /usr/bin/python3 .github/scripts/desktop-smoke.py
-      - run: git diff --exit-code -- Cargo.lock
+      - run: git diff --exit-code -- src-tauri/Cargo.lock
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: lets-see-desktop-test-linux-x64

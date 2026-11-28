@@ -10,6 +10,7 @@ from selenium.webdriver.webkitgtk.service import Service
 
 
 def main():
+    # Point the driver at the release executable so it opens the bundled app.
     app = Path("src-tauri/target/release/lets-see").resolve(strict=True)
     options = ArgOptions()
     options.set_capability("webkitgtk:browserOptions", {"binary": str(app)})
@@ -22,11 +23,14 @@ def main():
             button = (By.TAG_NAME, "button")
             status = (By.CSS_SELECTOR, '[role="status"]')
 
+            # Wait for the welcome screen, then click its button and check what the user sees.
             wait.until(conditions.text_to_be_present_in_element(status, "Ready to test."))
             wait.until(conditions.element_to_be_clickable(button)).click()
             wait.until(conditions.text_to_be_present_in_element(status, "UI interaction confirmed."))
             wait.until(conditions.text_to_be_present_in_element(button, "Reset check"))
+            # Save the confirmation screen for review in the CI run.
             Path("desktop-smoke.png").write_bytes(driver.get_screenshot_as_png())
+            # Click Reset and check that both the status and button return to their starting text.
             driver.find_element(*button).click()
             wait.until(conditions.text_to_be_present_in_element(status, "Ready to test."))
             wait.until(conditions.text_to_be_present_in_element(button, "Run UI check"))
