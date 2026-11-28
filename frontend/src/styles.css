@@ -100,3 +100,75 @@ footer {
   font-size: 0.8rem;
   color: #9baac0;
 }
+
+.window-bar {
+  display: flex;
+  align-items: stretch;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #1a202b;
+  border-bottom: 1px solid #364253;
+  user-select: none;
+}
+.window-title {
+  flex: 1;
+  align-content: center;
+  text-align: center;
+  font-size: 0.85rem;
+}
+.window-buttons {
+  display: flex;
+}
+.window-bar button,
+.app-menu summary {
+  color: #e8edf5;
+  background: transparent;
+  border-radius: 0;
+  cursor: pointer;
+  padding: 0.45rem 0.9rem;
+}
+.window-bar button:hover,
+.app-menu summary:hover {
+  background: #364253;
+}
+.window-buttons button:last-child:hover {
+  background: #a33146;
+}
+.window-bar :is(button, summary):focus-visible {
+  outline: 2px solid #f0c980;
+  outline-offset: -3px;
+}
+.app-menu {
+  position: relative;
+}
+.menu-items {
+  display: grid;
+  position: absolute;
+  left: 0.25rem;
+  min-width: 13rem;
+  background: #222a37;
+  border: 1px solid #596d8c;
+  box-shadow: 0 4px 16px #0005;
+}
+.menu-items button {
+  text-align: left;
+}
+.menu-items kbd {
+  float: right;
+  color: #b6c1d2;
+}
+.window-message {
+  margin: 0.5rem 1rem;
+}
+dialog {
+  max-width: min(24rem, 90vw);
+  color: #e8edf5;
+  background: #1a202b;
+  border: 1px solid #596d8c;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+}
+dialog::backdrop {
+  background: #0008;
+}

@@ -32,7 +32,7 @@ pnpm install --frozen-lockfile
 To run the desktop smoke test, also install the WebKit driver and virtual display tools. The command below is for Ubuntu 26.04 (the CI runner). On Ubuntu 24.04, use `webkit2gtk-driver` in place of `webkitgtk-webdriver`.
 
 ```sh
-sudo apt-get install -y webkitgtk-webdriver python3-selenium xvfb xauth dbus-daemon
+sudo apt-get install -y webkitgtk-webdriver python3-selenium xvfb xauth dbus-daemon openbox wmctrl xdotool x11-utils
 ```
 
 ## Develop and build
@@ -40,25 +40,19 @@ sudo apt-get install -y webkitgtk-webdriver python3-selenium xvfb xauth dbus-dae
 - To work on the app, run `pnpm run desktop:dev` from a graphical desktop session. It opens the native window and reloads the frontend as you edit.
 - To build a release executable, run `pnpm run desktop:build`. It builds the frontend and writes the desktop executable to `src-tauri/target/release/lets-see`.
 
-## What the seven tests check
+## Window controls on Linux
 
-| Test                           | What passing tells you                                                                                                                                                                                   | Source                                       |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| 1. Welcome screen              | On first render, the screen shows the app name, explains that agent execution is still unavailable, and says “Ready to test.”                                                                            | [React tests](frontend/tests/App.test.tsx)   |
-| 2. Click and reset             | Clicking “Run UI check” changes the status and offers “Reset check.” Clicking again restores the original button and status.                                                                             | [React tests](frontend/tests/App.test.tsx)   |
-| 3. Desktop permissions         | The main window has an empty native permission list. The configuration disables the global Tauri API and local-file protocol, grants remote pages no access, and points development at the local server. | [Security tests](tests/security.test.mjs)    |
-| 4. Web content policy          | The production policy blocks outgoing connections and embedded objects. The development policy allows the local WebSocket that sends live updates.                                                       | [Security tests](tests/security.test.mjs)    |
-| 5. Native commands and plugins | The Rust entry point contains no custom command declarations, command handler registration, or plugin registration.                                                                                      | [Security tests](tests/security.test.mjs)    |
-| 6. Desktop window              | Tauri’s compiled configuration defines one window labeled `main`, titled `lets-see`, with the system title bar and controls.                                                                             | [Rust test](src-tauri/src/main.rs)           |
-| 7. Built app                   | The Linux executable opens, loads its bundled welcome screen, and completes the click-and-reset flow in WebKitGTK. The test saves a screenshot after the first click.                                    | [Desktop smoke test](tests/desktop-smoke.py) |
+Drag the title in the center of the bar to move the window. Double-click it or use the square button to maximize or restore. The adjacent buttons minimize and close. To switch to your desktop’s controls for the session, choose **Menu → Use system title bar**. The window starts with the system frame and keeps it if custom controls cannot initialize. Browser preview uses the browser’s own window controls.
 
-Tests 1 and 2 render React in a simulated browser. Test 7 repeats the interaction in the built desktop app so it also checks that Tauri can load and run the bundled frontend.
+Press **F10** to open the application menu, **Tab** to move between actions, **Enter** to activate one, and **Escape** to dismiss the menu or About dialog. **Ctrl+Q** closes the single window. The About dialog returns keyboard focus to Menu.
+
+The local main window can query maximization, toggle it, start dragging, minimize, close, and switch decorations. The UI re-reads maximization when the viewport resizes or regains focus. The application registers no custom Rust commands. The production content policy permits connections to the local Tauri IPC endpoint.
 
 ## Run the tests
 
 After setup, run these steps in order from the repository root to reproduce the CI checks.
 
-**1. Check the frontend and security settings.** The first two commands check formatting and lint. `pnpm test` runs the two React tests and three security checks. The build then type-checks the frontend and produces the assets used by both desktop steps below.
+**1. Check the frontend and security settings.** The first two commands check formatting and lint. `pnpm test` runs the React interaction tests and static capability checks. The build then type-checks the frontend and produces the assets used by both desktop steps below.
 
 ```sh
 pnpm run format:check
@@ -75,11 +69,11 @@ cargo clippy --manifest-path src-tauri/Cargo.toml --locked --all-targets -- -D w
 cargo test --locked --manifest-path src-tauri/Cargo.toml
 ```
 
-**3. Test the built app.** Compile the release executable using the frontend assets from step 1. The smoke test launches it under a virtual display, clicks and resets the button, and saves `desktop-smoke.png`.
+**3. Test the built app.** Compile the release executable using the frontend assets from step 1. The smoke test launches it under a virtual display, tests system-pointer dragging, resizing, both sources of maximize/restore, minimize, the menu, dialog, close, and rejection of an ungranted window query. It also exercises the welcome button and saves `desktop-smoke.png`.
 
 ```sh
 cargo build --locked --release --features tauri/custom-protocol --manifest-path src-tauri/Cargo.toml
-TAURI_WEBVIEW_AUTOMATION=true dbus-run-session -- xvfb-run -a /usr/bin/python3 tests/desktop-smoke.py
+TAURI_WEBVIEW_AUTOMATION=true dbus-run-session -- xvfb-run -a sh -c 'openbox & exec /usr/bin/python3 tests/desktop-smoke.py'
 ```
 
-Pull requests that change only Markdown files, files under `docs/`, or the root `LICENSE` skip CI. A pull request that also changes code, tests, or configuration runs all seven checks in the **Desktop / linux-x64** job. A successful run publishes the tested executable and the `desktop-smoke-screenshot` artifact. [CI workflow](.github/workflows/ci.yml)
+Pull requests that change only Markdown files, files under `docs/`, or the root `LICENSE` skip CI. A pull request that also changes code, tests, or configuration runs the checks in the **Desktop / linux-x64** job. A successful run publishes the tested executable and the `desktop-smoke-screenshot` artifact. [CI workflow](.github/workflows/ci.yml)
