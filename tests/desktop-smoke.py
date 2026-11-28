@@ -55,6 +55,27 @@ def check_window(driver):
         pointer_at(element)
         command("xdotool", "click", "1")
 
+    # Openbox reports the native frame separately from the controls in the WebView.
+    def top_frame_extent():
+        values = command("xprop", "-id", wid, "_NET_FRAME_EXTENTS").partition(" = ")[2]
+        return int(values.split(",")[2]) if values else 0
+
+    wait.until(lambda _: top_frame_extent() == 0, "Custom title bar still has a system frame")
+    for label in ("Use system title bar", "Use custom title bar"):
+        command("xdotool", "key", "76")  # F10
+        wait.until(lambda d: d.switch_to.active_element.text == "About lets-see")
+        command("xdotool", "key", "Tab")
+        wait.until(lambda d: d.switch_to.active_element.text == label)
+        command("xdotool", "key", "Return")
+        if label == "Use system title bar":
+            wait.until(conditions.invisibility_of_element_located((By.CSS_SELECTOR, ".window-buttons")))
+            wait.until(lambda _: top_frame_extent() > 0,
+                       "Openbox did not add the system frame")
+        else:
+            control("Maximize")
+            wait.until(lambda _: top_frame_extent() == 0,
+                       "Openbox did not remove the system frame")
+
     # A double-click should maximize without starting a move.
     title = driver.find_element(By.CSS_SELECTOR, ".window-title")
     pointer_at(title)

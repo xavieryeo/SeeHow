@@ -12,7 +12,9 @@ type DesktopWindow = Pick<
 >;
 
 export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
-  const [custom, setCustom] = useState(false);
+  const [titleBar, setTitleBar] = useState<"system" | "custom" | null>(null);
+  const [switchingTitleBar, setSwitchingTitleBar] = useState(false);
+  const custom = titleBar === "custom";
   const [maximized, setMaximized] = useState(false);
   const [message, setMessage] = useState("");
   const menu = useRef<HTMLDetailsElement>(null);
@@ -44,7 +46,7 @@ export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
         setMaximized(value);
         await desktop.setDecorations(false);
         if (active) {
-          setCustom(true);
+          setTitleBar("custom");
           void syncState();
         }
       } catch {
@@ -164,17 +166,20 @@ export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
             >
               About lets-see
             </button>
-            {custom && (
+            {titleBar !== null && (
               <button
+                disabled={switchingTitleBar}
                 onClick={() => {
                   dismissMenu();
+                  setSwitchingTitleBar(true);
                   void run(async () => {
-                    await desktop.setDecorations(true);
-                    setCustom(false);
-                  });
+                    await desktop.setDecorations(custom);
+                    setTitleBar(custom ? "system" : "custom");
+                    if (!custom) await syncState();
+                  }).finally(() => setSwitchingTitleBar(false));
                 }}
               >
-                Use system title bar
+                {custom ? "Use system title bar" : "Use custom title bar"}
               </button>
             )}
             <button
