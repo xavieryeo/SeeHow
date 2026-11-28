@@ -1,6 +1,6 @@
 # Technology stack: decisions and rationale
 
-Status: **baseline architecture choices**, not proof of implementation. Last reviewed: 2026-11-27.
+Status: **baseline architecture choices**, not proof of implementation. Last reviewed: 2026-11-29.
 Related: [ADR-001: desktop shell](adr/ADR-001-desktop-shell.md) · [ADR-015: license](adr/ADR-015-project-license.md).
 
 ## 1. Decision summary
@@ -10,7 +10,7 @@ Related: [ADR-001: desktop shell](adr/ADR-001-desktop-shell.md) · [ADR-015: lic
 | Product interface | **Windowed desktop application, graphical by default** | Selected | Simultaneous, interactive conversation, inspector, graphs, security controls and workspace panels |
 | Frontend language | **TypeScript** | Selected | Typed application contracts, rapid UI iteration and mature desktop-web tooling |
 | Desktop UI | **React** | Selected | Composable stateful interfaces and broad editor, terminal, docking and visualisation ecosystem |
-| Desktop host | **Tauri** | **Preferred, provisional** | System WebView plus Rust integration, cross-platform packaging and explicit IPC/capability configuration |
+| Desktop host | **Tauri** | **Preferred, provisional** | WebKitGTK on Ubuntu 26.04 LTS, Rust integration and explicit IPC/capability configuration |
 | Core runtime | **Rust** | Selected | Ownership-based memory safety, controlled concurrency, OS-facing integration and standalone/headless operation |
 | Terminal UI | **Ink** | **Optional, deferred** | React rendering for a future Node.js terminal client, **not** for the windowed interface |
 | CLI, automation and CI | Headless runtime protocol; simple client first | Required | The agent system must function without a desktop window |
@@ -32,7 +32,7 @@ This is an **agent engineering workbench**, not simply a chat/coding command lin
 
 A TUI using Ratatui, iocraft or Ink can provide attractive keyboard-driven workflows and simpler remote SSH use; it cannot provide the same breadth of native pointer interactions, embedded web components and flexible graphics without considerable custom engineering or compromises. The objective is **visual excellence and inspectability**, not merely to imitate Claude Code's terminal aesthetic.
 
-**Costs accepted:** more UI code, WebView dependencies, different rendering engines, accessibility work and larger integration/testing scope. A windowed application is not intrinsically more secure or faster than a TUI.
+**Costs accepted:** more UI code, WebView dependencies, WebKitGTK integration, accessibility work and larger integration/testing scope. A windowed application is not intrinsically more secure or faster than a TUI.
 
 **Preserved alternative:** the Rust runtime must remain headless with a versioned client protocol, allowing a lightweight CLI, future TUI, automated tests, CI and remote clients to use the same engine. **Graphical by default; headless by design** (PP-01). No business logic or security policy may be implemented solely in the desktop presentation layer.
 
@@ -98,7 +98,7 @@ The application will execute or coordinate potentially untrusted workflows, mana
 
 | Dimension | Tauri — preferred | Electron — fallback |
 |---|---|---|
-| Rendering | OS WebView; WebView2 on Windows, WKWebView on macOS, WebKitGTK on Linux | App-bundled Chromium; more consistent engine version |
+| Rendering | System WebKitGTK on Ubuntu 26.04 LTS | App-bundled Chromium; more consistent engine version |
 | Native application layer | Rust | Node.js main process (Rust services can still be used) |
 | Packaging | Typically avoids bundling a complete browser engine | Bundles browser runtime and brings its own update surface |
 | UI ecosystem | Browser-based React/TypeScript and web libraries | Browser-based React/TypeScript and web libraries |
@@ -113,13 +113,13 @@ Tauri's frontend capability restrictions help reduce what a compromised WebView 
 1. Verify streaming Markdown/code, selectable text, accessibility and keyboard/mouse behaviour.
 2. Verify embedded **xterm.js** PTY interaction, **Monaco** editing and diff rendering.
 3. Test docking/resizing, large execution graphs, multiple panels and sustained streaming under load.
-4. Test Linux WebView behaviour (including packaged builds and Linux prerequisites). Other desktop platforms require a separate decision.
+4. Test WebKitGTK behavior, packaged builds and prerequisites on Ubuntu 26.04 LTS (x86-64).
 5. Validate desktop-to-headless runtime protocol, event ordering, cancellation, process shutdown and restart.
 6. Threat-model and test frontend compromise attempts, command allowlists, input validation, CSP and the broker boundary.
 7. Measure reference hardware cold start, memory, rendering latency, distribution and update maintenance.
 8. Repeat the critical demonstrations in Electron if the Tauri prototype fails a required capability.
 
-**Decision rule:** prefer Tauri if the real workbench workflows and security boundaries pass; use Electron if cross-platform UI compatibility or functionality is materially better and worth its operating cost. No production claim that Tauri is conclusively smaller, faster or safer is accepted without a controlled comparison.
+**Decision rule:** prefer Tauri if the real workbench workflows and security boundaries pass; use Electron if UI compatibility or functionality on Ubuntu 26.04 LTS is materially better and worth its operating cost. No production claim that Tauri is conclusively smaller, faster or safer is accepted without a controlled comparison.
 
 ## 8. System boundary diagram
 
@@ -157,7 +157,7 @@ This is a **logical separation**, not yet a commitment to process count, transpo
 
 ## 8.1 Platform support
 
-Linux x86-64 is the only initial desktop and execution-security target. Build, package and validate on Linux; do not add OS-specific accommodations or CI for other platforms during the initial curriculum. Other operating systems are outside scope unless explicitly reconsidered. Desktop hardening and independently enforced agent execution remain separate concerns. See [ADR-014](adr/ADR-014-platform-support.md).
+Ubuntu 26.04 LTS (x86-64) is the only target for the desktop client, headless runtime and execution-security work. Use that release for builds, CI, packaging and verification. Desktop hardening and agent execution have separate verification requirements. [ADR-014](adr/ADR-014-platform-support.md)
 
 ## 9. Explicitly deferred choices
 
