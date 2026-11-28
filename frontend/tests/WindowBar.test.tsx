@@ -37,6 +37,14 @@ function button(label: string) {
   if (!el) throw new Error(`Missing ${label} button`);
   return el;
 }
+function menuAction(label: string) {
+  const action = [...host.querySelectorAll(".menu-items button")].find(
+    (el) => el.textContent === label,
+  );
+  if (!(action instanceof HTMLButtonElement))
+    throw new Error(`Missing ${label} action`);
+  return action;
+}
 async function key(key: string, options: KeyboardEventInit = {}) {
   await act(() => {
     window.dispatchEvent(new KeyboardEvent("keydown", { key, ...options }));
@@ -115,10 +123,20 @@ it("reports a rejected command and can switch back to native controls", async ()
   expect(host.querySelector('[role="alert"]')?.textContent).toContain(
     "unavailable",
   );
-  const restore = [...host.querySelectorAll("button")].find(
-    (el) => el.textContent === "Use system title bar",
-  )!;
-  await act(() => restore.click());
+  await act(() => menuAction("Use system title bar").click());
   expect(desktop.setDecorations).toHaveBeenLastCalledWith(true);
   expect(host.querySelector(".window-buttons")).toBeNull();
+
+  desktop.setDecorations.mockRejectedValueOnce(new Error("denied"));
+  await act(() => menuAction("Use custom title bar").click());
+  expect(host.querySelector(".window-buttons")).toBeNull();
+  expect(host.querySelector('[role="alert"]')?.textContent).toContain(
+    "unavailable",
+  );
+
+  desktop.isMaximized.mockResolvedValue(true);
+  await act(() => menuAction("Use custom title bar").click());
+  expect(desktop.setDecorations).toHaveBeenLastCalledWith(false);
+  expect(button("Restore")).toBeTruthy();
+  expect(menuAction("Use system title bar").disabled).toBe(false);
 });

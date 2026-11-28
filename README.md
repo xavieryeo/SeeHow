@@ -42,7 +42,7 @@ sudo apt-get install -y webkitgtk-webdriver python3-selenium xvfb xauth dbus-dae
 
 ## Window controls on Linux
 
-Drag the title in the center of the bar to move the window. Double-click it or use the square button to maximize or restore. The adjacent buttons minimize and close. To switch to your desktop’s controls for the session, choose **Menu → Use system title bar**. The window starts with the system frame and keeps it if custom controls cannot initialize. Browser preview uses the browser’s own window controls.
+Drag the title in the center of the bar to move the window. Double-click it or use the square button to maximize or restore. The adjacent buttons minimize and close. Choose **Menu → Use system title bar** to show your desktop’s controls. To switch back in the same session, choose **Menu → Use custom title bar**. The window starts with the system frame and keeps it if custom controls cannot initialize. Browser preview uses the browser’s own window controls.
 
 Press **F10** to open the application menu, **Tab** to move between actions, **Enter** to activate one, and **Escape** to dismiss the menu or About dialog. **Ctrl+Q** closes the single window. The About dialog returns keyboard focus to Menu.
 
