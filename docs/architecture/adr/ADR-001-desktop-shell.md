@@ -22,7 +22,7 @@ The product is a graphical-first, headless-capable AI agent engineering workbenc
 
 ## Platform scope
 
-Evaluate both desktop shell candidates on Ubuntu 26.04 LTS (x86-64), the sole target for desktop builds and security engineering. [ADR-014](ADR-014-platform-support.md)
+Evaluate both desktop shell candidates in a native GNOME Wayland session on Ubuntu 26.04 LTS (x86-64), the sole target for desktop builds and security engineering. [ADR-014](ADR-014-platform-support.md)
 
 ## Decision drivers
 

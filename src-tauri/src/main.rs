@@ -1,6 +1,17 @@
 #![forbid(unsafe_code)]
 
 fn main() {
+    #[cfg(target_os = "linux")]
+    {
+        gtk::gdk::set_allowed_backends("wayland");
+        if let Err(error) = gtk::init() {
+            eprintln!(
+                "lets-see requires a native Wayland display. Start it from an Ubuntu 26.04 Wayland session: {error}"
+            );
+            std::process::exit(1);
+        }
+    }
+
     if let Err(error) = tauri::Builder::default().run(tauri::generate_context!()) {
         eprintln!("Failed to start lets-see: {error}");
         std::process::exit(1);

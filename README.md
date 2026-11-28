@@ -4,12 +4,12 @@ The desktop app shows a React welcome screen inside a native Tauri window. React
 
 ## Set up on Ubuntu 26.04 LTS
 
-Ubuntu 26.04 LTS (x86-64) is the project’s only target platform for development, builds, testing and packaging. Run these commands from the repository root on that platform. [Platform decision](docs/architecture/adr/ADR-014-platform-support.md)
+Ubuntu 26.04 LTS (x86-64) is the project’s only target platform for development, builds, testing and packaging. The desktop app requires a native Wayland session. GNOME on Wayland is the reference desktop. X11 and XWayland are unsupported. Run these commands from the repository root on that platform. [Platform decision](docs/architecture/adr/ADR-014-platform-support.md)
 
 ```sh
 sudo apt-get update
 sudo apt-get install -y curl wget file build-essential pkg-config libwebkit2gtk-4.1-dev \
-  libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+  libssl-dev librsvg2-dev
 ```
 
 Install Rust with rustup, then load Cargo into the current shell. Running `rustc` from the repository root selects the toolchain pinned in `rust-toolchain.toml`.
@@ -29,18 +29,18 @@ corepack enable pnpm
 pnpm install --frozen-lockfile
 ```
 
-To run the desktop smoke test, install the same WebKit driver and virtual display tools used by CI.
+To run the desktop smoke test, install the same WebKit driver and headless Mutter compositor used by CI.
 
 ```sh
-sudo apt-get install -y webkitgtk-webdriver python3-selenium xvfb xauth dbus-daemon openbox wmctrl xdotool x11-utils
+sudo apt-get install -y webkitgtk-webdriver python3-selenium python3-dbus procps dbus-daemon mutter libegl-mesa0 libgl1-mesa-dri
 ```
 
 ## Develop and build
 
-- To work on the app, run `pnpm run desktop:dev` from a graphical desktop session. It opens the native window and reloads the frontend as you edit.
+- To work on the app, run `pnpm run desktop:dev` from a Wayland desktop session. It opens the native window and reloads the frontend as you edit.
 - To build a release executable, run `pnpm run desktop:build`. It builds the frontend and writes the desktop executable to `src-tauri/target/release/lets-see`.
 
-## Window controls on Linux
+## Window controls on Wayland
 
 Drag the title in the center of the bar to move the window. Double-click it or use the square button to maximize or restore. The adjacent buttons minimize and close. Choose **Menu → Use system title bar** to show your desktop’s controls. To switch back in the same session, choose **Menu → Use custom title bar**. The window starts with the system frame and keeps it if custom controls cannot initialize. Browser preview uses the browser’s own window controls.
 
@@ -69,11 +69,11 @@ cargo clippy --manifest-path src-tauri/Cargo.toml --locked --all-targets -- -D w
 cargo test --locked --manifest-path src-tauri/Cargo.toml
 ```
 
-**3. Test the built app.** Compile the release executable using the frontend assets from step 1. The smoke test launches it under a virtual display, tests system-pointer dragging, resizing, both sources of maximize/restore, minimize, the menu, dialog, close, and rejection of an ungranted window query. It also exercises the welcome button and saves `desktop-smoke.png`.
+**3. Test the built app.** Compile the release executable using the frontend assets from step 1. The smoke test starts a private Mutter Wayland session with XWayland disabled. It checks title-bar switching in both directions, drag and double-click, resizing, maximize/restore, minimize/reactivate, keyboard navigation and close. It also checks the startup error for an unavailable Wayland display, rejection of an ungranted window query, and the welcome button. It saves `desktop-smoke.png` in the repository root.
 
 ```sh
 cargo build --locked --release --features tauri/custom-protocol --manifest-path src-tauri/Cargo.toml
-GDK_BACKEND=x11 TAURI_WEBVIEW_AUTOMATION=true dbus-run-session -- xvfb-run -a /usr/bin/python3 tests/desktop-smoke.py
+/usr/bin/python3 tests/desktop-smoke.py
 ```
 
 Pull requests that change only Markdown files, files under `docs/`, or the root `LICENSE` skip CI. A pull request that also changes code, tests, or configuration runs the checks in the **Desktop / linux-x64** job. A successful run publishes the tested executable and the `desktop-smoke-screenshot` artifact. [CI workflow](.github/workflows/ci.yml)
