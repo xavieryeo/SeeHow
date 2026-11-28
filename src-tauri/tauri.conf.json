@@ -19,19 +19,26 @@
         "height": 620,
         "minWidth": 420,
         "minHeight": 380,
-        "decorations": true,
+        "decorations": false,
         "resizable": true
       }
     ],
     "security": {
-      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'",
-      "devCsp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' ws://127.0.0.1:1420; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'",
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src ipc://localhost; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'",
+      "devCsp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src ipc://localhost 'self' ws://127.0.0.1:1420; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'",
       "capabilities": [
         {
-          "identifier": "bootstrap-no-ipc",
-          "description": "No frontend native permissions in DEV-001",
+          "identifier": "desktop-window",
+          "description": "Window controls for the local main webview",
           "windows": ["main"],
-          "permissions": []
+          "platforms": ["linux"],
+          "permissions": [
+            "core:window:allow-is-maximized",
+            "core:window:allow-start-dragging",
+            "core:window:allow-toggle-maximize",
+            "core:window:allow-minimize",
+            "core:window:allow-close"
+          ]
         }
       ],
       "assetProtocol": {

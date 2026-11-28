@@ -46,8 +46,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            build-essential pkg-config libwebkit2gtk-4.1-dev libxdo-dev libssl-dev \
-            libayatana-appindicator3-dev librsvg2-dev webkitgtk-webdriver python3-selenium xvfb xauth
+            build-essential pkg-config libwebkit2gtk-4.1-dev libssl-dev \
+            librsvg2-dev webkitgtk-webdriver python3-selenium python3-dbus procps dbus-daemon \
+            mutter libegl-mesa0 libgl1-mesa-dri
       - run: cargo clippy --locked --all-targets -- -D warnings
         working-directory: src-tauri
       - run: cargo test --locked
@@ -55,11 +56,9 @@ jobs:
       - name: Build the production desktop executable
         working-directory: src-tauri
         run: cargo build --locked --release --features tauri/custom-protocol
-      - name: Test the bundled welcome screen in WebKitGTK
+      - name: Test native window controls under native Wayland (Mutter and WebKitGTK)
         timeout-minutes: 3
-        env:
-          TAURI_WEBVIEW_AUTOMATION: "true"
-        run: dbus-run-session -- xvfb-run -a /usr/bin/python3 tests/desktop-smoke.py
+        run: /usr/bin/python3 tests/desktop-smoke.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: lets-see-desktop-test-linux-x64

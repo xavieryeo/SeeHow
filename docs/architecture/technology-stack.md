@@ -157,7 +157,7 @@ This is a **logical separation**, not yet a commitment to process count, transpo
 
 ## 8.1 Platform support
 
-Ubuntu 26.04 LTS (x86-64) is the only target for the desktop client, headless runtime and execution-security work. Use that release for builds, CI, packaging and verification. Desktop hardening and agent execution have separate verification requirements. [ADR-014](adr/ADR-014-platform-support.md)
+Ubuntu 26.04 LTS (x86-64) is the only target for the desktop client, headless runtime and execution-security work. The graphical client requires native Wayland, with GNOME as the reference desktop. Headless components have no display requirement. Use that release for builds, CI, packaging and verification. Desktop hardening and agent execution have separate verification requirements. [ADR-014](adr/ADR-014-platform-support.md)
 
 ## 9. Explicitly deferred choices
 

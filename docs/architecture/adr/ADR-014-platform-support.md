@@ -8,9 +8,11 @@
 
 Ubuntu 26.04 LTS (x86-64) is the project's only target platform. Use it for desktop and headless development, builds, CI, interactive verification, packaging, benchmarks and execution-security engineering. A single release keeps system dependencies, WebKitGTK behavior and test results comparable. The GitHub Actions runner is `ubuntu-26.04`.
 
+The graphical application requires native Wayland. GNOME on Wayland is the reference desktop, and CI uses its Mutter compositor with XWayland disabled. X11 sessions and XWayland clients are outside the support scope. Headless components do not require a display.
+
 | Component | Verification on Ubuntu 26.04 LTS (x86-64) |
 | --- | --- |
-| Desktop UI and Tauri host | Build with WebKitGTK and exercise the packaged window and controls. |
+| Desktop UI and Tauri host | Build with WebKitGTK and exercise the release window and its controls on native Wayland. |
 | Headless runtime | Run the applicable lifecycle and integration tests. |
 | Desktop IPC and privileged operations | Check CSP, capability permissions and dependency provenance. |
 | Independent execution broker and isolation backends | Verify enforcement and failure behavior for each backend before claiming a guarantee. |

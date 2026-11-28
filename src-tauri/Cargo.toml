@@ -10,4 +10,7 @@ rust-version = "1.100"
 tauri-build = { version = "=2.7.6", features = [] }
 
 [dependencies]
-tauri = { version = "=2.12.7", features = [] }
+tauri = { version = "=2.12.7", default-features = false, features = ["wry", "compression", "dynamic-acl", "dbus"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "=0.18.2"

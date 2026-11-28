@@ -1,7 +1,14 @@
-"""Exercise the bundled Tauri UI using Ubuntu's WebKitGTK driver."""
+"""Exercise the release executable on a private native Wayland display."""
+import os
+import subprocess
+import sys
+import tempfile
+import time
 from pathlib import Path
 
+import dbus
 from selenium import webdriver
+from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.options import ArgOptions
 from selenium.webdriver.support import expected_conditions as conditions
@@ -9,34 +16,152 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.webkitgtk.service import Service
 
 
-def main():
-    # Point the driver at the release executable so it opens the bundled app.
-    app = Path("src-tauri/target/release/lets-see").resolve(strict=True)
-    options = ArgOptions()
-    options.set_capability("webkitgtk:browserOptions", {"binary": str(app)})
+APP = Path("src-tauri/target/release/lets-see").resolve()
+MONITOR = [1280, 900]
 
+
+def input_session():
+    bus = dbus.SessionBus()
+    name = "org.gnome.Mutter.RemoteDesktop"
+    manager = dbus.Interface(bus.get_object(name, "/org/gnome/Mutter/RemoteDesktop"), name)
+    session = dbus.Interface(bus.get_object(name, manager.CreateSession()), name + ".Session")
+    session.Start()
+    # Mutter creates virtual devices on their first event. Have both devices
+    # present when GTK maps the window so the first shortcut reaches WebKit.
+    session.NotifyKeyboardKeycode(42, True)  # Left Shift
+    session.NotifyKeyboardKeycode(42, False)
+    session.NotifyPointerMotionRelative(0, 0)
+    return session
+
+
+def check_window(driver, seat, process):
+    wait = WebDriverWait(driver, 10)
+
+    def control(label):
+        return wait.until(conditions.element_to_be_clickable(
+            (By.CSS_SELECTOR, f'[aria-label="{label}"]')
+        ))
+
+    def keys(*keycodes):
+        # Linux input keycodes sent to Mutter's virtual seat.
+        for code in keycodes:
+            seat.NotifyKeyboardKeycode(code, True)
+        for code in reversed(keycodes):
+            seat.NotifyKeyboardKeycode(code, False)
+
+    def viewport():
+        return driver.execute_script("return [innerWidth, innerHeight]")
+
+    wait.until(lambda d: d.execute_script("return document.hasFocus()"), "Wayland keyboard focus")
+    control("Maximize")
+    title = driver.find_element(By.CSS_SELECTOR, ".window-title")
+    ActionChains(driver).double_click(title).perform()
+    control("Restore").click()
+    control("Maximize").click()
+    control("Restore")
+    wait.until(lambda _: viewport() == MONITOR, "Mutter did not maximize the window")
+
+    # The maximized, undecorated client fills the virtual output. Move the
+    # compositor pointer to a known corner before targeting the title in CSS pixels.
+    x, y = driver.execute_script("""
+      const r = arguments[0].getBoundingClientRect();
+      return [Math.floor(r.x + r.width / 2), Math.floor(r.y + r.height / 2)];
+    """, title)
+    seat.NotifyPointerMotionRelative(-2000, -2000)
+    seat.NotifyPointerMotionRelative(x, y)
+    wait.until(lambda d: d.execute_script("return arguments[0].matches(':hover')", title))
+    seat.NotifyPointerButton(272, True)  # BTN_LEFT
+    try:
+        seat.NotifyPointerMotionRelative(6, 0)
+        time.sleep(0.2)  # Let GTK hand the active pointer grab to Mutter.
+        seat.NotifyPointerMotionRelative(0, 120)
+        control("Maximize")
+        wait.until(lambda _: viewport()[0] < MONITOR[0], "Title drag did not restore the window")
+    finally:
+        seat.NotifyPointerButton(272, False)
+
+    # Compositor shortcuts change real window state outside the WebView.
+    keys(56, 68)  # Alt+F10
+    control("Restore")
+    control("Restore").click()
+    control("Maximize")
+    width = viewport()[0]
+    keys(56, 66)  # Alt+F8 starts keyboard resize
+    keys(106)  # Right chooses the edge
+    keys(106)
+    keys(28)
+    wait.until(lambda _: viewport()[0] != width, "Compositor resize did not reach WebKit")
+
+    keys(68)
+    wait.until(lambda d: d.switch_to.active_element.text == "About lets-see")
+    keys(15)  # Tab goes straight from About to Quit.
+    wait.until(lambda d: d.switch_to.active_element.get_attribute("aria-keyshortcuts") == "Control+Q")
+    keys(42, 15)  # Shift+Tab
+    wait.until(lambda d: d.switch_to.active_element.text == "About lets-see")
+    keys(28)
+    wait.until(conditions.visibility_of_element_located((By.CSS_SELECTOR, "dialog[open]")))
+    keys(1)  # Escape
+    wait.until(lambda d: d.switch_to.active_element.tag_name == "summary")
+
+    rejection = driver.execute_async_script("""
+      const done = arguments[arguments.length - 1];
+      window.__TAURI_INTERNALS__.invoke("plugin:window|set_decorations", {label: "main", value: true})
+        .then(() => done("allowed"), e => done(String(e)));
+    """)
+    assert "not allowed" in rejection.lower() or "denied" in rejection.lower(), rejection
+
+    button = driver.find_element(By.CSS_SELECTOR, ".check button")
+    status = (By.CSS_SELECTOR, ".check [role=status]")
+    button.click()
+    wait.until(conditions.text_to_be_present_in_element(status, "UI interaction confirmed."))
+    Path("desktop-smoke.png").write_bytes(driver.get_screenshot_as_png())
+    button.click()
+    wait.until(conditions.text_to_be_present_in_element(status, "Ready to test."))
+
+    control("Minimize").click()
+    wait.until(lambda d: not d.execute_script("return document.hasFocus()"), "Window kept focus after minimize")
+    keys(56, 15)  # Alt+Tab selects the single minimized window
+    wait.until(lambda d: d.execute_script("return document.hasFocus()"), "Window did not regain focus")
+    driver.execute_script("arguments[0].focus()", control("Close window"))
+    keys(57)  # Space activates the focused close button
+    wait.until(lambda _: not process.exists(), "Close left the application running")
+
+
+def test_bundled_app():
+    # Check the same diagnostic for a missing socket and a forced X11 backend.
+    for override in ({"WAYLAND_DISPLAY": "missing-socket"}, {"GDK_BACKEND": "x11"}):
+        refused = subprocess.run([APP], env={**os.environ, **override},
+                                 capture_output=True, text=True, timeout=10)
+        assert refused.returncode == 1 and "requires a native Wayland display" in refused.stderr, refused
+
+    seat = input_session()
+    options = ArgOptions()
+    options.set_capability("webkitgtk:browserOptions", {"binary": str(APP)})
     service = Service(executable_path="/usr/bin/WebKitWebDriver")
     service.start()
     try:
         with webdriver.Remote(command_executor=service.service_url, options=options) as driver:
-            wait = WebDriverWait(driver, 20)
-            button = (By.TAG_NAME, "button")
-            status = (By.CSS_SELECTOR, '[role="status"]')
-
-            # Wait for the welcome screen, then click its button and check what the user sees.
-            wait.until(conditions.text_to_be_present_in_element(status, "Ready to test."))
-            wait.until(conditions.element_to_be_clickable(button)).click()
-            wait.until(conditions.text_to_be_present_in_element(status, "UI interaction confirmed."))
-            wait.until(conditions.text_to_be_present_in_element(button, "Reset check"))
-            # Save the confirmation screen for review in the CI run.
-            Path("desktop-smoke.png").write_bytes(driver.get_screenshot_as_png())
-            # Click Reset and check that both the status and button return to their starting text.
-            driver.find_element(*button).click()
-            wait.until(conditions.text_to_be_present_in_element(status, "Ready to test."))
-            wait.until(conditions.text_to_be_present_in_element(button, "Run UI check"))
+            pid = subprocess.check_output(["pgrep", "-P", str(service.process.pid), "-x", APP.name],
+                                          text=True).strip()
+            process = Path("/proc", pid)
+            assert (process / "exe").resolve() == APP
+            check_window(driver, seat, process)
     finally:
         service.stop()
+        seat.Stop()
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--check-window"]:
+        test_bundled_app()
+    else:
+        # Mutter launches the check once its virtual monitor is ready and forwards failure.
+        with tempfile.TemporaryDirectory() as runtime:
+            env = os.environ.copy()
+            for name in ("DISPLAY", "WAYLAND_DISPLAY", "WAYLAND_SOCKET", "GDK_BACKEND"):
+                env.pop(name, None)
+            env.update(XDG_RUNTIME_DIR=runtime, GSETTINGS_BACKEND="memory",
+                       LIBGL_ALWAYS_SOFTWARE="1", TAURI_WEBVIEW_AUTOMATION="true")
+            subprocess.run(["dbus-run-session", "--", "mutter", "--headless", "--no-x11",
+                            "--virtual-monitor", "x".join(map(str, MONITOR)),
+                            "--", sys.executable, __file__, "--check-window"], env=env, check=True)
