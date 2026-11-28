@@ -52,7 +52,8 @@ Linux CI compiles the release executable with the bundled-asset production proto
 | --- | --- |
 | package.json / .nvmrc | JS dependencies, scripts, and pinned Node and pnpm versions |
 | pnpm-lock.yaml / pnpm-workspace.yaml | Locked JS dependencies and install-script policy. On Linux x64, esbuild uses its platform package with its postinstall script disabled. |
-| vite.config.ts | Loopback development server, production build and test environment |
+| frontend/vite.config.ts | Loopback development server, production build and test environment |
+| frontend/tsconfig.json | TypeScript settings for the React app, its tests and the Vite config |
 | frontend/src/main.tsx | Mounts the React app into frontend/index.html |
 | frontend/src/App.tsx | Welcome view and local UI state |
 | frontend/src/styles.css | Styles for the welcome screen |
