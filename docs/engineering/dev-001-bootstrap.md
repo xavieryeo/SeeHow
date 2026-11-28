@@ -53,15 +53,17 @@ Linux CI compiles the release executable with the bundled-asset production proto
 | package.json / .nvmrc | JS dependencies, scripts, and pinned Node and pnpm versions |
 | pnpm-lock.yaml / pnpm-workspace.yaml | Locked JS dependencies and install-script policy. On Linux x64, esbuild uses its platform package with its postinstall script disabled. |
 | vite.config.ts | Loopback development server, production build and test environment |
-| src/main.tsx | React entry point; mounts App into index.html |
-| src/App.tsx | Welcome view and local UI state |
-| src/styles.css | Small responsive baseline; not the final design system |
+| frontend/src/main.tsx | Mounts the React app into frontend/index.html |
+| frontend/src/App.tsx | Welcome view and local UI state |
+| frontend/src/styles.css | Styles for the welcome screen |
 | src-tauri/Cargo.toml / rust-toolchain.toml | Rust dependencies and toolchain |
 | src-tauri/build.rs | Tauri build-time configuration/assets integration |
 | src-tauri/src/main.rs | Native application entry point; starts event loop |
 | src-tauri/tauri.conf.json | Window, assets, CSP and capability policy |
 | tests/security.test.mjs | Static regression checks for the intentionally small exposed surface |
-| .github/workflows/dev-001.yml | Linux desktop CI and lockfile review gate |
+| .github/workflows/ci.yml | Builds and tests the frontend and native app in one Linux job |
+
+For a guide to the seven automated checks and how to run them, see the [test overview](../../README.md).
 
     Human input
         |

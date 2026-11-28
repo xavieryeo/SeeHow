@@ -55,7 +55,7 @@ jobs:
         timeout-minutes: 3
         env:
           TAURI_WEBVIEW_AUTOMATION: "true"
-        run: dbus-run-session -- xvfb-run -a /usr/bin/python3 .github/scripts/desktop-smoke.py
+        run: dbus-run-session -- xvfb-run -a /usr/bin/python3 tests/desktop-smoke.py
       - run: git diff --exit-code -- src-tauri/Cargo.lock
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
