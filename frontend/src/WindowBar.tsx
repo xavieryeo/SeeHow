@@ -206,9 +206,7 @@ export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
         onClose={() => menuButton.current?.focus()}
       >
         <h2 id="about-heading">About lets-see</h2>
-        <p>
-          A local desktop workbench for developing and inspecting AI agents.
-        </p>
+        <p>A local, terminal-first engineering workbench.</p>
         <form method="dialog">
           <Button type="submit" autoFocus>
             OK

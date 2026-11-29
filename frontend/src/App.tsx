@@ -23,9 +23,7 @@ export function App() {
             &gt;_
           </div>
           <h1>lets-see</h1>
-          <p className="intro">
-            A workbench for developing, inspecting and securing AI agents.
-          </p>
+          <p className="intro">A terminal-first engineering workbench.</p>
           <label className="theme-picker">
             Theme
             <select
