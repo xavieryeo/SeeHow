@@ -13,40 +13,40 @@ Information architecture (IA) defines what exists in the product, what each thin
 
 The objects are defined across many requirements, but not as one model:
 
-- sessions and processes ([#19], [#84]);
-- command records [#262];
-- workspaces [#113] and profiles [#253];
-- baselines and change sets ([#283], [#284]);
-- graphs ([#97], [#112]) and policy decisions [#87];
-- the inspector [#106];
-- settings (DEV-005 [#227]) and AI accounts ([#2], [#6], [#374]).
+- sessions and processes;
+- command records;
+- workspaces and profiles;
+- baselines and change sets;
+- graphs and policy decisions;
+- the inspector;
+- settings and AI accounts.
 
-There is no glossary and no rule for where a new feature's UI belongs. DEV-004 [#226] sets one constraint: no permanent IDE-style activity bar.
+There is no glossary and no rule for where a new feature's UI belongs.
 
 ## Object model
 
 ```text
 Window
-└── Workspace: layout, open tabs, workspace settings              [#113]
+└── Workspace: layout, open tabs, workspace settings
     ├── Tab: one place
-    │   ├── Terminal layout ── Panes ── Session (one per pane)    [#102]
-    │   ├── Change review                                         [#111], M6
-    │   ├── File, editor, or diff and merge view                  [#370]–[#372], M6
-    │   ├── Commit graph                                          [#373], M6
-    │   ├── Architecture or execution graph                       [#97], [#112], M7–M8
+    │   ├── Terminal layout ── Panes ── Session (one per pane)
+    │   ├── Change review                                         M6
+    │   ├── File, editor, or diff and merge view                  M6
+    │   ├── Commit graph                                          M6
+    │   ├── Architecture or execution graph                       M7–M8
     │   └── Settings
     └── Side panels, opened on demand
-        ├── Files (left)                                          [#370]
-        └── Inspector (right)                                     [#106]
+        ├── Files (left)
+        └── Inspector (right)
 
-Session, started from a Profile (program, arguments, directory, environment, authority)   [#253], [#267]
-├── Transport: local PTY, system SSH, container, ...                [#341]
-├── Authority: native, restricted, agent or remote                  [#205]
-└── Processes ── Command records: text, launch directory, start and end, exit, output range   [#262]
+Session, started from a Profile (program, arguments, directory, environment, authority)
+├── Transport: local PTY, system SSH, container, ...
+├── Authority: native, restricted, agent or remote
+└── Processes ── Command records: text, launch directory, start and end, exit, output range
 
-Repository ── Baseline ── Change set ── Hunks                       [#283], [#284]
-Policy decision ── Session, Command                                 [#87]
-AI account (API key or subscription) ── Agent profile               [#2], [#6], [#374], [#278]
+Repository ── Baseline ── Change set ── Hunks
+Policy decision ── Session, Command
+AI account (API key or subscription) ── Agent profile
 ```
 
 ## Glossary
@@ -62,7 +62,7 @@ Use these words consistently in the UI, documentation, issues and, where practic
 | Profile        | A saved recipe for starting a session                                                               | A theme or a user account                                  |
 | Command        | One recognised execution in a session                                                               | Any line of output                                         |
 | Command record | What is known about a command: text, launch directory, times, exit status, output range, provenance | The output itself                                          |
-| Block          | How a command record appears in the terminal [#231]                                                 | A pane                                                     |
+| Block          | How a command record appears in the terminal                                                        | A pane                                                     |
 | Authority      | What a session may do, and what enforces it                                                         | A user role                                                |
 | Inspector      | The side panel showing details of the focused item                                                  | A separate window                                          |
 | Baseline       | The recorded repository state before a run                                                          | A commit                                                   |
@@ -98,67 +98,27 @@ When a new feature needs UI, place it like this:
 
 ## Settings structure
 
-| Section          | Scope     | Examples                                                                    | Source                         |
-| ---------------- | --------- | --------------------------------------------------------------------------- | ------------------------------ |
-| Appearance       | App       | Theme, fonts, density, reduced motion                                       | DEV-005 [#227]                 |
-| Terminal         | App       | Scrollback, cursor, bell, paste warnings, clipboard access, links           | [#250], [#251], [#269], [#270] |
-| Profiles         | App       | Shells, SSH connections, agent profiles                                     | [#253], [#343], [#278]         |
-| Keyboard         | App       | Shortcuts and their conflicts                                               | [#249]                         |
-| Security         | App       | Restricted backends, enforcement status                                     | M4                             |
-| AI accounts      | App       | API keys and subscriptions                                                  | [#2], [#6], [#374]             |
-| Privacy and data | App       | History retention, sensitive sessions, export redaction, delete stored data | [#131], [#133], [#274]         |
-| Workspace        | Workspace | Folder, layout, workspace profiles                                          | [#134]                         |
+| Section          | Scope     | Examples                                                                    |
+| ---------------- | --------- | --------------------------------------------------------------------------- |
+| Appearance       | App       | Theme, fonts, density, reduced motion                                       |
+| Terminal         | App       | Scrollback, cursor, bell, paste warnings, clipboard access, links           |
+| Profiles         | App       | Shells, SSH connections, agent profiles                                     |
+| Keyboard         | App       | Shortcuts and their conflicts                                               |
+| Security         | App       | Restricted backends, enforcement status                                     |
+| AI accounts      | App       | API keys and subscriptions                                                  |
+| Privacy and data | App       | History retention, sensitive sessions, export redaction, delete stored data |
+| Workspace        | Workspace | Folder, layout, workspace profiles                                          |
 
-Credentials are never stored with settings [#132]. Settings live under the application ID chosen in [visual identity](visual-identity.md#application-id-decide-soon).
+Credentials are never stored with settings. Settings live under the application ID chosen in [visual identity](visual-identity.md#application-id-decide-soon).
 
 ## Hierarchy inside a terminal tab
 
 - **Terminal content comes first,** then command records, then metadata. Records and metadata never push terminal content around.
-- **Command blocks appear only where boundaries are reliable** [#262]. Elsewhere the terminal behaves as a plain terminal.
+- **Command blocks appear only where boundaries are reliable.** Elsewhere the terminal behaves as a plain terminal.
 - **Output range:** a command record points into the output; the output stays the authoritative text.
 
 ## Open questions
 
 - Is a workspace tied to one folder? Proposed: a folder is optional, so a workspace without one still works.
-- Settings as a tab or as a separate window? Proposed: a tab, because the app has one window until FR-U18 [#115].
-- Do agent sessions get their own tab type or stay terminal tabs with an Agent badge? Proposed: terminal tabs with a badge, decided with ADR-024 [#241].
-
-[#2]: https://github.com/xavieryeo/lets-see/issues/2
-[#6]: https://github.com/xavieryeo/lets-see/issues/6
-[#19]: https://github.com/xavieryeo/lets-see/issues/19
-[#84]: https://github.com/xavieryeo/lets-see/issues/84
-[#87]: https://github.com/xavieryeo/lets-see/issues/87
-[#97]: https://github.com/xavieryeo/lets-see/issues/97
-[#102]: https://github.com/xavieryeo/lets-see/issues/102
-[#106]: https://github.com/xavieryeo/lets-see/issues/106
-[#111]: https://github.com/xavieryeo/lets-see/issues/111
-[#112]: https://github.com/xavieryeo/lets-see/issues/112
-[#113]: https://github.com/xavieryeo/lets-see/issues/113
-[#115]: https://github.com/xavieryeo/lets-see/issues/115
-[#131]: https://github.com/xavieryeo/lets-see/issues/131
-[#132]: https://github.com/xavieryeo/lets-see/issues/132
-[#133]: https://github.com/xavieryeo/lets-see/issues/133
-[#134]: https://github.com/xavieryeo/lets-see/issues/134
-[#205]: https://github.com/xavieryeo/lets-see/issues/205
-[#226]: https://github.com/xavieryeo/lets-see/issues/226
-[#227]: https://github.com/xavieryeo/lets-see/issues/227
-[#231]: https://github.com/xavieryeo/lets-see/issues/231
-[#241]: https://github.com/xavieryeo/lets-see/issues/241
-[#249]: https://github.com/xavieryeo/lets-see/issues/249
-[#250]: https://github.com/xavieryeo/lets-see/issues/250
-[#251]: https://github.com/xavieryeo/lets-see/issues/251
-[#253]: https://github.com/xavieryeo/lets-see/issues/253
-[#262]: https://github.com/xavieryeo/lets-see/issues/262
-[#267]: https://github.com/xavieryeo/lets-see/issues/267
-[#269]: https://github.com/xavieryeo/lets-see/issues/269
-[#270]: https://github.com/xavieryeo/lets-see/issues/270
-[#274]: https://github.com/xavieryeo/lets-see/issues/274
-[#278]: https://github.com/xavieryeo/lets-see/issues/278
-[#283]: https://github.com/xavieryeo/lets-see/issues/283
-[#284]: https://github.com/xavieryeo/lets-see/issues/284
-[#341]: https://github.com/xavieryeo/lets-see/issues/341
-[#343]: https://github.com/xavieryeo/lets-see/issues/343
-[#370]: https://github.com/xavieryeo/lets-see/issues/370
-[#372]: https://github.com/xavieryeo/lets-see/issues/372
-[#373]: https://github.com/xavieryeo/lets-see/issues/373
-[#374]: https://github.com/xavieryeo/lets-see/issues/374
+- Settings as a tab or as a separate window? Proposed: a tab, because the app has one window.
+- Do agent sessions get their own tab type or stay terminal tabs with an Agent badge? Proposed: terminal tabs with a badge.

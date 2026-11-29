@@ -2,8 +2,8 @@
 
 - **Status:** Proposed for review
 - **Date:** 2026-11-29
-- **Applies to:** the lets-see desktop workbench (Tauri, React and WebKitGTK) on Ubuntu 26.04 LTS [#168]
-- **Direction:** ADR-016, terminal first [#233]
+- **Applies to:** the lets-see desktop workbench (Tauri, React and WebKitGTK) on Ubuntu 26.04 LTS
+- **Direction:** terminal first
 
 These documents describe how lets-see should look, behave and be checked. They cover eleven related terms that are often used interchangeably. This page:
 
@@ -14,19 +14,19 @@ These documents describe how lets-see should look, behave and be checked. They c
 
 ## Documents
 
-| Document                                                            | Answers                                                                               | Status                        |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------- |
-| [Design philosophy](design-philosophy.md)                           | Why is a design right, and which principle wins in a conflict?                        | Proposed                      |
-| [Creative direction](creative-direction.md)                         | What experience are we aiming for, and what should it never feel like?                | Proposed                      |
-| [Brand aesthetics](brand-aesthetics.md)                             | Which qualities should the product express?                                           | Proposed                      |
-| [Visual identity](visual-identity.md)                               | How is lets-see recognised: name, mark, icon, colour, type?                           | Proposed                      |
-| [Design language](design-language.md)                               | What do shapes, colours, type, icons, motion and words mean in the UI?                | Proposed                      |
-| [Design system](design-system.md)                                   | Which tokens, components and patterns implement the language, and how do they change? | Proposed; builds on [PR #314] |
-| [Information architecture](information-architecture.md)             | What exists, what is it called and where does it live?                                | Proposed                      |
-| [Navigation and workflow architecture](navigation-and-workflows.md) | How do people move around and complete tasks?                                         | Proposed                      |
-| [Behavioural defaults](behavioural-defaults.md)                     | What does the app do before anyone changes a setting?                                 | Proposed                      |
-| [Design guardrails](design-guardrails.md)                           | What must never ship, and what stops it?                                              | Proposed                      |
-| [Visual regression testing](visual-regression-testing.md)           | How is unintended visual change caught before merge?                                  | Proposed                      |
+| Document                                                            | Answers                                                                               | Status   |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | -------- |
+| [Design philosophy](design-philosophy.md)                           | Why is a design right, and which principle wins in a conflict?                        | Proposed |
+| [Creative direction](creative-direction.md)                         | What experience are we aiming for, and what should it never feel like?                | Proposed |
+| [Brand aesthetics](brand-aesthetics.md)                             | Which qualities should the product express?                                           | Proposed |
+| [Visual identity](visual-identity.md)                               | How is lets-see recognised: name, mark, icon, colour, type?                           | Proposed |
+| [Design language](design-language.md)                               | What do shapes, colours, type, icons, motion and words mean in the UI?                | Proposed |
+| [Design system](design-system.md)                                   | Which tokens, components and patterns implement the language, and how do they change? | Proposed |
+| [Information architecture](information-architecture.md)             | What exists, what is it called and where does it live?                                | Proposed |
+| [Navigation and workflow architecture](navigation-and-workflows.md) | How do people move around and complete tasks?                                         | Proposed |
+| [Behavioural defaults](behavioural-defaults.md)                     | What does the app do before anyone changes a setting?                                 | Proposed |
+| [Design guardrails](design-guardrails.md)                           | What must never ship, and what stops it?                                              | Proposed |
+| [Visual regression testing](visual-regression-testing.md)           | How is unintended visual change caught before merge?                                  | Proposed |
 
 ## How the terms fit together
 
@@ -72,23 +72,22 @@ Visual regression testing .... how unintended visual change is caught
 
 **Exists:** principles scattered through the backlog:
 
-- terminal first (ADR-016 [#233]);
-- UI claims must reflect real enforcement (SI-15 [#154]);
-- accessibility (NFR-13 [#182]);
-- core work without inspectors (NFR-21 [#190]);
-- no activity bar and only truthful status (DEV-004 [#226]).
+- terminal first;
+- UI claims must reflect real enforcement;
+- accessibility;
+- core work without inspectors.
 
 **Gap:** one ranked statement that settles trade-offs, with examples.
 
 ### Creative direction
 
-**Exists:** nothing written. [PR #314] replaces the agent-era tagline with ADR-016's description as an interim line.
+**Exists:** nothing written. The current code replaces the agent-era tagline with an interim terminal-first description.
 
 **Gap:** a north star, mood, anti-references and signature moments.
 
 ### Brand aesthetics
 
-**Exists:** implied by [PR #314]: neutral surfaces, one accent, hairlines, system fonts.
+**Exists:** implied by the current code: neutral surfaces, one accent, hairlines, system fonts.
 
 **Gap:** named qualities and simple review tests. The welcome screen's large rounded cards should not carry into tool surfaces.
 
@@ -100,11 +99,11 @@ Visual regression testing .... how unintended visual change is caught
 
 - an SVG master and a symbolic icon for GNOME;
 - a current tagline and usage rules;
-- **an application ID.** `dev.lets-see.desktop` should be decided before settings persistence (DEV-005 [#227]) or packaging (DEV-007 [#229]), because Tauri derives the data directories from it.
+- **an application ID.** `dev.lets-see.desktop` should be decided before settings persistence or packaging, because Tauri derives the data directories from it.
 
 ### Design language
 
-**Exists:** control conventions in the ADR-011 implementation notes ([PR #314]).
+**Exists:** control conventions in the [ADR-011 implementation notes](../architecture/adr/ADR-011-design-system.md).
 
 **Gaps:**
 
@@ -114,7 +113,7 @@ Visual regression testing .... how unintended visual change is caught
 
 ### Design system
 
-**Exists:** PR #314 adds 26 tokens, Light, Dark and System themes, nine control types, a development showcase and component tests.
+**Exists:** the current code has 26 tokens, Light, Dark and System themes, nine control types, a development showcase and component tests.
 
 **Gaps:**
 
@@ -130,7 +129,7 @@ Visual regression testing .... how unintended visual change is caught
 
 ### Navigation and workflow architecture
 
-**Exists:** DEV-002 and DEV-003 key handling, #231 selection keys, and the layout plans in DEV-004.
+**Exists:** key handling for the app menu, tabs and dialogs, plus plans for selection-mode keys and the layout.
 
 **Gaps:**
 
@@ -139,7 +138,7 @@ Visual regression testing .... how unintended visual change is caught
 
 ### Behavioural defaults
 
-**Exists:** many defaults are decided in security and privacy issues (OSC 52 deny, fail closed, no telemetry, opt-in shell hooks), but they are not collected.
+**Exists:** many security and privacy defaults are decided (OSC 52 deny, fail closed, no telemetry, opt-in shell hooks), but they are not collected.
 
 **Gaps:**
 
@@ -168,29 +167,17 @@ Visual regression testing .... how unintended visual change is caught
 - **UI pull requests** link the documents they rely on and complete the [UI review checklist](design-guardrails.md#ui-review-checklist).
 - **Owner sign-off** is needed to change the philosophy, creative direction, aesthetics, identity or guardrails.
 - **With the code:** the design system, defaults and visual baselines change in the same pull request as the code that uses them.
-- **Related decisions:** these documents do not replace ADRs. Component and dependency decisions stay in ADR-011 [#165]; analysis tooling in ADR-031 [#375].
+- **Related decisions:** these documents do not replace ADRs, which still record component, dependency and analysis-tooling decisions.
 
 ## Proposed follow-up issues
 
 These are not yet created; open them once the documents are accepted.
 
-1. Choose the application ID before DEV-005 and DEV-007 ([visual identity](visual-identity.md#application-id-decide-soon)).
+1. Choose the application ID before settings persistence and packaging ([visual identity](visual-identity.md#application-id-decide-soon)).
 2. Resolve the F10 and Ctrl+Q conflicts before terminal panes land in M1 ([navigation](navigation-and-workflows.md#current-state)).
 3. Visual regression phase 1: baselines and comparison in the smoke test ([visual regression testing](visual-regression-testing.md#coverage-plan)).
 4. Guardrail checks G-02, G-05 and G-04 as Node tests ([guardrails](design-guardrails.md#building-the-checks)).
 5. An SVG app icon, a symbolic icon and an outlined wordmark ([visual identity](visual-identity.md#app-icon-deliverables)).
-6. Choose the tagline that replaces PR #314's interim line ([visual identity](visual-identity.md#tagline)).
+6. Choose the tagline that replaces the interim line ([visual identity](visual-identity.md#tagline)).
 7. Add tokens for status, authority, selection and the terminal palette as M1 and M2 need them ([design system](design-system.md#proposed-token-additions)).
-8. Choose an icon set, recording the decision in the ADR-011 notes ([design language](design-language.md#iconography)).
-
-[#154]: https://github.com/xavieryeo/lets-see/issues/154
-[#165]: https://github.com/xavieryeo/lets-see/issues/165
-[#168]: https://github.com/xavieryeo/lets-see/issues/168
-[#182]: https://github.com/xavieryeo/lets-see/issues/182
-[#190]: https://github.com/xavieryeo/lets-see/issues/190
-[#226]: https://github.com/xavieryeo/lets-see/issues/226
-[#227]: https://github.com/xavieryeo/lets-see/issues/227
-[#229]: https://github.com/xavieryeo/lets-see/issues/229
-[#233]: https://github.com/xavieryeo/lets-see/issues/233
-[#375]: https://github.com/xavieryeo/lets-see/issues/375
-[PR #314]: https://github.com/xavieryeo/lets-see/pull/314
+8. Choose an icon set, recording the decision in the [ADR-011 notes](../architecture/adr/ADR-011-design-system.md) ([design language](design-language.md#iconography)).

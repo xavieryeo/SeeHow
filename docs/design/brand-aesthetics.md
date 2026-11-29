@@ -11,7 +11,7 @@ Brand aesthetics are the visual and emotional qualities that express the product
 
 ## Current state
 
-[PR #314] already shows most of the intended qualities: neutral surfaces, one accent colour, hairline borders, system fonts, small control radii and very little ornament. Two things still read as a web page rather than a desktop tool: the large rounded cards (`--radius-panel`, 0.75rem) and the large display heading on the welcome screen. Both are reasonable for a welcome page and should not carry over to surfaces that tile with the terminal.
+The current design-system code already shows most of the intended qualities: neutral surfaces, one accent colour, hairline borders, system fonts, small control radii and very little ornament. Two things still read as a web page rather than a desktop tool: the large rounded cards (`--radius-panel`, 0.75rem) and the large display heading on the welcome screen. Both are reasonable for a welcome page and should not carry over to surfaces that tile with the terminal.
 
 ## Qualities
 
@@ -53,5 +53,3 @@ README, release notes and any website follow the same qualities:
 - fixture or demo data is labelled as such.
 
 Voice inside the app is part of the [design language](design-language.md#voice-and-tone).
-
-[PR #314]: https://github.com/xavieryeo/lets-see/pull/314

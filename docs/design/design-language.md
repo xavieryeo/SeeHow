@@ -12,7 +12,7 @@ The design language is the vocabulary and grammar of the interface: layout, shap
 
 ## Current state
 
-The ADR-011 implementation notes in [PR #314] define conventions for buttons, fields, switches, tooltips, dialogs and tabs. Not yet defined:
+The [ADR-011 implementation notes](../architecture/adr/ADR-011-design-system.md) define conventions for buttons, fields, switches, tooltips, dialogs and tabs. Not yet defined:
 
 - colour roles beyond accent, focus and error;
 - the vocabulary for status, authority and provenance;
@@ -50,13 +50,13 @@ Colour is a signal, not decoration.
 Rules:
 
 - Never use colour alone; pair it with an icon, text or shape (WCAG 1.4.1).
-- Success is quiet. A command that exits 0 gets no emphasis by default; only known failures show their exit code [#231].
+- Success is quiet. A command that exits 0 gets no emphasis by default; only known failures show their exit code.
 - Red is reserved for failure and destruction. It never decorates.
 - Diff colours must stay distinguishable for common colour-vision deficiencies. Always pair them with `+` and `−` markers.
 
 ## Status vocabulary
 
-Sessions and commands use the same words everywhere: UI, inspector, exports and docs. The session states follow FR-A02 [#19].
+Sessions and commands use the same words everywhere: UI, inspector, exports and docs.
 
 | State           | Applies to       | Shown as                                                            |
 | --------------- | ---------------- | ------------------------------------------------------------------- |
@@ -72,7 +72,7 @@ Sessions and commands use the same words everywhere: UI, inspector, exports and 
 
 ## Authority vocabulary
 
-These are the four session types from AC-14 [#205] and ADR-023 [#240].
+These are the four session types.
 
 | Authority  | Badge                    | Meaning                                                          |
 | ---------- | ------------------------ | ---------------------------------------------------------------- |
@@ -87,11 +87,11 @@ Rules:
 - A badge uses an icon and a label, never colour alone.
 - Authority comes from the runtime, never from terminal output.
 - "Native" is the normal case for your own shell. It is shown neutrally, not as an alarm.
-- A Remote badge appears only for a managed connection [#343]. Typing `ssh` in a native shell leaves the session native, because the app cannot verify the remote side.
+- A Remote badge appears only for a managed connection. Typing `ssh` in a native shell leaves the session native, because the app cannot verify the remote side.
 
 ## Provenance vocabulary
 
-Provenance says where a fact came from (FR-TERM-59 [#339]).
+Provenance says where a fact came from.
 
 | Provenance | Meaning                                              | Visual                                                           |
 | ---------- | ---------------------------------------------------- | ---------------------------------------------------------------- |
@@ -114,8 +114,8 @@ Provenance says where a fact came from (FR-TERM-59 [#339]).
 
 ## Iconography
 
-- One icon set, line style, on a 16 px grid in chrome. **Open question:** GNOME's symbolic icons for native consistency, or a general set such as Lucide (ISC licence) for coverage. Check licence and coverage before choosing, and record the choice in the ADR-011 notes [#165].
-- Icon-only buttons have an accessible name and a tooltip (ADR-011 notes).
+- One icon set, line style, on a 16 px grid in chrome. **Open question:** GNOME's symbolic icons for native consistency, or a general set such as Lucide (ISC licence) for coverage. Check licence and coverage before choosing, and record the choice in the [ADR-011 notes](../architecture/adr/ADR-011-design-system.md).
+- Icon-only buttons have an accessible name and a tooltip.
 - No sparkle icon for AI. AI features are labelled by what they do.
 
 ## Motion
@@ -139,18 +139,9 @@ Provenance says where a fact came from (FR-TERM-59 [#339]).
 | Data                         | Format                                                                                    |
 | ---------------------------- | ----------------------------------------------------------------------------------------- |
 | Times in the UI              | Local time, following GNOME's 12- or 24-hour clock setting                                |
-| Times in details and exports | Full timestamp with time zone, ISO 8601 [#231]                                            |
+| Times in details and exports | Full timestamp with time zone, ISO 8601                                                   |
 | Durations                    | "850 ms", "4.2 s", "3 min 12 s"                                                           |
 | Exit status                  | "exit 1"; signals by name, for example "SIGINT"                                           |
 | Paths                        | Monospace; `~` for the home folder in compact views; the full path in details and exports |
 | File sizes                   | Decimal units ("1.4 MB"), following Ubuntu's units policy                                 |
 | Counts                       | Thousands separators for the current locale                                               |
-
-[#19]: https://github.com/xavieryeo/lets-see/issues/19
-[#165]: https://github.com/xavieryeo/lets-see/issues/165
-[#205]: https://github.com/xavieryeo/lets-see/issues/205
-[#231]: https://github.com/xavieryeo/lets-see/issues/231
-[#240]: https://github.com/xavieryeo/lets-see/issues/240
-[#339]: https://github.com/xavieryeo/lets-see/issues/339
-[#343]: https://github.com/xavieryeo/lets-see/issues/343
-[PR #314]: https://github.com/xavieryeo/lets-see/pull/314

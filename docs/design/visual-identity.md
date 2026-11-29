@@ -16,9 +16,9 @@ Visual identity is the set of concrete, recognisable elements and the rules for 
 | Name     | "lets-see", lowercase, in the title bar and welcome heading                  | Usage rules not written                                     |
 | Mark     | `>_` prompt in a rounded square, accent on a raised surface (welcome screen) | No vector master                                            |
 | App icon | `src-tauri/icons/icon.png`, 32×32 PNG of the same motif                      | No scalable or symbolic icon; too small for packaging       |
-| Accent   | `--accent`: #234c90 light, #a8c7ff dark ([PR #314])                          | Brand and semantic colour not separated in writing          |
+| Accent   | `--accent`: #234c90 light, #a8c7ff dark                                      | Brand and semantic colour not separated in writing          |
 | Wordmark | System UI sans, bold, tracking −0.04em                                       | Depends on installed fonts                                  |
-| Tagline  | Interim: "A terminal-first engineering workbench" ([PR #314])                | No tagline chosen yet                                       |
+| Tagline  | Interim: "A terminal-first engineering workbench"                            | No tagline chosen yet                                       |
 | App ID   | Tauri identifier `dev.lets-see.desktop`                                      | See below: decide before packaging and settings persistence |
 
 ## Name
@@ -34,7 +34,7 @@ Linux desktop entries, AppStream metadata, icon file names and D-Bus names are c
 - with the `.desktop` suffix, the desktop entry would conventionally be named `dev.lets-see.desktop.desktop`;
 - the D-Bus specification discourages hyphens in bus names.
 
-Tauri also derives the app's data and config directories from this identifier, so changing it after DEV-005 settings persistence [#227] or DEV-007 packaging [#229] would strand existing settings. **Proposed:** choose an ID based on a domain the project controls, without hyphens or a `.desktop` suffix (for example `<reverse-domain>.LetsSee`), before either of those lands.
+Tauri also derives the app's data and config directories from this identifier, so changing it after settings persistence or packaging would strand existing settings. **Proposed:** choose an ID based on a domain the project controls, without hyphens or a `.desktop` suffix (for example `<reverse-domain>.LetsSee`), before either of those lands.
 
 ## Logomark
 
@@ -51,7 +51,7 @@ Tauri also derives the app's data and config directories from this identifier, s
 
 ## App icon deliverables
 
-Needed before DEV-007 packaging [#229]. Check the current GNOME app icon guidelines when drawing.
+Needed before packaging. Check the current GNOME app icon guidelines when drawing.
 
 | Asset              | Format and location                                          | Used by                         |
 | ------------------ | ------------------------------------------------------------ | ------------------------------- |
@@ -76,17 +76,11 @@ Needed before DEV-007 packaging [#229]. Check the current GNOME app icon guideli
 
 ## Tagline
 
-**Proposed:** "See what ran, what changed, and what it was allowed to do." ([Creative direction](creative-direction.md#north-star)). [PR #314] replaces the agent-era line with ADR-016's description as an interim. Replace the interim line once this tagline is accepted.
+**Proposed:** "See what ran, what changed, and what it was allowed to do." ([Creative direction](creative-direction.md#north-star)). The current code uses "A terminal-first engineering workbench" as an interim line. Replace the interim line once this tagline is accepted.
 
 ## Imagery and screenshots
 
 - Show the real UI only; never present mock-ups as the product.
-- Use the default window size (900×620), both themes, and the target environment (Ubuntu 26.04 LTS, WebKitGTK) [#168].
+- Use the default window size (900×620), both themes, and the target environment (Ubuntu 26.04 LTS, WebKitGTK).
 - Label fixture data as fixture data.
 - No stock imagery or illustrations of hackers, locks or robots.
-
-[#168]: https://github.com/xavieryeo/lets-see/issues/168
-[#227]: https://github.com/xavieryeo/lets-see/issues/227
-[#229]: https://github.com/xavieryeo/lets-see/issues/229
-[#233]: https://github.com/xavieryeo/lets-see/issues/233
-[PR #314]: https://github.com/xavieryeo/lets-see/pull/314

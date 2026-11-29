@@ -14,20 +14,19 @@ VRT checks appearance, not behaviour. Keyboard behaviour, accessibility semantic
 ## Current state
 
 - `tests/desktop-smoke.py` launches the release executable under headless Mutter with XWayland disabled, drives it through WebKitWebDriver, and saves one screenshot (`desktop-smoke.png`) as a CI artifact for people to inspect.
-- [PR #314] extends the smoke test to capture both themes.
+- The smoke test also captures both themes.
 - **Missing:** baselines, automated comparison, determinism controls and an update workflow.
-- DEV-003 [#225] asks for "visual regression evidence".
 
 ## Approach
 
 Use the real app in the real engine. lets-see renders in the system WebKitGTK inside Tauri, so screenshots from Chromium, or from a separately bundled WebKit build, would test a different engine ([G-20](design-guardrails.md)). The existing smoke harness already runs the release build on Ubuntu 26.04 LTS, so VRT extends it rather than adding a new framework.
 
-| Layer      | What it checks                                                                       | How                                                                                                                                         |
-| ---------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Tokens     | Contrast and theme completeness                                                      | Contrast test over token pairs ([G-04](design-guardrails.md)); not pixels                                                                   |
-| Components | Each shared component in each state, both themes                                     | Screenshots of the showcase, rendered in the app's WebView in a test build                                                                  |
-| App views  | Title bar, menus, dialogs and main layouts, both themes, several window sizes        | Screenshots of the release build through the smoke harness                                                                                  |
-| Terminal   | Rendering of fixture streams: colours, attributes, Unicode widths, cursor, selection | Terminal state snapshots from the conformance harness (DEV-018 [#361]) as the primary check, plus pixel baselines for theming and rendering |
+| Layer      | What it checks                                                                       | How                                                                                                                        |
+| ---------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| Tokens     | Contrast and theme completeness                                                      | Contrast test over token pairs ([G-04](design-guardrails.md)); not pixels                                                  |
+| Components | Each shared component in each state, both themes                                     | Screenshots of the showcase, rendered in the app's WebView in a test build                                                 |
+| App views  | Title bar, menus, dialogs and main layouts, both themes, several window sizes        | Screenshots of the release build through the smoke harness                                                                 |
+| Terminal   | Rendering of fixture streams: colours, attributes, Unicode widths, cursor, selection | Terminal state snapshots from the conformance harness as the primary check, plus pixel baselines for theming and rendering |
 
 For the terminal, state comes first. Whether a stream produced the right cells, attributes and cursor position is a conformance question, best answered by comparing terminal state. Pixels catch what state cannot: fonts, palette, cursor drawing, selection colour and pane borders.
 
@@ -87,30 +86,23 @@ The workflow keeps `contents: read`; nothing is committed automatically.
 
 ## Coverage plan
 
-| Phase | When                                       | Cases                                                                                                                                                                                                          |
-| ----- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1     | Now (M0)                                   | Welcome screen; menu open; About dialog. Light and Dark at 900×620, and the welcome screen at 420×380. About 8 images.                                                                                         |
-| 2     | After PR #314 merges                       | Showcase: each control in default, focus, disabled, error and loading states, both themes                                                                                                                      |
-| 3     | M1, with DEV-009 [#295] and DEV-018 [#361] | Terminal fixtures: 16, 256 and 24-bit colour charts; SGR attributes; CJK, emoji and combining characters; box drawing; cursor shapes; selection; an alternate-screen program; the scrollback truncation notice |
-| 4     | M3                                         | Tabs, panes, status bar, command palette, settings; scale factor 2; forced colours where WebKitGTK supports them                                                                                               |
-| 5     | M6 onward                                  | File tree, editor, diff and merge view, commit graph, graph canvas                                                                                                                                             |
+| Phase | When                                               | Cases                                                                                                                                                                                                          |
+| ----- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1     | Now (M0)                                           | Welcome screen; menu open; About dialog. Light and Dark at 900×620, and the welcome screen at 420×380. About 8 images.                                                                                         |
+| 2     | M0                                                 | Showcase: each control in default, focus, disabled, error and loading states, both themes                                                                                                                      |
+| 3     | M1, with the terminal pane and conformance harness | Terminal fixtures: 16, 256 and 24-bit colour charts; SGR attributes; CJK, emoji and combining characters; box drawing; cursor shapes; selection; an alternate-screen program; the scrollback truncation notice |
+| 4     | M3                                                 | Tabs, panes, status bar, command palette, settings; scale factor 2; forced colours where WebKitGTK supports them                                                                                               |
+| 5     | M6 onward                                          | File tree, editor, diff and merge view, commit graph, graph canvas                                                                                                                                             |
 
 ## What VRT does not cover
 
 - **Behaviour and keyboard paths:** component and smoke tests.
 - **Accessibility semantics:** component tests and manual screen reader checks.
 - **Contrast:** the token contrast test.
-- **Performance:** latency and throughput tests (NFR-02 [#171], NFR-05 [#174]).
+- **Performance:** latency and throughput tests.
 
 ## Open questions
 
 - Pillow or `pixelmatch` for comparison?
 - How should the showcase be exposed to the release smoke test without shipping it ([G-09](design-guardrails.md))? Options: a separate test build, or loading the development build in the same harness.
 - How many window sizes per case before the suite becomes slow? Start with two and measure.
-
-[#171]: https://github.com/xavieryeo/lets-see/issues/171
-[#174]: https://github.com/xavieryeo/lets-see/issues/174
-[#225]: https://github.com/xavieryeo/lets-see/issues/225
-[#295]: https://github.com/xavieryeo/lets-see/issues/295
-[#361]: https://github.com/xavieryeo/lets-see/issues/361
-[PR #314]: https://github.com/xavieryeo/lets-see/pull/314
