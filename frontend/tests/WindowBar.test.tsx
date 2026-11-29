@@ -85,7 +85,7 @@ it("keeps buttons outside the drag target", async () => {
 it("moves keyboard focus into and out of the menu and ignores held shortcuts", async () => {
   await render();
   await key("F10");
-  expect(document.activeElement?.textContent).toBe("About lets-see");
+  expect(document.activeElement?.textContent).toBe("About SeeHow");
   await key("F10", { repeat: true });
   expect(host.querySelector("details")?.open).toBe(true);
   await key("Escape");

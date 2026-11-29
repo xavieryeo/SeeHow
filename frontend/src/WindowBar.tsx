@@ -135,7 +135,7 @@ export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
                 about.current?.showModal();
               }}
             >
-              About lets-see
+              About SeeHow
             </button>
             <button
               aria-keyshortcuts="Control+Q"
@@ -173,7 +173,7 @@ export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
           }}
           onDoubleClick={() => void run(toggleSize)}
         >
-          lets-see
+          SeeHow
         </span>
         <div className="window-buttons">
           <button
@@ -209,8 +209,8 @@ export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
         aria-labelledby="about-heading"
         onClose={() => menuButton.current?.focus()}
       >
-        <img className="brand" src="/lets-see.svg" alt="" />
-        <h2 id="about-heading">About lets-see</h2>
+        <img className="brand" src="/seehow.svg" alt="" />
+        <h2 id="about-heading">About SeeHow</h2>
         <p>
           A local desktop workbench for developing and inspecting AI agents.
         </p>

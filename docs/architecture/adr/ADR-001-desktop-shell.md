@@ -2,13 +2,13 @@
 
 - **Status:** Accepted — Tauri
 - **Date:** 2026-11-27 (proposed); 2026-11-29 (accepted)
-- **Issue:** [#1](https://github.com/xavieryeo/lets-see/issues/1)
+- **Issue:** [#1](https://github.com/xavieryeo/SeeHow/issues/1)
 - **Scope:** Desktop host only; the independent execution broker is a separate security concern
 - **Supporting rationale:** [Technology stack](../technology-stack.md)
 
 ## Context
 
-The product is a terminal-first engineering workbench ([ADR-016, #233](https://github.com/xavieryeo/lets-see/issues/233)). It needs a native PTY-backed terminal with tabs and panes, command records, inspectors, source and diff review and execution graphs, rendered with React and TypeScript. It also requires a Rust execution core that can run without the desktop client. We must not confuse a desktop framework's IPC restrictions with workload isolation.
+The product is a terminal-first engineering workbench ([ADR-016, #233](https://github.com/xavieryeo/SeeHow/issues/233)). It needs a native PTY-backed terminal with tabs and panes, command records, inspectors, source and diff review and execution graphs, rendered with React and TypeScript. It also requires a Rust execution core that can run without the desktop client. We must not confuse a desktop framework's IPC restrictions with workload isolation.
 
 This ADR was proposed when the product was an AI agent engineering workbench. The options and decision drivers below apply to both directions.
 
@@ -20,7 +20,7 @@ This ADR was proposed when the product was an AI agent engineering workbench. Th
 
 ## Decision
 
-**Use Tauri.** Accepted on 2026-11-29 on the evidence of DEV-001 ([#223](https://github.com/xavieryeo/lets-see/issues/223)) and DEV-002 ([#224](https://github.com/xavieryeo/lets-see/issues/224)). A Tauri 2 host with a React frontend builds and runs on Ubuntu 26.04 LTS (x86-64) under native Wayland. It grants five window permissions, has no custom commands or plugins and uses a restrictive production CSP. CI runs the release executable under headless Mutter with XWayland disabled.
+**Use Tauri.** Accepted on 2026-11-29 on the evidence of DEV-001 ([#223](https://github.com/xavieryeo/SeeHow/issues/223)) and DEV-002 ([#224](https://github.com/xavieryeo/SeeHow/issues/224)). A Tauri 2 host with a React frontend builds and runs on Ubuntu 26.04 LTS (x86-64) under native Wayland. It grants five window permissions, has no custom commands or plugins and uses a restrictive production CSP. CI runs the release executable under headless Mutter with XWayland disabled.
 
 Electron is no longer kept as a live fallback. Windowed UI, TypeScript, React and the headless Rust core were selected independently of this decision.
 
@@ -46,10 +46,10 @@ Verified before acceptance:
 
 Not yet collected. These are now validation work for later milestones, not preconditions:
 
-- Terminal renderer and PTY interaction: engine choice in ADR-017 ([#234](https://github.com/xavieryeo/lets-see/issues/234)), DEV-009 ([#295](https://github.com/xavieryeo/lets-see/issues/295)) and DEV-010 ([#296](https://github.com/xavieryeo/lets-see/issues/296)).
-- Lifecycle, versioned protocol, cancellation and recovery after runtime termination: DEV-006 ([#228](https://github.com/xavieryeo/lets-see/issues/228)).
-- Keyboard, mouse, accessibility, clipboard and theme behaviour on packaged builds, and reproducible startup, memory and rendering measurements: DEV-007 ([#229](https://github.com/xavieryeo/lets-see/issues/229)).
-- Diff rendering and large interactive graphs: [#111](https://github.com/xavieryeo/lets-see/issues/111), [#97](https://github.com/xavieryeo/lets-see/issues/97) and [#112](https://github.com/xavieryeo/lets-see/issues/112).
+- Terminal renderer and PTY interaction: engine choice in ADR-017 ([#234](https://github.com/xavieryeo/SeeHow/issues/234)), DEV-009 ([#295](https://github.com/xavieryeo/SeeHow/issues/295)) and DEV-010 ([#296](https://github.com/xavieryeo/SeeHow/issues/296)).
+- Lifecycle, versioned protocol, cancellation and recovery after runtime termination: DEV-006 ([#228](https://github.com/xavieryeo/SeeHow/issues/228)).
+- Keyboard, mouse, accessibility, clipboard and theme behaviour on packaged builds, and reproducible startup, memory and rendering measurements: DEV-007 ([#229](https://github.com/xavieryeo/SeeHow/issues/229)).
+- Diff rendering and large interactive graphs: [#111](https://github.com/xavieryeo/SeeHow/issues/111), [#97](https://github.com/xavieryeo/SeeHow/issues/97) and [#112](https://github.com/xavieryeo/SeeHow/issues/112).
 
 Markdown streaming and Monaco editing were evidence for the agent-first product and are no longer required.
 
