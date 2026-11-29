@@ -31,4 +31,4 @@ Desktop IPC minimization, content security policy, input validation and dependen
 
 ## Verification and follow-up
 
-DEV-001 tracks the native desktop build, lockfiles and interactive smoke checks. DEV-007 tracks installer packaging and measured compatibility on Ubuntu 26.04 LTS (x86-64). Retain framework-neutral runtime boundaries. ADR-001 remains provisional, and #168 tracks validation evidence.
+DEV-001 (#223) and DEV-002 (#224) delivered the native desktop build, lockfiles and interactive smoke checks. DEV-007 tracks installer packaging and measured compatibility on Ubuntu 26.04 LTS (x86-64). Retain framework-neutral runtime boundaries. ADR-001 was accepted on 2026-11-29 ([ADR-001](ADR-001-desktop-shell.md)), and #168 tracks validation evidence.
