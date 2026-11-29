@@ -27,10 +27,10 @@ The order matters: when two principles conflict, the higher one wins.
 
 ### 1. The terminal comes first
 
-The terminal is the product's primary surface, not one panel among many. Chrome is thin and quiet. Anything else appears when asked for and goes away when dismissed. Terminal fidelity and input latency beat every other visual concern.
+The terminal is the product's primary surface, not one panel among many. Chrome is thin and quiet. Anything else appears when asked for and goes away when dismissed. In the terminal, correctness and key-press latency come before polish: no styling or effect may delay the echo of a key press. A frame waits only when correctness requires it, for example while a program holds output for a synchronized update. This does not override legibility, accessibility or truthful status (principles 2, 3 and 8).
 
-- **We will:** open into a terminal; keep the terminal the largest region; let full-screen programs look as they do in any good terminal.
-- **We won't:** add a permanent activity bar or dashboard (DEV-004 [#226]); put decoration in the typing path; force command-block rendering into full-screen programs [#252].
+- **We will:** open into a terminal; keep the terminal the largest region; let full-screen programs look as they do in any good terminal; measure key-press-to-echo latency on the reference hardware against a terminal budget tighter than the general 100 ms UI target (NFR-02 [#171]).
+- **We won't:** force command-block rendering into full-screen programs [#252].
 
 ### 2. Show only what is true
 
@@ -91,6 +91,7 @@ Behave like a good citizen of GNOME on Wayland: follow system fonts, theme and m
 [#110]: https://github.com/xavieryeo/lets-see/issues/110
 [#112]: https://github.com/xavieryeo/lets-see/issues/112
 [#154]: https://github.com/xavieryeo/lets-see/issues/154
+[#171]: https://github.com/xavieryeo/lets-see/issues/171
 [#174]: https://github.com/xavieryeo/lets-see/issues/174
 [#179]: https://github.com/xavieryeo/lets-see/issues/179
 [#182]: https://github.com/xavieryeo/lets-see/issues/182
