@@ -19,9 +19,10 @@
   --text: #192438;
   --muted: #43536c;
   --border: #677b96;
-  --accent: #234c90;
-  --on-accent: #fff;
-  --accent-hover: #163768;
+  --accent: #fa8072;
+  --on-accent: #2b1410;
+  --accent-hover: #f7705f;
+  --accent-strong: #b8473b;
   --focus: #674319;
   --error: #9c263f;
   --on-error: #fff;
@@ -42,12 +43,13 @@
   --text: #e8edf5;
   --muted: #b6c1d2;
   --border: #8192ad;
-  --accent: #a8c7ff;
-  --on-accent: #152032;
-  --accent-hover: #c0d6ff;
+  --accent: #fa8072;
+  --on-accent: #2b1410;
+  --accent-hover: #fb9283;
+  --accent-strong: #fa8072;
   --focus: #f0c980;
-  --error: #ff9bb0;
-  --on-error: #32131d;
+  --error: #ff79c6;
+  --on-error: #33091f;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -285,7 +287,7 @@ select {
 }
 
 .switch input:checked {
-  border-color: var(--accent);
+  border-color: var(--accent-strong);
   color: var(--on-accent);
   background: var(--accent);
 }
