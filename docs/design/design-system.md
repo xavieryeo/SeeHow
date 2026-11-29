@@ -19,7 +19,7 @@ The design language says what the parts mean. The design system is how those mea
   - 12 themed colours: `canvas`, `surface`, `raised`, `text`, `muted`, `border`, `accent`, `on-accent`, `accent-hover`, `focus`, `error`, `on-error`.
 - **Themes:** Light, Dark and System, set through `data-theme` on the root element. Reduced motion sets `--duration-interaction` to 0. The switch supports forced colours.
 - **Controls:** `Button`, `IconButton`, labelled text field with error, switch, tooltip, tabs with roving focus, native select, native modal dialog, and the disclosure menu from DEV-002.
-- **Evidence:** a development-only showcase and 11 component tests. Measured contrast: lowest 7.60:1 for text and 4.00:1 for borders across both themes.
+- **Evidence:** a development-only showcase and 11 component tests. Contrast measured in WebKitGTK on Ubuntu 26.04: lowest 7.21:1 for text and 4.00:1 for borders across both themes.
 
 ## Architecture
 
@@ -51,15 +51,23 @@ Add each token when the first feature needs it, with a contrast check in both th
 
 Terminal colours are a separate set, because they serve programs rather than the app's chrome.
 
+- **Layers:**
+  - app chrome follows this design system and GNOME conventions, and meets [G-04](design-guardrails.md) in every theme;
+  - the terminal palette is the user's choice;
+  - 256-colour and 24-bit output render exactly as sent. Only the 16 ANSI colours, foreground, background, cursor and selection are themed.
 - **Tokens:** `--term-fg`, `--term-bg`, `--term-cursor`, `--term-cursor-text`, `--term-selection` and `--term-ansi-0` to `--term-ansi-15`.
-- **Defaults:** one palette per app theme. User-selectable schemes come later (FR-TERM-13 [#255]).
-- **Contrast:**
-  - default foreground on background at least 7:1;
-  - ANSI colours 0, 7, 8 and 15 are close to the background or foreground by design;
-  - the others, used as text on the default background, should reach 4.5:1.
-  - If the engine supports a minimum-contrast setting, decide with ADR-017 [#234] whether to enable it by default.
-- **Rendering:** 256-colour and 24-bit colour output render exactly as sent. Only the 16 ANSI colours are themed.
-- **Meaning:** terminal colours never carry app meaning. A red line of output is the program's choice, not an app error.
+- **Default palettes:** one per app theme.
+  - Default foreground on background at least 7:1.
+  - ANSI colours 0, 7, 8 and 15 are close to the background or foreground by design.
+  - The others, used as text on the default background, reach 4.5:1.
+- **User schemes** (FR-TERM-13 [#255]):
+  - any scheme is allowed, including ones below these targets, such as Gruvbox or Dracula;
+  - the scheme picker shows each colour's contrast against the scheme's background and flags those below 4.5:1;
+  - schemes are stored as light and dark pairs and follow the app's System, Light or Dark setting. A scheme without a variant for the current mode uses the default palette, unless the user pins it.
+- **Chrome with a user scheme:** pinning a scheme variant sets the chrome to the matching app theme. The session tab strip may take the terminal background. Text, accent, status and authority colours stay on app tokens.
+- **High contrast:** when GNOME's high-contrast setting is on, use a high-contrast palette and minimum contrast. Users can also turn minimum contrast on. Otherwise it is off, because it changes what programs drew. Whether the engine provides it is decided with ADR-017 [#234].
+- **Translucency:** none by default. Background opacity is a user setting for the terminal background only: no blur, never behind chrome text, and off while high contrast is on.
+- **Meaning:** terminal colours never carry app meaning. A red line of output is the program's choice, not an app error. A scheme cannot change how authority or status looks.
 
 ## Components
 

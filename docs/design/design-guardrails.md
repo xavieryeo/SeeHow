@@ -16,7 +16,7 @@ Guardrails are not preferences. "Use the accent for primary actions" is design l
 - **Partly enforced:**
   - the production CSP test (`tests/security.test.mjs`) keeps remote content out of the WebView (G-19);
   - [PR #314] zeroes motion under reduced motion (G-14);
-  - contrast was measured by hand in PR #314 (G-04).
+  - the smoke test in PR #314 checks contrast of the welcome screen and title bar in both themes, and the keyboard focus outline, in WebKitGTK (G-04).
 - **Written down but not enforced in UI code:** most of the rest, as security invariants and NFRs.
 
 ## Guardrails
