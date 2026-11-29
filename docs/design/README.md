@@ -104,15 +104,15 @@ The [behavioural defaults](behavioural-defaults.md) list each default with its r
 
 ### Design guardrails
 
-Design guardrails are the rules a design must never break, each paired with the check that enforces it. They come from the [design philosophy](design-philosophy.md), the security invariants and the accessibility requirements. Principles guide judgement; guardrails do not depend on judgement. A guardrail is only useful if a test, a lint rule or a named review step can catch a violation before merge.
+Design guardrails are the rules a design must never break, each paired with the check that enforces it. They come from the [design philosophy](design-philosophy.md) and the security invariants. Principles guide judgement; guardrails do not depend on judgement. A guardrail is only useful if a test, a lint rule or a named review step can catch a violation before merge.
 
 Guardrails are not preferences. "Use the accent for primary actions" is design language. "Never show a security state the backend has not reported" is a guardrail.
 
 ### Visual regression testing
 
-Visual regression testing (VRT) catches **unintended** visual change before merge. It renders known screens in a fixed environment, compares them with approved images (baselines), and fails when the difference goes past a threshold. Intended changes update the baselines in the same pull request, so reviewers see the before-and-after images. VRT enforces [G-15](design-guardrails.md).
+Visual regression testing (VRT) catches **unintended** visual change before merge. It renders known screens in a fixed environment, compares them with approved images (baselines), and fails when the difference goes past a threshold. Intended changes update the baselines in the same pull request, so reviewers see the before-and-after images. VRT enforces [G-10](design-guardrails.md).
 
-VRT checks appearance, not behaviour. Keyboard behaviour, accessibility semantics, contrast and performance have their own tests.
+VRT checks appearance, not behaviour. Keyboard behaviour and performance have their own tests.
 
 ## Working with these documents
 

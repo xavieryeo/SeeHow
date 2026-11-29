@@ -2,11 +2,10 @@
 
 ## Approach
 
-Use the real app in the real engine. SeeHow renders in the system WebKitGTK inside Tauri, so screenshots from Chromium, or from a separately bundled WebKit build, would test a different engine ([G-18](design-guardrails.md)). VRT extends the desktop smoke harness (`tests/desktop-smoke.py`), which runs the release build under headless Mutter on Ubuntu 26.04 LTS and drives it through WebKitWebDriver.
+Use the real app in the real engine. SeeHow renders in the system WebKitGTK inside Tauri, so screenshots from Chromium, or from a separately bundled WebKit build, would test a different engine ([G-13](design-guardrails.md)). VRT extends the desktop smoke harness (`tests/desktop-smoke.py`), which runs the release build under headless Mutter on Ubuntu 26.04 LTS and drives it through WebKitWebDriver.
 
 | Layer     | What it checks                                                                       | How                                                                                                                        |
 | --------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
-| Tokens    | Contrast and theme completeness                                                      | Contrast test over token pairs ([G-04](design-guardrails.md)); not pixels                                                  |
 | App views | Title bar, tab strip, status bar, menu and dialogs, both themes, two window sizes    | Screenshots of the release build through the smoke harness                                                                 |
 | Terminal  | Rendering of fixture streams: colours, attributes, Unicode widths, cursor, selection | Terminal state snapshots from the conformance harness as the primary check, plus pixel baselines for theming and rendering |
 
@@ -16,16 +15,16 @@ For the terminal, state comes first. Whether a stream produced the right cells, 
 
 Pixel comparisons are only meaningful in a stable environment.
 
-| Source of variation  | Control                                                                                                                                                                                    |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Engine and graphics  | The pinned `ubuntu-26.04` CI runner, WebKitGTK from the Ubuntu archive, software rendering (Mesa llvmpipe); versions recorded with the baselines                                           |
-| Fonts                | Install the reference desktop's default fonts in CI and record their package versions                                                                                                      |
-| Display              | Headless Mutter virtual monitor at a fixed resolution, scale factor 1                                                                                                                      |
-| Window size          | Fixed per case: default 900×620 and minimum 420×380                                                                                                                                        |
-| Motion               | Reduced motion forced through GNOME's animation setting where WebKitGTK follows it; otherwise a `data-visual-test` root attribute, set through WebDriver, applies the reduced-motion rules |
-| Caret and scrollbars | Hidden in visual test mode (`caret-color: transparent`; overlay scrollbars hidden)                                                                                                         |
-| Time and data        | Fixtures only; clocks and timestamps frozen in fixtures                                                                                                                                    |
-| Hover and focus      | Set explicitly through WebDriver actions; the pointer is moved away between cases                                                                                                          |
+| Source of variation  | Control                                                                                                                                          |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Engine and graphics  | The pinned `ubuntu-26.04` CI runner, WebKitGTK from the Ubuntu archive, software rendering (Mesa llvmpipe); versions recorded with the baselines |
+| Fonts                | Install the reference desktop's default fonts in CI and record their package versions                                                            |
+| Display              | Headless Mutter virtual monitor at a fixed resolution, scale factor 1                                                                            |
+| Window size          | Fixed per case: default 900×620 and minimum 420×380                                                                                              |
+| Motion               | Transitions and animations off: a `data-visual-test` root attribute, set through WebDriver, sets every duration to zero                          |
+| Caret and scrollbars | Hidden in visual test mode (`caret-color: transparent`; overlay scrollbars hidden)                                                               |
+| Time and data        | Fixtures only; clocks and timestamps frozen in fixtures                                                                                          |
+| Hover and focus      | Set explicitly through WebDriver actions; the pointer is moved away between cases                                                                |
 
 **Native popups.** WebKitGTK draws some controls outside the web page, such as the open list of a native `<select>`. WebView screenshots do not include them. Cover them by manual review or a compositor-level capture.
 
@@ -74,6 +73,4 @@ The workflow keeps `contents: read`; nothing is committed automatically.
 ## What VRT does not cover
 
 - **Behaviour and keyboard paths:** component and smoke tests.
-- **Accessibility semantics:** component tests and manual screen reader checks.
-- **Contrast:** the token contrast test.
 - **Performance:** latency and throughput tests.

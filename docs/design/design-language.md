@@ -5,7 +5,7 @@
 - **Regions.** Title bar, tab strip, terminal pane, status bar and overlays. Placement rules are in [information architecture](information-architecture.md#placement-rule).
 - **The terminal grid is protected.** The app UI never covers terminal cells, except overlays the user summoned, such as the app menu.
 - **Spacing scale.** 4, 8, 16, 24 and 32 px (`--space-xs` to `--space-xl` at the default 16 px root size).
-- **Density.** Rows in the app UI, such as tabs, menus and the status bar, target 32 px. Pointer targets are at least 24×24 px; prefer 32 px.
+- **Density.** Rows in the app UI, such as tabs, menus and the status bar, target 32 px.
 
 ## Shape and line
 
@@ -27,7 +27,6 @@ Colour is a signal, not decoration.
 
 Rules:
 
-- Never use colour alone; pair it with an icon, text or shape.
 - Red is reserved for failure and destruction. It never decorates.
 
 ## Status vocabulary
@@ -51,7 +50,6 @@ Sessions use the same words everywhere: in the UI and in docs.
 
 Rules:
 
-- A badge uses an icon and a label, never colour alone.
 - Authority comes from the runtime, never from terminal output.
 - "Native" is the normal case for your own shell. It is shown neutrally, not as an alarm.
 - Typing `ssh` in a native shell leaves the session native, because the app cannot verify the remote side.
@@ -81,12 +79,12 @@ Provenance says where a fact came from.
 ## Iconography
 
 - One icon set, line style, on a 16 px grid in the app UI. The choice is recorded in the [ADR-011 notes](../architecture/adr/ADR-011-design-system.md) after a licence and coverage check.
-- Icon-only buttons have an accessible name and a tooltip.
+- Icon-only buttons have a tooltip.
 
 ## Motion
 
 - Motion exists for **continuity** (where did this panel come from?) and **feedback**, never decoration.
-- Durations: `--duration-interaction` (120 ms) for state changes; at most 200 ms for panels. Both are zero when reduced motion is requested.
+- Durations: `--duration-interaction` (120 ms) for state changes; at most 200 ms for panels.
 - Never animate the terminal grid or scrolling output.
 - No perpetual spinners for long-running processes; show a static "Running" state. Use a spinner only for short waits caused by a user action, and a progress bar only when progress is real.
 

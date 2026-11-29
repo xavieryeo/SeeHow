@@ -9,13 +9,12 @@
 
 ## Appearance
 
-| Behaviour      | Default                                    | Why                               |
-| -------------- | ------------------------------------------ | --------------------------------- |
-| Theme          | System: follows the OS                     | Native; both themes are equals    |
-| Reduced motion | Follows the OS preference                  | Accessibility                     |
-| UI font        | System UI font                             | Native                            |
-| Terminal font  | GNOME's monospace font                     | Native; the user already chose it |
-| Window         | 900×620; minimum 420×380; custom title bar | `tauri.conf.json`                 |
+| Behaviour     | Default                                    | Why                               |
+| ------------- | ------------------------------------------ | --------------------------------- |
+| Theme         | System: follows the OS                     | Native; both themes are equals    |
+| UI font       | System UI font                             | Native                            |
+| Terminal font | GNOME's monospace font                     | Native; the user already chose it |
+| Window        | 900×620; minimum 420×380; custom title bar | `tauri.conf.json`                 |
 
 ## Sessions
 
@@ -49,13 +48,6 @@
 | Network                 | None initiated by the app             | No unsolicited traffic          |
 | Updates                 | No automatic updates or update checks | No unsolicited network traffic  |
 | Terminal output on disk | Not stored                            | Transcripts can contain secrets |
-
-## Accessibility
-
-| Behaviour      | Default                                                         | Why                  |
-| -------------- | --------------------------------------------------------------- | -------------------- |
-| Keyboard focus | Always visible                                                  | WCAG 2.4.7           |
-| Text scaling   | Follows GNOME's text scaling factor where WebKitGTK supports it | Native accessibility |
 
 ## Open questions
 

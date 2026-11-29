@@ -6,7 +6,6 @@
 - **App shortcuts use Ctrl+Shift+_key_.** Plain Ctrl+_key_, Alt+_key_ and function keys go to the program while the pane has focus.
 - **Escape** belongs to the program. The app handles it only while one of its own overlays is open.
 - **Focus regions:** title bar, tab strip, pane and status bar. Outside the pane, F6 and Shift+F6 cycle between regions.
-- **Leaving the pane by keyboard** is always possible through an app shortcut. There are no keyboard traps (WCAG 2.1.2).
 - **Focus returns** to the element that opened an overlay when it closes.
 
 ## Shortcuts
@@ -45,7 +44,3 @@ Each workflow lists its steps, feedback and failure handling. These are the flow
 ### W2. Connect to a remote host
 
 Typing `ssh` in the native shell leaves the session "Native". The app cannot verify the remote side, so it does not claim it.
-
-## Open questions
-
-- Which app shortcut leaves the pane, so that keyboard users can reach the Menu button and the other regions?
