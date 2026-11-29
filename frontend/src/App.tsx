@@ -14,9 +14,7 @@ export function App() {
       {desktop && <WindowBar desktop={desktop} />}
       <div className="window-content">
         <main className="welcome">
-          <div className="brand" aria-hidden="true">
-            &gt;_
-          </div>
+          <img className="brand" src="/seehow.svg" alt="" />
           <p className="eyebrow">DEV-001 / DESKTOP FOUNDATION</p>
           <h1>SeeHow</h1>
           <p className="intro">
