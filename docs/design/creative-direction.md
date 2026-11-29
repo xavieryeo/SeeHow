@@ -30,7 +30,7 @@ Proposed tagline, mapped to the product pillars:
 - Typographic terminals and man pages: text does the work, structure comes from alignment.
 - Laboratory and test instruments: every reading has a unit and a source.
 - Glass-cockpit conventions: colour is reserved for state and alerts, and salience follows urgency.
-- Restraint: quiet chrome, platform conventions, few surprises.
+- Restraint: a quiet app UI, platform conventions, few surprises.
 - Powerline-style segmented status lines: dense, scannable context.
 
 **Anti-references.** The product should never feel like:

@@ -37,10 +37,10 @@ Add each token when the first feature needs it, with a contrast check in both th
 
 ## Terminal theming
 
-Terminal colours are a separate set, because they serve programs rather than the app's chrome.
+Terminal colours are a separate set, because they serve programs rather than the app UI.
 
 - **Layers:**
-  - app chrome follows this design system and GNOME conventions, and meets [G-04](design-guardrails.md) in every theme;
+  - the app UI follows this design system and GNOME conventions, and meets [G-04](design-guardrails.md) in every theme;
   - the terminal palette is the user's choice;
   - 256-colour and 24-bit output render exactly as sent. Only the 16 ANSI colours, foreground, background, cursor and selection are themed.
 - **Tokens:** `--term-fg`, `--term-bg`, `--term-cursor`, `--term-cursor-text`, `--term-selection` and `--term-ansi-0` to `--term-ansi-15`.
@@ -52,9 +52,9 @@ Terminal colours are a separate set, because they serve programs rather than the
   - any scheme is allowed, including ones below these targets, such as Gruvbox or Dracula;
   - the scheme picker shows each colour's contrast against the scheme's background and flags those below 4.5:1;
   - schemes are stored as light and dark pairs and follow the app's System, Light or Dark setting. A scheme without a variant for the current mode uses the default palette, unless the user pins it.
-- **Chrome with a user scheme:** pinning a scheme variant sets the chrome to the matching app theme. The session tab strip may take the terminal background. Text, accent, status and authority colours stay on app tokens.
+- **App UI with a user scheme:** pinning a scheme variant sets the app UI to the matching app theme. The session tab strip may take the terminal background. Text, accent, status and authority colours stay on app tokens.
 - **High contrast:** when GNOME's high-contrast setting is on, use a high-contrast palette and minimum contrast. Users can also turn minimum contrast on. Otherwise it is off, because it changes what programs drew. Whether the engine provides it is decided with the terminal engine choice.
-- **Translucency:** none by default. Background opacity is a user setting for the terminal background only: no blur, never behind chrome text, and off while high contrast is on.
+- **Translucency:** none by default. Background opacity is a user setting for the terminal background only: no blur, never behind app UI text, and off while high contrast is on.
 - **Meaning:** terminal colours never carry app meaning. A red line of output is the program's choice, not an app error. A scheme cannot change how authority or status looks.
 
 ## Components
