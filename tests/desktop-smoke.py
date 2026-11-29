@@ -138,6 +138,11 @@ def check_themes(driver, wait):
         wait.until(lambda d: d.execute_script(
             "return document.documentElement.dataset.theme === arguments[0]", theme
         ))
+        # Buttons fade their background between themes. Measure and capture
+        # the settled colours, not a frame partway through the transition.
+        wait.until(lambda d: d.execute_script(
+            "return document.getAnimations().every((a) => a.playState !== 'running')"
+        ), f"{theme} theme transitions did not finish")
         colors[theme] = driver.execute_script("""
           return [document.documentElement, document.querySelector(".window-bar"),
                   document.querySelector(".check")].map(el => getComputedStyle(el).backgroundColor);
