@@ -79,7 +79,6 @@ When a new feature needs UI, place it like this:
 3. **Navigation within a workspace goes in the left side panel,** closed by default. The file tree is the first example.
 4. **Status of the focused session goes in the status bar.**
 5. **Transient actions use overlays:** the command palette, menus, dialogs, search.
-6. **Only four things are permanent:** the title bar, the tab strip, the terminal area and the status bar.
 
 ## Window regions
 
