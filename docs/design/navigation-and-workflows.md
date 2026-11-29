@@ -1,9 +1,5 @@
 # Navigation and workflow architecture
 
-## What this is
-
-Navigation architecture is how people move through the [information architecture](information-architecture.md): the focus model, keyboard and pointer conventions, and shortcuts. Workflow architecture is how they complete end-to-end tasks: the steps, states, feedback and failure handling. The IA defines what exists; this document defines how you get there and get work done.
-
 ## Focus model
 
 - **The terminal owns the keyboard** whenever the pane has focus. Keys go to the program unless they match an app shortcut.

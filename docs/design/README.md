@@ -80,13 +80,39 @@ Visual identity is the set of concrete, recognisable elements and the rules for 
 
 ### Design language
 
-The design language is the vocabulary and grammar of the interface: layout, shape, colour roles, type roles, iconography, motion, states and words. It says what each part **means**. The [design system](design-system.md) implements it in tokens and components; this document is what those must express.
+The design language is the vocabulary and grammar of the interface: layout, shape, colour roles, type roles, iconography, motion, states and words. It says what each part **means**. The [design system](design-system.md) implements it in tokens and components; the language is what those must express.
 
 ### Design system
 
 The design system is the implementation of the design language: tokens, components, patterns, their documentation and the rules for changing them. SeeHow builds it from React, native HTML controls and CSS custom properties, without a component library.
 
 The design language says what the parts mean. The design system is how those meanings become reusable, testable code.
+
+### Information architecture
+
+Information architecture (IA) defines what exists in the product, what each thing is called, how things are grouped and where they live on screen. It is the map that [navigation](navigation-and-workflows.md) runs on. Navigation is how you move across the map; IA is the map itself.
+
+### Navigation and workflow architecture
+
+Navigation architecture is how people move through the [information architecture](information-architecture.md): the focus model, keyboard and pointer conventions, and shortcuts. Workflow architecture is how they complete end-to-end tasks: the steps, states, feedback and failure handling. The IA defines what exists; navigation and workflows define how you get there and get work done.
+
+### Behavioural defaults
+
+Behavioural defaults are what the app does before anyone changes a setting. Most people never change most settings, so the defaults **are** the product for them. Defaults are also where security and privacy are won or lost: a safe option that is off by default protects nobody.
+
+The [behavioural defaults](behavioural-defaults.md) list each default with its reason.
+
+### Design guardrails
+
+Design guardrails are the rules a design must never break, each paired with the check that enforces it. They come from the [design philosophy](design-philosophy.md), the security invariants and the accessibility requirements. Principles guide judgement; guardrails do not depend on judgement. A guardrail is only useful if a test, a lint rule or a named review step can catch a violation before merge.
+
+Guardrails are not preferences. "Use the accent for primary actions" is design language. "Never show a security state the backend has not reported" is a guardrail.
+
+### Visual regression testing
+
+Visual regression testing (VRT) catches **unintended** visual change before merge. It renders known screens in a fixed environment, compares them with approved images (baselines), and fails when the difference goes past a threshold. Intended changes update the baselines in the same pull request, so reviewers see the before-and-after images. VRT enforces [G-15](design-guardrails.md).
+
+VRT checks appearance, not behaviour. Keyboard behaviour, accessibility semantics, contrast and performance have their own tests.
 
 ## Working with these documents
 

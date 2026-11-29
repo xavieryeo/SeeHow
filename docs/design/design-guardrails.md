@@ -1,11 +1,5 @@
 # Design guardrails
 
-## What this is
-
-Design guardrails are the rules a design must never break, each paired with the check that enforces it. They come from the [design philosophy](design-philosophy.md), the security invariants and the accessibility requirements. Principles guide judgement; guardrails do not depend on judgement. A guardrail is only useful if a test, a lint rule or a named review step can catch a violation before merge.
-
-Guardrails are not preferences. "Use the accent for primary actions" is design language. "Never show a security state the backend has not reported" is a guardrail.
-
 ## Guardrails
 
 **Enforcement** says how each rule is checked: an automated test (_test_), a lint or scan in CI (_scan_), or the UI review checklist below (_review_).

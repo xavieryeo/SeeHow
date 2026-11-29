@@ -1,11 +1,5 @@
 # Visual regression testing
 
-## What this is
-
-Visual regression testing (VRT) catches **unintended** visual change before merge. It renders known screens in a fixed environment, compares them with approved images (baselines), and fails when the difference goes past a threshold. Intended changes update the baselines in the same pull request, so reviewers see the before-and-after images. VRT enforces [G-15](design-guardrails.md).
-
-VRT checks appearance, not behaviour. Keyboard behaviour, accessibility semantics, contrast and performance have their own tests.
-
 ## Approach
 
 Use the real app in the real engine. SeeHow renders in the system WebKitGTK inside Tauri, so screenshots from Chromium, or from a separately bundled WebKit build, would test a different engine ([G-18](design-guardrails.md)). VRT extends the desktop smoke harness (`tests/desktop-smoke.py`), which runs the release build under headless Mutter on Ubuntu 26.04 LTS and drives it through WebKitWebDriver.

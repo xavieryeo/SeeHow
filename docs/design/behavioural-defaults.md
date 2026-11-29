@@ -1,11 +1,5 @@
 # Behavioural defaults
 
-## What this is
-
-Behavioural defaults are what the app does before anyone changes a setting. Most people never change most settings, so the defaults **are** the product for them. Defaults are also where security and privacy are won or lost: a safe option that is off by default protects nobody.
-
-This document lists each default with its reason.
-
 ## Principles for choosing defaults
 
 1. Choose the safest option that still lets ordinary terminal work proceed without friction.

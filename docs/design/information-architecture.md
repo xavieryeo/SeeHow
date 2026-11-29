@@ -1,9 +1,5 @@
 # Information architecture
 
-## What this is
-
-Information architecture (IA) defines what exists in the product, what each thing is called, how things are grouped and where they live on screen. It is the map that [navigation](navigation-and-workflows.md) runs on. Navigation is how you move across the map; IA is the map itself.
-
 ## Object model
 
 ```text
