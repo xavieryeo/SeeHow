@@ -2,7 +2,7 @@
 
 - **Status:** Accepted — applies when the LICENSE file is merged
 - **Date:** 2026-11-27
-- **Issue:** [#169](https://github.com/xavieryeo/lets-see/issues/169)
+- **Issue:** [#169](https://github.com/xavieryeo/SeeHow/issues/169)
 - **Decision owner:** Repository maintainer
 
 ## Context and options
@@ -30,4 +30,4 @@ Choose the **MIT License**. Place the canonical license text in [LICENSE](../../
 ## Verification
 
 - A root LICENSE file contains the unmodified standard MIT terms, year and owner.
-- The license and decision are reviewed in the same PR. Close [#169](https://github.com/xavieryeo/lets-see/issues/169) when merged.
+- The license and decision are reviewed in the same PR. Close [#169](https://github.com/xavieryeo/SeeHow/issues/169) when merged.

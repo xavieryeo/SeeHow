@@ -18,7 +18,7 @@ export function App() {
             &gt;_
           </div>
           <p className="eyebrow">DEV-001 / DESKTOP FOUNDATION</p>
-          <h1>lets-see</h1>
+          <h1>SeeHow</h1>
           <p className="intro">
             A workbench for developing, inspecting and securing AI agents.
           </p>

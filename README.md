@@ -1,4 +1,4 @@
-# lets-see
+# SeeHow
 
 The desktop app shows a React welcome screen inside a native Tauri window. React code lives in `frontend/src/`, React tests in `frontend/tests/`, and the native host in `src-tauri/`. The top-level `tests/` directory holds checks that read the desktop project or launch the built app.
 
@@ -38,7 +38,7 @@ sudo apt-get install -y webkitgtk-webdriver python3-selenium python3-dbus procps
 ## Develop and build
 
 - To work on the app, run `pnpm run desktop:dev` from a Wayland desktop session. It opens the native window and reloads the frontend as you edit.
-- To build a release executable, run `pnpm run desktop:build`. It builds the frontend and writes the desktop executable to `src-tauri/target/release/lets-see`.
+- To build a release executable, run `pnpm run desktop:build`. It builds the frontend and writes the desktop executable to `src-tauri/target/release/seehow`.
 
 ## Window controls on Wayland
 

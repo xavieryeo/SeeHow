@@ -42,7 +42,7 @@ Proposed tagline, mapped to the product pillars:
 
 ## Signature moments
 
-These are the few interactions that should feel distinctly lets-see. They deserve extra design and polish.
+These are the few interactions that should feel distinctly SeeHow. They deserve extra design and polish.
 
 1. **The authority badge.** When a session starts, and in its tab and the status bar: native, restricted, agent or remote, backed by the actual enforcement.
 2. **Command-block copy.** Select earlier commands, see a live plain-text preview and copy them with their directory, time and failure status.

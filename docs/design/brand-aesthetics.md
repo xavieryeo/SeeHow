@@ -7,7 +7,7 @@
 
 ## What this is
 
-Brand aesthetics are the visual and emotional qualities that express the product: how lets-see should feel to look at and use. The creative direction says which experience we are aiming for; aesthetics name the qualities that produce it; the [visual identity](visual-identity.md) supplies the recognisable assets. Aesthetics are judged by eye, so this document also gives simple tests.
+Brand aesthetics are the visual and emotional qualities that express the product: how SeeHow should feel to look at and use. The creative direction says which experience we are aiming for; aesthetics name the qualities that produce it; the [visual identity](visual-identity.md) supplies the recognisable assets. Aesthetics are judged by eye, so this document also gives simple tests.
 
 ## Current state
 

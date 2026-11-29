@@ -108,7 +108,7 @@ When a new feature needs UI, place it like this:
 | Privacy and data | App       | History retention, sensitive sessions, export redaction, delete stored data |
 | Workspace        | Workspace | Folder, layout, workspace profiles                                          |
 
-Credentials are never stored with settings. Settings live under the application ID chosen in [visual identity](visual-identity.md#application-id-decide-soon).
+Credentials are never stored with settings. Settings live under the [application ID](visual-identity.md#application-id).
 
 ## Hierarchy inside a terminal tab
 

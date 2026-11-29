@@ -11,30 +11,24 @@ Visual identity is the set of concrete, recognisable elements and the rules for 
 
 ## Current state
 
-| Element  | Today                                                                        | Gap                                                         |
-| -------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| Name     | "lets-see", lowercase, in the title bar and welcome heading                  | Usage rules not written                                     |
-| Mark     | `>_` prompt in a rounded square, accent on a raised surface (welcome screen) | No vector master                                            |
-| App icon | `src-tauri/icons/icon.png`, 32×32 PNG of the same motif                      | No scalable or symbolic icon; too small for packaging       |
-| Accent   | `--accent`: #234c90 light, #a8c7ff dark                                      | Brand and semantic colour not separated in writing          |
-| Wordmark | System UI sans, bold, tracking −0.04em                                       | Depends on installed fonts                                  |
-| Tagline  | Interim: "A terminal-first engineering workbench"                            | No tagline chosen yet                                       |
-| App ID   | Tauri identifier `dev.lets-see.desktop`                                      | See below: decide before packaging and settings persistence |
+| Element  | Today                                                                        | Gap                                                   |
+| -------- | ---------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Name     | "SeeHow", in the title bar and welcome heading                               | —                                                     |
+| Mark     | `>_` prompt in a rounded square, accent on a raised surface (welcome screen) | No vector master                                      |
+| App icon | `src-tauri/icons/icon.png`, 32×32 PNG of the same motif                      | No scalable or symbolic icon; too small for packaging |
+| Accent   | `--accent`: #234c90 light, #a8c7ff dark                                      | Brand and semantic colour not separated in writing    |
+| Wordmark | System UI sans, bold, tracking −0.04em                                       | Depends on installed fonts                            |
+| Tagline  | Interim: "A terminal-first engineering workbench"                            | No tagline chosen yet                                 |
+| App ID   | `io.github.xavieryeo.SeeHow`                                                 | —                                                     |
 
 ## Name
 
-- Write **lets-see**: lowercase, with a hyphen and no apostrophe, including at the start of a sentence in the UI.
-- It reads as "let's see": the product is about seeing what happened.
-- Use `lets-see` for the binary and package names.
+- Write **SeeHow**: one word, with a capital S and H.
+- Use `seehow` for the binary and package names.
 
-### Application ID: decide soon
+### Application ID
 
-Linux desktop entries, AppStream metadata, icon file names and D-Bus names are conventionally derived from a reverse-DNS application ID. The current Tauri identifier, `dev.lets-see.desktop`, has two problems:
-
-- with the `.desktop` suffix, the desktop entry would conventionally be named `dev.lets-see.desktop.desktop`;
-- the D-Bus specification discourages hyphens in bus names.
-
-Tauri also derives the app's data and config directories from this identifier, so changing it after settings persistence or packaging would strand existing settings. **Proposed:** choose an ID based on a domain the project controls, without hyphens or a `.desktop` suffix (for example `<reverse-domain>.LetsSee`), before either of those lands.
+The application ID is `io.github.xavieryeo.SeeHow`. Linux desktop entries, AppStream metadata, icon file names and D-Bus names derive from it, so the desktop entry is `io.github.xavieryeo.SeeHow.desktop`. Tauri also derives the app's data and config directories from it, so it does not change once settings persistence or packaging lands.
 
 ## Logomark
 
@@ -72,7 +66,7 @@ Needed before packaging. Check the current GNOME app icon guidelines when drawin
 
 - **UI:** the system UI font (`system-ui`, Ubuntu Sans on a default Ubuntu desktop). It keeps the app native and follows the user's settings.
 - **Literal data and terminal:** the user's monospace font. The terminal default follows GNOME's monospace font setting.
-- **Wordmark:** "lets-see" in the UI font, bold, tracking −0.04em, as on the welcome screen. **Proposed:** also keep an outlined SVG of the wordmark for documents and any website, so it does not depend on installed fonts.
+- **Wordmark:** "SeeHow" in the UI font, bold, tracking −0.04em, as on the welcome screen. **Proposed:** also keep an outlined SVG of the wordmark for documents and any website, so it does not depend on installed fonts.
 
 ## Tagline
 

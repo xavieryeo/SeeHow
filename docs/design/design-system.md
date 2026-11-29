@@ -8,7 +8,7 @@
 
 ## What this is
 
-The design system is the implementation of the design language: tokens, components, patterns, their documentation and the rules for changing them. lets-see builds it from React, native HTML controls and CSS custom properties, without a component library.
+The design system is the implementation of the design language: tokens, components, patterns, their documentation and the rules for changing them. SeeHow builds it from React, native HTML controls and CSS custom properties, without a component library.
 
 The design language says what the parts mean. The design system is how those meanings become reusable, testable code.
 

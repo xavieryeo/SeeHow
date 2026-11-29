@@ -2,10 +2,10 @@
 
 - **Status:** Proposed for review
 - **Date:** 2026-11-29
-- **Applies to:** the lets-see desktop workbench (Tauri, React and WebKitGTK) on Ubuntu 26.04 LTS
+- **Applies to:** the SeeHow desktop workbench (Tauri, React and WebKitGTK) on Ubuntu 26.04 LTS
 - **Direction:** terminal first
 
-These documents describe how lets-see should look, behave and be checked. They cover eleven related terms that are often used interchangeably. This page:
+These documents describe how SeeHow should look, behave and be checked. They cover eleven related terms that are often used interchangeably. This page:
 
 - defines each term and the question it answers;
 - shows how the terms depend on each other;
@@ -19,7 +19,7 @@ These documents describe how lets-see should look, behave and be checked. They c
 | [Design philosophy](design-philosophy.md)                           | Why is a design right, and which principle wins in a conflict?                        | Proposed |
 | [Creative direction](creative-direction.md)                         | What experience are we aiming for, and what should it never feel like?                | Proposed |
 | [Brand aesthetics](brand-aesthetics.md)                             | Which qualities should the product express?                                           | Proposed |
-| [Visual identity](visual-identity.md)                               | How is lets-see recognised: name, mark, icon, colour, type?                           | Proposed |
+| [Visual identity](visual-identity.md)                               | How is SeeHow recognised: name, mark, icon, colour, type?                             | Proposed |
 | [Design language](design-language.md)                               | What do shapes, colours, type, icons, motion and words mean in the UI?                | Proposed |
 | [Design system](design-system.md)                                   | Which tokens, components and patterns implement the language, and how do they change? | Proposed |
 | [Information architecture](information-architecture.md)             | What exists, what is it called and where does it live?                                | Proposed |
@@ -76,7 +76,7 @@ It answers **why** a design is right, not **how** it looks. It is not a style gu
 
 ### Creative direction
 
-Creative direction sets the intended experience: a north star, the mood, references and anti-references, and the few signature moments that should make lets-see recognisable. It turns the philosophy into a target people can picture and judge designs against.
+Creative direction sets the intended experience: a north star, the mood, references and anti-references, and the few signature moments that should make SeeHow recognisable. It turns the philosophy into a target people can picture and judge designs against.
 
 It sits between the philosophy (why) and the concrete work: [brand aesthetics](brand-aesthetics.md) name the qualities, [visual identity](visual-identity.md) supplies the assets, and the [design language](design-language.md) and [design system](design-system.md) make it real. It is not a component specification or a logo.
 
@@ -88,13 +88,12 @@ It sits between the philosophy (why) and the concrete work: [brand aesthetics](b
 
 ### Visual identity
 
-**Exists:** the `>_` mark, a lowercase name and a blue accent. The only icon asset is a 32×32 PNG.
+**Exists:** the `>_` mark, the name and a blue accent. The only icon asset is a 32×32 PNG.
 
 **Gaps:**
 
 - an SVG master and a symbolic icon for GNOME;
 - a current tagline and usage rules;
-- **an application ID.** `dev.lets-see.desktop` should be decided before settings persistence or packaging, because Tauri derives the data directories from it.
 
 ### Design language
 
@@ -168,11 +167,10 @@ It sits between the philosophy (why) and the concrete work: [brand aesthetics](b
 
 These are not yet created; open them once the documents are accepted.
 
-1. Choose the application ID before settings persistence and packaging ([visual identity](visual-identity.md#application-id-decide-soon)).
-2. Resolve the F10 and Ctrl+Q conflicts before terminal panes land in M1 ([navigation](navigation-and-workflows.md#current-state)).
-3. Visual regression phase 1: baselines and comparison in the smoke test ([visual regression testing](visual-regression-testing.md#coverage-plan)).
-4. Guardrail checks G-02, G-05 and G-04 as Node tests ([guardrails](design-guardrails.md#building-the-checks)).
-5. An SVG app icon, a symbolic icon and an outlined wordmark ([visual identity](visual-identity.md#app-icon-deliverables)).
-6. Choose the tagline that replaces the interim line ([visual identity](visual-identity.md#tagline)).
-7. Add tokens for status, authority, selection and the terminal palette as M1 and M2 need them ([design system](design-system.md#proposed-token-additions)).
-8. Choose an icon set, recording the decision in the [ADR-011 notes](../architecture/adr/ADR-011-design-system.md) ([design language](design-language.md#iconography)).
+1. Resolve the F10 and Ctrl+Q conflicts before terminal panes land in M1 ([navigation](navigation-and-workflows.md#current-state)).
+2. Visual regression phase 1: baselines and comparison in the smoke test ([visual regression testing](visual-regression-testing.md#coverage-plan)).
+3. Guardrail checks G-02, G-05 and G-04 as Node tests ([guardrails](design-guardrails.md#building-the-checks)).
+4. An SVG app icon, a symbolic icon and an outlined wordmark ([visual identity](visual-identity.md#app-icon-deliverables)).
+5. Choose the tagline that replaces the interim line ([visual identity](visual-identity.md#tagline)).
+6. Add tokens for status, authority, selection and the terminal palette as M1 and M2 need them ([design system](design-system.md#proposed-token-additions)).
+7. Choose an icon set, recording the decision in the [ADR-011 notes](../architecture/adr/ADR-011-design-system.md) ([design language](design-language.md#iconography)).

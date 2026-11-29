@@ -30,7 +30,7 @@ describe("welcome screen", () => {
   it("identifies the application and its current limitations", () => {
     // On launch, the user should see the app name, the limit on running agents,
     // and a status message saying the UI check is ready.
-    expect(container.querySelector("h1")?.textContent).toBe("lets-see");
+    expect(container.querySelector("h1")?.textContent).toBe("SeeHow");
     expect(container.textContent).toContain("Agent execution not implemented");
     expect(container.querySelector('[role="status"]')?.textContent).toBe(
       "Ready to test.",

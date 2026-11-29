@@ -19,7 +19,7 @@ VRT checks appearance, not behaviour. Keyboard behaviour, accessibility semantic
 
 ## Approach
 
-Use the real app in the real engine. lets-see renders in the system WebKitGTK inside Tauri, so screenshots from Chromium, or from a separately bundled WebKit build, would test a different engine ([G-20](design-guardrails.md)). The existing smoke harness already runs the release build on Ubuntu 26.04 LTS, so VRT extends it rather than adding a new framework.
+Use the real app in the real engine. SeeHow renders in the system WebKitGTK inside Tauri, so screenshots from Chromium, or from a separately bundled WebKit build, would test a different engine ([G-20](design-guardrails.md)). The existing smoke harness already runs the release build on Ubuntu 26.04 LTS, so VRT extends it rather than adding a new framework.
 
 | Layer      | What it checks                                                                       | How                                                                                                                        |
 | ---------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
