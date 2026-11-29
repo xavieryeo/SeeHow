@@ -1,26 +1,5 @@
 # Design system
 
-- **Status:** Proposed
-- **Date:** 2026-11-29
-- **Changes need:** review; changes ship with the code that uses them
-- **Implements:** [Design language](design-language.md)
-- **Decision record:** [Design-system implementation notes](../architecture/adr/ADR-011-design-system.md)
-
-## What this is
-
-The design system is the implementation of the design language: tokens, components, patterns, their documentation and the rules for changing them. SeeHow builds it from React, native HTML controls and CSS custom properties, without a component library.
-
-The design language says what the parts mean. The design system is how those meanings become reusable, testable code.
-
-## Current state
-
-- **27 tokens:**
-  - fonts (2), small text size, spacing (5), radii (2), border width, overlay elevation, interaction duration, scrim;
-  - 13 themed colours: `canvas`, `surface`, `raised`, `text`, `muted`, `border`, `accent`, `on-accent`, `accent-hover`, `accent-strong`, `focus`, `error`, `on-error`.
-- **Themes:** Light, Dark and System, set through `data-theme` on the root element. Reduced motion sets `--duration-interaction` to 0. The switch supports forced colours.
-- **Controls:** `Button`, `IconButton`, labelled text field with error, switch, tooltip, tabs with roving focus, native select, native modal dialog, and the disclosure menu.
-- **Evidence:** a development-only showcase and 11 component tests. Contrast measured in WebKitGTK on Ubuntu 26.04: lowest 6.94:1 for text (dark text on the salmon accent) and 4.00:1 for borders across both themes.
-
 ## Architecture
 
 - **Two layers for now:** semantic tokens with literal values per theme, consumed by component styles. Add a primitive palette layer only when several semantic tokens need to share values.
@@ -30,6 +9,15 @@ The design language says what the parts mean. The design system is how those mea
   - sizes from `xs` to `xl`.
 - **Themes:** `:root` defines Light; `:root[data-theme="dark"]` overrides colour roles only. System follows `prefers-color-scheme` as WebKitGTK reports it.
 - **Rule:** components use semantic tokens only. No raw colours, font families or durations outside the token definitions ([guardrail G-05](design-guardrails.md)).
+
+## Current state
+
+- **27 tokens:**
+  - fonts (2), small text size, spacing (5), radii (2), border width, overlay elevation, interaction duration, scrim;
+  - 13 themed colours: `canvas`, `surface`, `raised`, `text`, `muted`, `border`, `accent`, `on-accent`, `accent-hover`, `accent-strong`, `focus`, `error`, `on-error`.
+- **Themes:** Light, Dark and System, set through `data-theme` on the root element. Reduced motion sets `--duration-interaction` to 0. The switch supports forced colours.
+- **Controls:** `Button`, `IconButton`, labelled text field with error, switch, tooltip, tabs with roving focus, native select, native modal dialog, and the disclosure menu.
+- **Evidence:** a development-only showcase and 11 component tests. Contrast measured in WebKitGTK on Ubuntu 26.04: lowest 6.94:1 for text (dark text on the salmon accent) and 4.00:1 for borders across both themes.
 
 ## Proposed token additions
 

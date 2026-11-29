@@ -90,13 +90,9 @@ The design language is the vocabulary and grammar of the interface: layout, shap
 
 ### Design system
 
-**Exists:** the current code has 26 tokens, Light, Dark and System themes, nine control types, a development showcase and component tests.
+The design system is the implementation of the design language: tokens, components, patterns, their documentation and the rules for changing them. SeeHow builds it from React, native HTML controls and CSS custom properties, without a component library.
 
-**Gaps:**
-
-- tokens for status, authority, diffs and selection, and a separate terminal palette;
-- terminal-specific components;
-- a component contract and contribution rules.
+The design language says what the parts mean. The design system is how those meanings become reusable, testable code.
 
 ### Information architecture
 
