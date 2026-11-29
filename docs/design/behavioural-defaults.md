@@ -35,7 +35,6 @@
 | Links (OSC 8 and detected URLs)       | Ctrl+click after showing the destination; only http and https open directly                                     | User-mediated, validated links                |
 | Titles set by programs (OSC 0/2)      | Shown in the tab, sanitised, length-limited and marked as reported;                                             | Process text is untrusted                     |
 | Terminal queries                      | Answer only implemented capabilities; no sensitive host data                                                    | Information disclosure                        |
-| Image file or shared-memory transfers | Denied                                                                                                          | No arbitrary host reads                       |
 | Bell                                  | Visual mark on the tab; no sound                                                                                | Calm                                          |
 | Cursor                                | Block; blinking follows system's cursor-blink setting                                                           | Native                                        |
 

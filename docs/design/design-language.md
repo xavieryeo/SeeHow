@@ -41,12 +41,11 @@ Use circular corners by default. Choose a continuous curve when the transition f
 
 Colour is a signal, not decoration.
 
-| Role    | Meaning                                  | Token       |
-| ------- | ---------------------------------------- | ----------- |
-| Accent  | Primary action, current selection, brand | `--accent`  |
-| Focus   | Keyboard focus only                      | `--focus`   |
-| Error   | Failure or destructive action            | `--error`   |
-| Warning | Needs attention but has not failed       | `--warning` |
+| Role   | Meaning                                  | Token      |
+| ------ | ---------------------------------------- | ---------- |
+| Accent | Primary action, current selection, brand | `--accent` |
+| Focus  | Keyboard focus only                      | `--focus`  |
+| Error  | Failure or destructive action            | `--error`  |
 
 Rules:
 
@@ -56,13 +55,12 @@ Rules:
 
 Sessions use the same words everywhere: in the UI and in docs.
 
-| State           | Shown as                                                            |
-| --------------- | ------------------------------------------------------------------- |
-| Starting        | "Starting"                                                          |
-| Running         | "Running", with no perpetual animation                              |
-| Disconnected    | Warning icon and "Disconnected"                                     |
-| Exited          | "Exited 0", or the actual code; history kept and marked as not live |
-| Failed to start | Error icon and the reason                                           |
+| State           | Shown as                                                              |
+| --------------- | --------------------------------------------------------------------- |
+| Starting        | "Starting"                                                            |
+| Running         | "Running", with no perpetual animation                                |
+| Exited          | "Exited 1", with the actual code; history kept and marked as not live |
+| Failed to start | Error icon and the reason                                             |
 
 ## Provenance vocabulary
 
@@ -94,7 +92,7 @@ Provenance says where a fact came from.
 ## Motion
 
 - Motion exists for **continuity** (where did this panel come from?) and **feedback**, never decoration.
-- Durations: `--duration-interaction` (120 ms) for state changes; at most 200 ms for panels.
+- Durations: `--duration-interaction` (120 ms) for state changes.
 - Never animate the terminal grid or scrolling output.
 - No perpetual spinners for long-running processes; show a static "Running" state. Use a spinner only for short waits caused by a user action, and a progress bar only when progress is real.
 

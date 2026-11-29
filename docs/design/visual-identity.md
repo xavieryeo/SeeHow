@@ -7,7 +7,7 @@
 
 ### Application ID
 
-The application ID is `io.github.xavieryeo.SeeHow`. Linux desktop entries, AppStream metadata, icon file names and D-Bus names derive from it, so the desktop entry is `io.github.xavieryeo.SeeHow.desktop`. Tauri also derives the app's data and config directories from it, so it never changes.
+The application ID is `io.github.xavieryeo.SeeHow`. Icon file names and D-Bus names derive from it. Tauri also derives the app's data and config directories from it, so it never changes.
 
 ## Logomark
 

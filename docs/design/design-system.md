@@ -14,7 +14,7 @@
 
 - **Type and layout:** `--font-ui`, `--font-mono`, `--text-small`, `--space-4` to `--space-32` in 4 px steps, `--radius-control`, `--radius-panel`, `--border-width`.
 - **Depth and motion:** `--elevation-overlay`, `--scrim`, `--z-overlay`, `--z-tooltip`, `--duration-interaction`.
-- **Themed colours:** `--canvas`, `--surface`, `--raised`, `--text`, `--muted`, `--border`, `--accent`, `--on-accent`, `--accent-hover`, `--accent-strong`, `--focus`, `--error`, `--on-error`, `--warning`, `--on-warning`.
+- **Themed colours:** `--canvas`, `--surface`, `--raised`, `--text`, `--muted`, `--border`, `--accent`, `--on-accent`, `--accent-hover`, `--accent-strong`, `--focus`, `--error`, `--on-error`.
 - **Terminal colours:** see [terminal theming](#terminal-theming).
 
 ## Themes
@@ -47,7 +47,7 @@ Terminal colours are a separate set, because they serve programs rather than the
 - Session tab strip (distinct from tabs within a view)
 - Status bar and segments (Powerline style, truthful)
 - Status label, provenance tag
-- Toast, confirmation dialog
+- Confirmation dialog
 
 ## Component contract
 
@@ -64,7 +64,6 @@ Every shared component documents, demonstrates in the showcase and tests:
 - **Confirmation** only for irreversible actions. The buttons name the action.
 - **Errors** appear next to their cause. Use a global message only when there is no specific place.
 - **Loading** says what is loading. Never show an indefinite spinner for a long process.
-- **Notifications** are in-app toasts for results.
 
 ## Governance
 
