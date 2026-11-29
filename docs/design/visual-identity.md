@@ -1,26 +1,5 @@
 # Visual identity
 
-- **Status:** Proposed
-- **Date:** 2026-11-29
-- **Changes need:** owner sign-off
-- **Builds on:** [Creative direction](creative-direction.md), [Brand aesthetics](brand-aesthetics.md)
-
-## What this is
-
-Visual identity is the set of concrete, recognisable elements and the rules for using them: the name, logomark, wordmark, app icon, brand colour, typography and imagery. Aesthetics describe qualities; identity is the assets that carry them. It is a small subset of the UI, but it is what people remember and what appears outside the app: launcher, dock, software centre, README.
-
-## Current state
-
-| Element  | Today                                                                        | Gap                                                   |
-| -------- | ---------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Name     | "SeeHow", in the title bar and welcome heading                               | —                                                     |
-| Mark     | `>_` prompt in a rounded square, accent on a raised surface (welcome screen) | No vector master                                      |
-| App icon | `src-tauri/icons/icon.png`, 32×32 PNG of the same motif                      | No scalable or symbolic icon; too small for packaging |
-| Accent   | `--accent`: #234c90 light, #a8c7ff dark                                      | Brand and semantic colour not separated in writing    |
-| Wordmark | System UI sans, bold, tracking −0.04em                                       | Depends on installed fonts                            |
-| Tagline  | Interim: "A terminal-first engineering workbench"                            | No tagline chosen yet                                 |
-| App ID   | `io.github.xavieryeo.SeeHow`                                                 | —                                                     |
-
 ## Name
 
 - Write **SeeHow**: one word, with a capital S and H.

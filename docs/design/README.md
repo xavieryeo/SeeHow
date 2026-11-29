@@ -80,20 +80,9 @@ Creative direction sets the intended experience: a north star, the mood, referen
 
 It sits between the philosophy (why) and the concrete work: [brand aesthetics](brand-aesthetics.md) name the qualities, [visual identity](visual-identity.md) supplies the assets, and the [design language](design-language.md) and [design system](design-system.md) make it real. It is not a component specification or a logo.
 
-### Brand aesthetics
-
-**Exists:** implied by the current code: neutral surfaces, one accent, hairlines, system fonts.
-
-**Gap:** named qualities and simple review tests. The welcome screen's large rounded cards should not carry into tool surfaces.
-
 ### Visual identity
 
-**Exists:** the `>_` mark, the name and a blue accent. The only icon asset is a 32×32 PNG.
-
-**Gaps:**
-
-- an SVG master and a symbolic icon for GNOME;
-- a current tagline and usage rules;
+Visual identity is the set of concrete, recognisable elements and the rules for using them: the name, logomark, wordmark, app icon, brand colour, typography and imagery. Aesthetics describe qualities; identity is the assets that carry them. It is a small subset of the UI, but it is what people remember and what appears outside the app: launcher, dock, software centre, README.
 
 ### Design language
 
