@@ -117,3 +117,17 @@ it("reports a rejected window action and keeps the custom controls", async () =>
   );
   expect(button("Maximize")).toBeTruthy();
 });
+
+it("leaves keyboard input with the active dialog", async () => {
+  await render();
+  const dialog = document.createElement("dialog");
+  dialog.open = true;
+  host.append(dialog);
+  await key("F10");
+  await key("q", { ctrlKey: true });
+  expect(host.querySelector("details")?.open).toBe(false);
+  expect(desktop.close).not.toHaveBeenCalled();
+  dialog.remove();
+  await key("F10");
+  expect(host.querySelector("details")?.open).toBe(true);
+});

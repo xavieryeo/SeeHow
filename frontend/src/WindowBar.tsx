@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Window as TauriWindow } from "@tauri-apps/api/window";
 
+import { Button, IconButton } from "./controls";
+
 type DesktopWindow = Pick<
   TauriWindow,
   "isMaximized" | "startDragging" | "toggleMaximize" | "minimize" | "close"
@@ -76,7 +78,7 @@ export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
         event.altKey ||
         event.metaKey ||
         event.shiftKey ||
-        about.current?.open
+        document.querySelector("dialog[open]")
       )
         return;
       if (event.key === "F10" && !event.ctrlKey && menu.current) {
@@ -129,15 +131,15 @@ export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
             Menu
           </summary>
           <div className="menu-items">
-            <button
+            <Button
               onClick={() => {
                 dismissMenu();
                 about.current?.showModal();
               }}
             >
               About lets-see
-            </button>
-            <button
+            </Button>
+            <Button
               aria-keyshortcuts="Control+Q"
               onClick={() => {
                 dismissMenu();
@@ -145,7 +147,7 @@ export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
               }}
             >
               Quit <kbd>Ctrl+Q</kbd>
-            </button>
+            </Button>
           </div>
         </details>
         <span
@@ -176,27 +178,21 @@ export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
           lets-see
         </span>
         <div className="window-buttons">
-          <button
-            aria-label="Minimize"
-            title="Minimize"
+          <IconButton
+            label="Minimize"
             onClick={() => void run(() => desktop.minimize())}
           >
             −
-          </button>
-          <button
-            aria-label={maximized ? "Restore" : "Maximize"}
-            title={maximized ? "Restore" : "Maximize"}
+          </IconButton>
+          <IconButton
+            label={maximized ? "Restore" : "Maximize"}
             onClick={() => void run(toggleSize)}
           >
             {maximized ? "❐" : "□"}
-          </button>
-          <button
-            aria-label="Close window"
-            title="Close window"
-            onClick={() => void run(quit)}
-          >
+          </IconButton>
+          <IconButton label="Close window" onClick={() => void run(quit)}>
             ×
-          </button>
+          </IconButton>
         </div>
       </header>
       {message && (
@@ -214,7 +210,9 @@ export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
           A local desktop workbench for developing and inspecting AI agents.
         </p>
         <form method="dialog">
-          <button autoFocus>OK</button>
+          <Button type="submit" autoFocus>
+            OK
+          </Button>
         </form>
       </dialog>
     </>

@@ -12,7 +12,7 @@ from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.options import ArgOptions
 from selenium.webdriver.support import expected_conditions as conditions
-from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support.ui import Select, WebDriverWait
 from selenium.webdriver.webkitgtk.service import Service
 
 
@@ -32,6 +32,31 @@ def input_session():
     session.NotifyKeyboardKeycode(42, False)
     session.NotifyPointerMotionRelative(0, 0)
     return session
+
+
+def check_themes(driver, wait):
+    selector = Select(driver.find_element(By.CSS_SELECTOR, ".theme-picker select"))
+    assert selector.first_selected_option.get_attribute("value") == "system"
+    assert not driver.find_elements(By.ID, "showcase-title"), "Development showcase in release"
+
+    colors = {}
+    for theme in ("light", "dark"):
+        selector.select_by_value(theme)
+        wait.until(lambda d: d.execute_script(
+            "return document.documentElement.dataset.theme === arguments[0]", theme
+        ))
+        colors[theme] = driver.execute_script("""
+          return [document.documentElement, document.querySelector(".window-bar"),
+                  document.querySelector(".check")].map(el => getComputedStyle(el).backgroundColor);
+        """)
+        Path(f"desktop-smoke-{theme}.png").write_bytes(driver.get_screenshot_as_png())
+    assert all(light != dark for light, dark in zip(colors["light"], colors["dark"])), colors
+
+    selector.select_by_value("system")
+    wait.until(lambda d: d.execute_script("""
+      return document.documentElement.dataset.theme ===
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    """))
 
 
 def check_window(driver, seat, process):
@@ -109,6 +134,8 @@ def check_window(driver, seat, process):
         .then(() => done("allowed"), e => done(String(e)));
     """)
     assert "not allowed" in rejection.lower() or "denied" in rejection.lower(), rejection
+
+    check_themes(driver, wait)
 
     button = driver.find_element(By.CSS_SELECTOR, ".check button")
     status = (By.CSS_SELECTOR, ".check [role=status]")
