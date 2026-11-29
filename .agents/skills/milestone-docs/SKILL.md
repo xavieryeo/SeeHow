@@ -27,7 +27,7 @@ The design docs in `docs/design/` hold the intent of the current milestone. When
 
 - **Only the next milestone.** Describe what will be true at its end. Delete material for later milestones outright: don't park it, tag it or mark it as later. Git history keeps it.
 - **Plain intent.** Write "X does Y". No Status, Date or "Changes need" headers; no Proposed, Accepted, Planned, Built or To build; no status or milestone columns; no "current state", "gaps" or follow-up sections; no milestone tags in the text.
-- **Every doc, including the design philosophy and creative direction.** Trim principles, worked examples, mood items and signature moments to what the milestone exercises.
+- **Every doc, including the design philosophy and creative direction.** Trim principles, worked examples and mood items to what the milestone exercises.
 - **Unbuilt work** stays only when the milestone needs it, and it then becomes milestone work. Drop the rest.
 - **Proposals become intent.** A proposed value, or an open question with a proposed answer, is written as the decision.
 - **Open questions** stay only when the milestone must settle them, in an "Open questions" section at the end of the doc.

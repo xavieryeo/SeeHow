@@ -26,7 +26,7 @@ SeeHow opens into one terminal tab that runs the user's login shell in the home 
 
 ```text
 Design philosophy ............ why: ranked beliefs that settle trade-offs
-└── Creative direction ........ where: north star, mood, signature moments
+└── Creative direction ........ where: north star, mood
     └── Visual identity ....... how it is recognised: name, mark, colour, type
         └── Design language ... what the parts mean: colour roles, status words, motion, voice
             └── Design system . how it is built: tokens, components, patterns, governance
@@ -53,7 +53,7 @@ It answers **why** a design is right, not **how** it looks. It is not a style gu
 
 ### Creative direction
 
-Creative direction sets the intended experience: a north star, the mood, references and anti-references, and the few signature moments that should make SeeHow recognisable. It turns the philosophy into a target people can picture and judge designs against.
+Creative direction sets the intended experience: a north star, the mood, references and anti-references. It turns the philosophy into a target people can picture and judge designs against.
 
 It sits between the philosophy (why) and the concrete work: [visual identity](visual-identity.md) supplies the assets, and the [design language](design-language.md) and [design system](design-system.md) make it real. It is not a component specification or a logo.
 

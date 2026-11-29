@@ -68,7 +68,7 @@ The workflow keeps `contents: read`; nothing is committed automatically.
 ## Coverage
 
 - **App views:** the window with the terminal tab and status bar; the menu open; the About dialog; the quit confirmation. Light and Dark at 900×620, and the window at 420×380.
-- **Terminal fixtures:** 16, 256 and 24-bit colour charts; SGR attributes; CJK, emoji and combining characters; box drawing; cursor shapes; selection; an alternate-screen program; the scrollback truncation notice.
+- **Terminal fixtures:** 16, 256 and 24-bit colour charts; SGR attributes; CJK, emoji and combining characters; box drawing; cursor shapes; selection; an alternate-screen program.
 
 ## What VRT does not cover
 
