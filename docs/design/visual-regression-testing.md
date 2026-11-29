@@ -1,32 +1,20 @@
 # Visual regression testing
 
-- **Status:** Proposed
-- **Date:** 2026-11-29
-- **Changes need:** review
-- **Enforces:** [G-17](design-guardrails.md) and the [design system](design-system.md) component contract
-
 ## What this is
 
-Visual regression testing (VRT) catches **unintended** visual change before merge. It renders known screens in a fixed environment, compares them with approved images (baselines), and fails when the difference goes past a threshold. Intended changes update the baselines in the same pull request, so reviewers see the before-and-after images.
+Visual regression testing (VRT) catches **unintended** visual change before merge. It renders known screens in a fixed environment, compares them with approved images (baselines), and fails when the difference goes past a threshold. Intended changes update the baselines in the same pull request, so reviewers see the before-and-after images. VRT enforces [G-15](design-guardrails.md).
 
 VRT checks appearance, not behaviour. Keyboard behaviour, accessibility semantics, contrast and performance have their own tests.
 
-## Current state
-
-- `tests/desktop-smoke.py` launches the release executable under headless Mutter with XWayland disabled, drives it through WebKitWebDriver, and saves one screenshot (`desktop-smoke.png`) as a CI artifact for people to inspect.
-- The smoke test also captures both themes.
-- **Missing:** baselines, automated comparison, determinism controls and an update workflow.
-
 ## Approach
 
-Use the real app in the real engine. SeeHow renders in the system WebKitGTK inside Tauri, so screenshots from Chromium, or from a separately bundled WebKit build, would test a different engine ([G-20](design-guardrails.md)). The existing smoke harness already runs the release build on Ubuntu 26.04 LTS, so VRT extends it rather than adding a new framework.
+Use the real app in the real engine. SeeHow renders in the system WebKitGTK inside Tauri, so screenshots from Chromium, or from a separately bundled WebKit build, would test a different engine ([G-18](design-guardrails.md)). VRT extends the desktop smoke harness (`tests/desktop-smoke.py`), which runs the release build under headless Mutter on Ubuntu 26.04 LTS and drives it through WebKitWebDriver.
 
-| Layer      | What it checks                                                                       | How                                                                                                                        |
-| ---------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
-| Tokens     | Contrast and theme completeness                                                      | Contrast test over token pairs ([G-04](design-guardrails.md)); not pixels                                                  |
-| Components | Each shared component in each state, both themes                                     | Screenshots of the showcase, rendered in the app's WebView in a test build                                                 |
-| App views  | Title bar, menus, dialogs and main layouts, both themes, several window sizes        | Screenshots of the release build through the smoke harness                                                                 |
-| Terminal   | Rendering of fixture streams: colours, attributes, Unicode widths, cursor, selection | Terminal state snapshots from the conformance harness as the primary check, plus pixel baselines for theming and rendering |
+| Layer     | What it checks                                                                       | How                                                                                                                        |
+| --------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| Tokens    | Contrast and theme completeness                                                      | Contrast test over token pairs ([G-04](design-guardrails.md)); not pixels                                                  |
+| App views | Title bar, tab strip, status bar, menu and dialogs, both themes, two window sizes    | Screenshots of the release build through the smoke harness                                                                 |
+| Terminal  | Rendering of fixture streams: colours, attributes, Unicode widths, cursor, selection | Terminal state snapshots from the conformance harness as the primary check, plus pixel baselines for theming and rendering |
 
 For the terminal, state comes first. Whether a stream produced the right cells, attributes and cursor position is a conformance question, best answered by comparing terminal state. Pixels catch what state cannot: fonts, palette, cursor drawing, selection colour and pane borders.
 
@@ -34,16 +22,16 @@ For the terminal, state comes first. Whether a stream produced the right cells, 
 
 Pixel comparisons are only meaningful in a stable environment.
 
-| Source of variation  | Control                                                                                                                                                                                                                         |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Engine and graphics  | The pinned `ubuntu-26.04` CI runner, WebKitGTK from the Ubuntu archive, software rendering (Mesa llvmpipe, already installed in CI); versions recorded with the baselines                                                       |
-| Fonts                | Install the reference desktop's default fonts in CI and record their package versions                                                                                                                                           |
-| Display              | Headless Mutter virtual monitor at a fixed resolution, scale factor 1                                                                                                                                                           |
-| Window size          | Fixed per case: default 900×620, minimum 420×380, maximised                                                                                                                                                                     |
-| Motion               | Reduced motion forced, or a `data-visual-test` root attribute set through WebDriver that applies the reduced-motion rules. Check whether WebKitGTK follows GNOME's animation setting; if it does, the attribute is unnecessary. |
-| Caret and scrollbars | Hidden in visual test mode (`caret-color: transparent`; overlay scrollbars hidden)                                                                                                                                              |
-| Time and data        | Fixtures only; clocks and timestamps frozen in fixtures                                                                                                                                                                         |
-| Hover and focus      | Set explicitly through WebDriver actions; the pointer is moved away between cases                                                                                                                                               |
+| Source of variation  | Control                                                                                                                                                                                    |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Engine and graphics  | The pinned `ubuntu-26.04` CI runner, WebKitGTK from the Ubuntu archive, software rendering (Mesa llvmpipe); versions recorded with the baselines                                           |
+| Fonts                | Install the reference desktop's default fonts in CI and record their package versions                                                                                                      |
+| Display              | Headless Mutter virtual monitor at a fixed resolution, scale factor 1                                                                                                                      |
+| Window size          | Fixed per case: default 900×620 and minimum 420×380                                                                                                                                        |
+| Motion               | Reduced motion forced through GNOME's animation setting where WebKitGTK follows it; otherwise a `data-visual-test` root attribute, set through WebDriver, applies the reduced-motion rules |
+| Caret and scrollbars | Hidden in visual test mode (`caret-color: transparent`; overlay scrollbars hidden)                                                                                                         |
+| Time and data        | Fixtures only; clocks and timestamps frozen in fixtures                                                                                                                                    |
+| Hover and focus      | Set explicitly through WebDriver actions; the pointer is moved away between cases                                                                                                          |
 
 **Native popups.** WebKitGTK draws some controls outside the web page, such as the open list of a native `<select>`. WebView screenshots do not include them. Cover them by manual review or a compositor-level capture.
 
@@ -52,13 +40,13 @@ Pixel comparisons are only meaningful in a stable environment.
 - **Location:** `tests/visual/baselines/`, as PNG files. `.gitattributes` already treats `*.png` as binary.
 - **Naming:** `<view>--<state>--<theme>--<width>x<height>.png`, for example `window-bar--menu-open--dark--900x620.png`.
 - **Environment record:** `tests/visual/baselines/environment.json` holds the WebKitGTK, Mesa and font package versions used to create them.
-- **Size:** a few hundred kilobytes per milestone at first. Move to Git LFS only if the folder grows past about 20 MB.
+- **Size:** move to Git LFS only if the folder grows past about 20 MB.
 
 ## Comparison
 
-- **Tool:** compare in the existing Python harness with Pillow (`python3-pil` from the Ubuntu archive). This adds no npm dependency. An alternative is `pixelmatch` in Node.
+- **Tool:** compare in the existing Python harness with Pillow (`python3-pil` from the Ubuntu archive). This adds no npm dependency.
 - **Rule:** count pixels whose difference in any channel exceeds the tolerance; fail when the count exceeds the case's limit.
-- **Starting thresholds:**
+- **Thresholds:**
   - channel tolerance of 1/255 and zero differing pixels;
   - the environment is pinned, so any difference is real until proven otherwise;
   - loosen a case only with evidence, recording the reason next to it.
@@ -84,15 +72,10 @@ The workflow keeps `contents: read`; nothing is committed automatically.
 
 **Flaky cases:** quarantine them with an issue the same day; never retry until they pass. A quarantined case is fixed or removed within one milestone.
 
-## Coverage plan
+## Coverage
 
-| Phase | When                                               | Cases                                                                                                                                                                                                          |
-| ----- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1     | Now (M0)                                           | Welcome screen; menu open; About dialog. Light and Dark at 900×620, and the welcome screen at 420×380. About 8 images.                                                                                         |
-| 2     | M0                                                 | Showcase: each control in default, focus, disabled, error and loading states, both themes                                                                                                                      |
-| 3     | M1, with the terminal pane and conformance harness | Terminal fixtures: 16, 256 and 24-bit colour charts; SGR attributes; CJK, emoji and combining characters; box drawing; cursor shapes; selection; an alternate-screen program; the scrollback truncation notice |
-| 4     | M3                                                 | Tabs, panes, status bar, command palette, settings; scale factor 2; forced colours where WebKitGTK supports them                                                                                               |
-| 5     | M6 onward                                          | File tree, editor, diff and merge view, commit graph, graph canvas                                                                                                                                             |
+- **App views:** the window with the terminal tab and status bar; the menu open; the About dialog; the quit confirmation. Light and Dark at 900×620, and the window at 420×380.
+- **Terminal fixtures:** 16, 256 and 24-bit colour charts; SGR attributes; CJK, emoji and combining characters; box drawing; cursor shapes; selection; an alternate-screen program; the scrollback truncation notice.
 
 ## What VRT does not cover
 
@@ -100,9 +83,3 @@ The workflow keeps `contents: read`; nothing is committed automatically.
 - **Accessibility semantics:** component tests and manual screen reader checks.
 - **Contrast:** the token contrast test.
 - **Performance:** latency and throughput tests.
-
-## Open questions
-
-- Pillow or `pixelmatch` for comparison?
-- How should the showcase be exposed to the release smoke test without shipping it ([G-09](design-guardrails.md))? Options: a separate test build, or loading the development build in the same harness.
-- How many window sizes per case before the suite becomes slow? Start with two and measure.
