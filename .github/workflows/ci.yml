@@ -6,13 +6,23 @@ on:
       - "docs/**"
       - "**/*.md"
       - "LICENSE"
+  # Test main after every merge. Each PR is tested against the main it started
+  # from, so merging several PRs in a row can combine changes no run has seen.
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+      - "LICENSE"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  # Cancels running CI for PRs if a new commit updates the PR.
+  # Cancels running CI for PRs if a new commit updates the PR. A run on main is
+  # never cancelled once started; if several merges wait, the newest one runs.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
