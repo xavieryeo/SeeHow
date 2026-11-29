@@ -34,6 +34,99 @@ def input_session():
     return session
 
 
+# WCAG 2.2 contrast measured from WebKitGTK's computed colours, so the result
+# describes what the release WebView paints. Backgrounds are blended up the
+# ancestor chain, so a transparent control is measured against what is behind it.
+CONTRAST_JS = r"""
+const parse = (value) => {
+  const match = /^rgba?\((.+)\)$/.exec(value);
+  if (!match) throw new Error(`Unexpected colour format: ${value}`);
+  const [r, g, b, a = 1] = match[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+  return [r, g, b, a];
+};
+const blend = ([r, g, b, a], [R, G, B]) =>
+  [r * a + R * (1 - a), g * a + G * (1 - a), b * a + B * (1 - a)];
+const behind = (element) => {
+  const layers = [];
+  for (let node = element; node; node = node.parentElement) {
+    const colour = parse(getComputedStyle(node).backgroundColor);
+    if (colour[3] > 0) layers.push(colour);
+    if (colour[3] === 1) break;
+  }
+  return layers.reduceRight((base, layer) => blend(layer, base), [255, 255, 255]);
+};
+const luminance = (rgb) => {
+  const [r, g, b] = rgb.map((c) => {
+    c /= 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const ratio = (a, b) => {
+  const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (high + 0.05) / (low + 0.05);
+};
+const measure = (element, property, against) => {
+  const background = behind(against);
+  const colour = blend(parse(getComputedStyle(element)[property]), background);
+  return ratio(colour, background);
+};
+"""
+
+TEXT, NON_TEXT = 4.5, 3.0
+# Every visible match is measured. A border is measured against the background
+# outside it, which is the parent's.
+CONTRAST_PAIRS = [
+    ("h1", "color", TEXT),
+    (".intro", "color", TEXT),
+    (".theme-picker", "color", TEXT),
+    (".theme-picker select", "color", TEXT),
+    (".check h2", "color", TEXT),
+    (".check p", "color", TEXT),
+    (".check button", "color", TEXT),
+    ("footer", "color", TEXT),
+    (".window-title", "color", TEXT),
+    (".app-menu summary", "color", TEXT),
+    (".window-buttons button", "color", TEXT),
+    (".theme-picker select", "borderTopColor", NON_TEXT),
+]
+
+
+def check_contrast(driver, theme):
+    results = driver.execute_script(CONTRAST_JS + """
+      return arguments[0].map(([selector, property]) =>
+        [...document.querySelectorAll(selector)]
+          .filter((element) => element.getClientRects().length > 0)
+          .map((element) => measure(element, property,
+            property === "color" ? element : element.parentElement)));
+    """, [[selector, prop] for selector, prop, _ in CONTRAST_PAIRS])
+    lowest = {}
+    for (selector, prop, minimum), ratios in zip(CONTRAST_PAIRS, results):
+        assert ratios, f"{selector} is not visible in {theme}"
+        value = min(ratios)
+        assert value >= minimum, f"{selector} {prop} is {value:.2f}:1 in {theme}, below {minimum}:1"
+        kind = "text" if minimum == TEXT else "non-text"
+        if kind not in lowest or value < lowest[kind][0]:
+            lowest[kind] = (value, f"{selector} {prop}")
+    print(f"Contrast in {theme}: " + "; ".join(
+        f"lowest {kind} {value:.2f}:1 ({where})" for kind, (value, where) in lowest.items()))
+
+
+def check_focus_ring(driver):
+    # Keyboard focus must draw an outline that stands out from what is next to
+    # it. An inset outline sits on the control's own background.
+    style, width, contrast = driver.execute_script(CONTRAST_JS + """
+      const element = document.activeElement;
+      const style = getComputedStyle(element);
+      const inset = parseFloat(style.outlineOffset) < 0;
+      return [style.outlineStyle, parseFloat(style.outlineWidth),
+              measure(element, "outlineColor", inset ? element : element.parentElement)];
+    """)
+    assert style != "none" and width >= 2, (style, width)
+    assert contrast >= NON_TEXT, f"Focus outline is {contrast:.2f}:1"
+    print(f"Focus outline: {width:g}px {style}, {contrast:.2f}:1")
+
+
 def check_themes(driver, wait):
     selector = Select(driver.find_element(By.CSS_SELECTOR, ".theme-picker select"))
     assert selector.first_selected_option.get_attribute("value") == "system"
@@ -49,6 +142,7 @@ def check_themes(driver, wait):
           return [document.documentElement, document.querySelector(".window-bar"),
                   document.querySelector(".check")].map(el => getComputedStyle(el).backgroundColor);
         """)
+        check_contrast(driver, theme)
         Path(f"desktop-smoke-{theme}.png").write_bytes(driver.get_screenshot_as_png())
     assert all(light != dark for light, dark in zip(colors["light"], colors["dark"])), colors
 
@@ -121,6 +215,7 @@ def check_window(driver, seat, process):
     wait.until(lambda d: d.switch_to.active_element.text == "About lets-see")
     keys(15)  # Tab goes straight from About to Quit.
     wait.until(lambda d: d.switch_to.active_element.get_attribute("aria-keyshortcuts") == "Control+Q")
+    check_focus_ring(driver)
     keys(42, 15)  # Shift+Tab
     wait.until(lambda d: d.switch_to.active_element.text == "About lets-see")
     keys(28)
