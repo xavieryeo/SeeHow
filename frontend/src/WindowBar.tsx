@@ -209,6 +209,7 @@ export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
         aria-labelledby="about-heading"
         onClose={() => menuButton.current?.focus()}
       >
+        <img className="brand" src="/lets-see.svg" alt="" />
         <h2 id="about-heading">About lets-see</h2>
         <p>
           A local desktop workbench for developing and inspecting AI agents.
