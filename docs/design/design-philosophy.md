@@ -6,7 +6,7 @@ The order matters: when two principles conflict, the higher one wins.
 
 The terminal is the product's primary surface, not one panel among many. Anything else appears when asked for and goes away when dismissed. In the terminal, correctness and key-press latency come before polish: no styling or effect may delay the echo of a key press. A frame waits only when correctness requires it, for example while a program holds output for a synchronized update. This does not override legibility, accessibility or truthful status (principles 2, 3 and 6).
 
-- **Will:** open into a terminal; keep the terminal the largest region; let full-screen programs look as they do in any good terminal; measure key-press-to-echo latency on the reference hardware against a terminal budget tighter than the general 100 ms UI target.
+- **Example:** open into a terminal; keep the terminal the largest region; let full-screen programs look as they do in any good terminal; measure key-press-to-echo latency on the reference hardware against a terminal budget tighter than the general 100 ms UI target.
 
 ### 2. Show only what is true
 

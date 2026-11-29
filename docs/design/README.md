@@ -2,9 +2,7 @@
 
 These documents describe how SeeHow looks, behaves and is checked at the end of milestone M1. SeeHow is a terminal-first desktop workbench built with Tauri, React and WebKitGTK on Ubuntu 26.04 LTS.
 
-The documents hold the intent of the current milestone. When M1 ends, everything they say is true of the app. When the next milestone starts, they are rewritten to its intent.
-
-## M1
+## Milestone 1
 
 SeeHow opens into one terminal tab that runs the user's login shell in the home folder as a native session. The tab and the status bar show the session's state and its "Native" authority. The terminal renders full-screen programs faithfully, and app shortcuts leave the keys those programs use alone.
 
@@ -44,21 +42,6 @@ Visual regression testing .... how unintended visual change is caught
 - **How often each layer changes:** the upper layers rarely; the lower layers with the code, checked by tests.
 - **When documents disagree,** the higher layer wins until the lower one is updated.
 - **Guardrails apply everywhere.** They turn the most important principles and security invariants into checks.
-
-## The terms compared
-
-| Term                                 | Typical contents                                                                    | Often confused with  | How to tell them apart                                                                                             |
-| ------------------------------------ | ----------------------------------------------------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Design philosophy                    | Principles, priorities, worked trade-offs                                           | Creative direction   | Philosophy is _why_ and holds for years; direction is the _target experience_ and can be revisited each milestone. |
-| Creative direction                   | North star, mood, references and anti-references, signature moments                 | Visual identity      | Direction is the experience to aim for; identity is the concrete assets that carry it.                             |
-| Visual identity                      | Name, logomark, wordmark, brand colour, typography, usage rules                     | The whole UI         | Identity is the recognisable subset that also appears outside the app.                                             |
-| Design language                      | Layout grammar, colour roles, status and authority vocabulary, motion, icons, voice | Design system        | The language defines meaning; the system is code that expresses it.                                                |
-| Design system                        | Tokens, components, patterns, contribution rules                                    | A UI library         | A system is ours, with governance; a library is a dependency we might use inside it.                               |
-| Information architecture             | Object model, glossary, placement rules                                             | Navigation           | IA is the map; navigation is moving across it.                                                                     |
-| Navigation and workflow architecture | Focus model, shortcuts, pointer conventions, end-to-end workflows                   | IA                   | Navigation covers mechanics and journeys, not what objects exist.                                                  |
-| Behavioural defaults                 | Default values with reasons                                                         | Settings UI          | Defaults are values and their rationale; the settings UI is how people change them.                                |
-| Design guardrails                    | Numbered rules with enforcement                                                     | Guidelines           | A guardrail has a check; a guideline relies on judgement.                                                          |
-| Visual regression testing            | Baselines, environment controls, thresholds, update workflow                        | Screenshot artifacts | An artifact is for a person to look at; VRT compares automatically and fails the build.                            |
 
 ## Definitions
 

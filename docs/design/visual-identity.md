@@ -26,6 +26,6 @@ The application ID is `io.github.xavieryeo.SeeHow`. Linux desktop entries, AppSt
 
 ## Typography
 
-- **UI:** the system UI font (`system-ui`, Ubuntu Sans on a default Ubuntu desktop). It keeps the app native and follows the user's settings.
+- **UI:** the system UI font (`system-ui`). Though NerdFonts are recommended and fun.
 - **Literal data and terminal:** Monospace font.
 - **Wordmark:** "SeeHow" in the UI font, bold, tracking −0.04em.
