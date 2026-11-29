@@ -1,17 +1,41 @@
 # Design language
 
+## Design scales
+
+| Design property  | Recommended scale                                |
+| ---------------- | ------------------------------------------------ |
+| Spacing          | 4 / 8 / 12 / 16 / 20 / 24 / 28 / 32 px           |
+| Row density      | 24 / 32 / 40 px                                  |
+| Corner radius    | 0 / 2 / 4 / 6 / 8 / 12 / 16 px                   |
+| Border thickness | 1 / 2 px                                         |
+| Icon stroke      | 1.5 px                                           |
+| Icon size        | 12 / 16 / 20 / 24 px                             |
+| Curvature        | Concentric where applicable                      |
+| Corner geometry  | Circular by default, continuous where beneficial |
+
 ## Layout grammar
 
 - **Regions.** Title bar, tab strip, terminal pane, status bar and overlays. Placement rules are in [information architecture](information-architecture.md#placement-rule).
 - **The terminal grid is protected.** The app UI never covers terminal cells, except overlays the user summoned, such as the app menu.
-- **Spacing scale.** 4, 8, 12, 16, 20, 24, 28 and 32 px: `--space-4` to `--space-32`, each named by its size at the default 16 px root size.
-- **Density.** Rows in the app UI, such as tabs, menus and the status bar, target 32 px.
+- **Spacing.** Use `--space-4` through `--space-32` for gaps and padding. Each token is named for its size in px at the default 16 px root size.
+- **Row density.** Tabs, menus and the status bar default to 32 px rows. Use 24 px for compact rows and 40 px for spacious rows.
 
 ## Shape and line
 
-- **Radii.** `--radius-control` (0.4rem) for controls; `--radius-panel` (0.75rem) for dialogs and floating panels; square edges for regions that tile with the terminal.
-- **Lines.** 1px `--border` hairlines separate regions; never double borders. Focus and selection use outlines, so layout does not shift.
+- **Lines.** Separate adjoining regions with a single 1 px `--border` line. Use a 2 px outline for focus or selection so layout stays fixed.
 - **Elevation.** Only overlays (menus, tooltips, dialogs) use `--elevation-overlay`.
+
+### Geometric relationships and concentricity
+
+**Borrow Apple's mathematical discipline rather than its styling.** Choose a shape by how its corners relate to the control and its surroundings.
+
+- **Fixed-radius shapes.** Use rounded rectangles for compact desktop controls. Their 6 px corner radius (`--radius-control`) stays the same as the control grows wider. Dialogs and floating panels use `--radius-panel` (12 px). Regions that tile with the terminal have square edges.
+- **Capsules.** Reserve pills for prominent actions. Each end is a semicircle with a radius of half the button height. When width and height are equal, the shape is a circle.
+- **Concentric shapes.** When one rounded edge follows another, keep the gap even around the bend. For circular corners, subtract the inset from the outer radius, down to a minimum of 0. A 12 px outer radius with a 4 px inset gives an 8 px inner radius.
+
+Use circular corners by default. Choose a continuous curve when the transition from a straight edge into a corner should be gradual. A squircle uses a superellipse to achieve that transition.
+
+**Optical centring.** Start with the icon centred by its bounds, then check how it looks at its displayed size. A right-pointing play triangle can look left-heavy because most of its area sits near its base. A small shift to the right can make it look centred while the button stays aligned to the grid.
 
 ## Colour roles
 
@@ -78,7 +102,7 @@ Provenance says where a fact came from.
 
 ## Iconography
 
-- One icon set, line style, on a 16 px grid in the app UI. The choice is recorded in the [ADR-011 notes](../architecture/adr/ADR-011-design-system.md) after a licence and coverage check.
+- Use one set of line icons on a 16 px grid. Default to 16 px in the app UI and keep the stroke at 1.5 px across sizes. The choice of set is recorded in the [ADR-011 notes](../architecture/adr/ADR-011-design-system.md) after a licence and coverage check.
 - Icon-only buttons have a tooltip.
 
 ## Motion
