@@ -60,6 +60,34 @@ Visual regression testing .... how unintended visual change is caught
 | Design guardrails                    | Numbered rules with enforcement                                                     | Guidelines           | A guardrail has a check; a guideline relies on judgement.                                                          |
 | Visual regression testing            | Baselines, environment controls, thresholds, update workflow                        | Screenshot artifacts | An artifact is for a person to look at; VRT compares automatically and fails the build.                            |
 
+## Definitions
+
+### Design philosophy
+
+A design philosophy is the small set of beliefs every design decision is tested against, ranked so that it can settle disagreements. Features and styles can change, principles should not.
+
+It answers **why** a design is right, not **how** it looks. It is not a style guide (that is the [design language](design-language.md)), a feature list (that is the backlog) or a mood (that is the [creative direction](creative-direction.md)).
+
+### Creative direction
+
+Creative direction sets the intended experience: a north star, the mood, references and anti-references, and the few signature moments that should make SeeHow recognisable. It turns the philosophy into a target people can picture and judge designs against.
+
+It sits between the philosophy (why) and the concrete work: [visual identity](visual-identity.md) supplies the assets, and the [design language](design-language.md) and [design system](design-system.md) make it real. It is not a component specification or a logo.
+
+### Visual identity
+
+Visual identity is the set of concrete, recognisable elements and the rules for using them: the name, logomark, wordmark, app icon, brand colour, typography and imagery. Aesthetics describe qualities; identity is the assets that carry them. It is a small subset of the UI, but it is what people remember and what appears outside the app: launcher, dock, software centre, README.
+
+### Design language
+
+The design language is the vocabulary and grammar of the interface: layout, shape, colour roles, type roles, iconography, motion, states and words. It says what each part **means**. The [design system](design-system.md) implements it in tokens and components; this document is what those must express.
+
+### Design system
+
+The design system is the implementation of the design language: tokens, components, patterns, their documentation and the rules for changing them. SeeHow builds it from React, native HTML controls and CSS custom properties, without a component library.
+
+The design language says what the parts mean. The design system is how those meanings become reusable, testable code.
+
 ## Working with these documents
 
 - **UI pull requests** link the documents they rely on and complete the [UI review checklist](design-guardrails.md#ui-review-checklist).

@@ -1,10 +1,15 @@
 # Design system
 
-## What this is
+## Architecture
 
-The design system is the implementation of the [design language](design-language.md): tokens, components, patterns, their documentation and the rules for changing them. SeeHow builds it from React, native HTML controls and CSS custom properties, without a component library. Implementation decisions are recorded in the [design-system implementation notes](../architecture/adr/ADR-011-design-system.md).
-
-The design language says what the parts mean. The design system is how those meanings become reusable, testable code.
+- **Two layers:** semantic tokens with literal values per theme, consumed by component styles. Add a primitive palette layer only when several semantic tokens need to share values.
+- **Naming:**
+  - `--<role>` for a role, with its paired foreground as `--on-<role>`;
+  - state variants as suffixes: `-hover`, `-active`;
+  - sizes from `xs` to `xl`.
+- **Themes:** `:root` defines Light; `:root[data-theme="dark"]` overrides colour roles only. System follows `prefers-color-scheme` as WebKitGTK reports it.
+- **Rule:** components use semantic tokens only. No raw colours, font families or durations outside the token definitions ([guardrail G-05](design-guardrails.md)).
+- **New tokens** come with a contrast check in both themes ([G-04](design-guardrails.md)).
 
 ## Tokens
 
@@ -18,17 +23,6 @@ Every token pair meets [G-04](design-guardrails.md) in both themes, measured in 
 ## Themes
 
 Light, Dark and System, set through `data-theme` on the root element. Reduced motion sets `--duration-interaction` to 0. The switch supports forced colours.
-
-## Architecture
-
-- **Two layers:** semantic tokens with literal values per theme, consumed by component styles. Add a primitive palette layer only when several semantic tokens need to share values.
-- **Naming:**
-  - `--<role>` for a role, with its paired foreground as `--on-<role>`;
-  - state variants as suffixes: `-hover`, `-active`;
-  - sizes from `xs` to `xl`.
-- **Themes:** `:root` defines Light; `:root[data-theme="dark"]` overrides colour roles only. System follows `prefers-color-scheme` as WebKitGTK reports it.
-- **Rule:** components use semantic tokens only. No raw colours, font families or durations outside the token definitions ([guardrail G-05](design-guardrails.md)).
-- **New tokens** come with a contrast check in both themes ([G-04](design-guardrails.md)).
 
 ## Terminal theming
 
