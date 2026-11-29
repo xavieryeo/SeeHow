@@ -76,9 +76,9 @@ It answers **why** a design is right, not **how** it looks. It is not a style gu
 
 ### Creative direction
 
-**Exists:** nothing written. The current code replaces the agent-era tagline with an interim terminal-first description.
+Creative direction sets the intended experience: a north star, the mood, references and anti-references, and the few signature moments that should make lets-see recognisable. It turns the philosophy into a target people can picture and judge designs against.
 
-**Gap:** a north star, mood, anti-references and signature moments.
+It sits between the philosophy (why) and the concrete work: [brand aesthetics](brand-aesthetics.md) name the qualities, [visual identity](visual-identity.md) supplies the assets, and the [design language](design-language.md) and [design system](design-system.md) make it real. It is not a component specification or a logo.
 
 ### Brand aesthetics
 
