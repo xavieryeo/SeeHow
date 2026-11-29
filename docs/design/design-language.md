@@ -122,7 +122,7 @@ Provenance says where a fact came from.
 
 - Motion exists for **continuity** (where did this panel come from?) and **feedback**, never decoration.
 - Durations: `--duration-interaction` (120 ms) for state changes; at most 200 ms for panels. Both are zero when reduced motion is requested.
-- Never animate the terminal grid, scrolling output or anything between a key press and the program receiving it.
+- Never animate the terminal grid or scrolling output.
 - No perpetual spinners for long-running processes; show a static "Running" state. Use a spinner only for short waits caused by a user action, and a progress bar only when progress is real.
 
 ## Voice and tone
