@@ -21,13 +21,14 @@ This document lists each default with its reason. The settings UI that exposes t
 
 ## Appearance
 
-| Behaviour      | Default                                            | Why                               | Status   |
-| -------------- | -------------------------------------------------- | --------------------------------- | -------- |
-| Theme          | System: follows the OS, with manual Light and Dark | Native; both themes are equals    | Decided  |
-| Reduced motion | Follows the OS preference                          | Accessibility                     | Decided  |
-| UI font        | System UI font                                     | Native                            | Decided  |
-| Terminal font  | GNOME's monospace font setting                     | Native; the user already chose it | Proposed |
-| Window         | 900×620; minimum 420×380; custom title bar         | `tauri.conf.json`                 | Decided  |
+| Behaviour      | Default                                                                                      | Why                                                                    | Status  |
+| -------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------- |
+| Theme          | System: follows the OS, with manual Light and Dark                                           | Native; both themes are equals                                         | Decided |
+| Reduced motion | Follows the OS preference                                                                    | Accessibility                                                          | Decided |
+| UI font        | System UI font                                                                               | Native                                                                 | Decided |
+| Terminal font  | GNOME's monospace font                                                                       | Native; the user already chose it                                      | Decided |
+| Font picker    | Recommends Nerd Fonts, installed ones first; Mono variants for the terminal and literal data | Nerd Font glyphs suit prompts and TUIs; Mono keeps icons one cell wide | Decided |
+| Window         | 900×620; minimum 420×380; custom title bar                                                   | `tauri.conf.json`                                                      | Decided |
 
 ## Sessions
 

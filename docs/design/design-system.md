@@ -14,9 +14,9 @@ The design language says what the parts mean. The design system is how those mea
 
 ## Current state
 
-- **26 tokens:**
+- **27 tokens:**
   - fonts (2), small text size, spacing (5), radii (2), border width, overlay elevation, interaction duration, scrim;
-  - 12 themed colours: `canvas`, `surface`, `raised`, `text`, `muted`, `border`, `accent`, `on-accent`, `accent-hover`, `focus`, `error`, `on-error`.
+  - 13 themed colours: `canvas`, `surface`, `raised`, `text`, `muted`, `border`, `accent`, `on-accent`, `accent-hover`, `accent-strong`, `focus`, `error`, `on-error`.
 - **Themes:** Light, Dark and System, set through `data-theme` on the root element. Reduced motion sets `--duration-interaction` to 0. The switch supports forced colours.
 - **Controls:** `Button`, `IconButton`, labelled text field with error, switch, tooltip, tabs with roving focus, native select, native modal dialog, and the disclosure menu.
 - **Evidence:** a development-only showcase and 11 component tests. Contrast measured in WebKitGTK on Ubuntu 26.04: lowest 7.21:1 for text and 4.00:1 for borders across both themes.

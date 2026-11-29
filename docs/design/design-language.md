@@ -102,11 +102,13 @@ Provenance says where a fact came from.
 
 ## Typography roles
 
-| Role     | Font                     | Use                                                          |
-| -------- | ------------------------ | ------------------------------------------------------------ |
-| UI       | `--font-ui`              | Labels, menus, messages                                      |
-| Literal  | `--font-mono`            | Commands, paths, IDs, hashes, exit codes, keyboard shortcuts |
-| Terminal | The user's terminal font | The terminal grid only                                       |
+| Role     | Font                                                                   | Use                                                          |
+| -------- | ---------------------------------------------------------------------- | ------------------------------------------------------------ |
+| UI       | `--font-ui`                                                            | Labels, menus, messages                                      |
+| Literal  | `--font-mono`                                                          | Commands, paths, IDs, hashes, exit codes, keyboard shortcuts |
+| Terminal | `--font-mono` (GNOME's monospace font) unless the user chooses another | The terminal grid only                                       |
+
+- **Font choice.** System fonts are the default. Settings › Appearance lets the user choose other fonts for the UI and for monospace text. The picker recommends Nerd Fonts, marks them as recommended and lists installed ones first: a Nerd Font Mono variant for the terminal and literal data, which keeps icon glyphs one cell wide, and a Nerd Font Propo variant for the UI. When none is installed, it says how to install one.
 
 - Body text at 1rem; `--text-small` (0.85rem) for secondary chrome.
 - Headings are rare: the app has few page titles.

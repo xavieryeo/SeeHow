@@ -36,7 +36,7 @@ Needed before packaging. Check the current GNOME app icon guidelines when drawin
 
 ## Colour
 
-- The **brand accent** is the `--accent` token in each theme.
+- The **brand accent** is the logo salmon, `#FA8072`: the `--accent` token in both themes. On light surfaces, accent-coloured text and borders use `--accent-strong` (`#B8473B`).
 - Brand colour and semantic colour are separate. The accent never means success, safety or a particular authority; those have their own roles in the [design language](design-language.md#colour-roles).
 - The neutrals are `--canvas`, `--surface`, `--raised`, `--text`, `--muted` and `--border` ([design system](design-system.md)).
 - The terminal's ANSI palette is not brand colour. It serves readability of program output ([design system](design-system.md#terminal-theming)).
@@ -44,7 +44,7 @@ Needed before packaging. Check the current GNOME app icon guidelines when drawin
 ## Typography
 
 - **UI:** the system UI font (`system-ui`, Ubuntu Sans on a default Ubuntu desktop). It keeps the app native and follows the user's settings.
-- **Literal data and terminal:** the user's monospace font. The terminal default follows GNOME's monospace font setting.
+- **Literal data and terminal:** GNOME's monospace font by default. Users can choose other fonts; Nerd Fonts are recommended, in their Mono variant for the terminal.
 - **Wordmark:** "SeeHow" in the UI font, bold, tracking −0.04em, as on the welcome screen. **Proposed:** also keep an outlined SVG of the wordmark for documents and any website, so it does not depend on installed fonts.
 
 ## Tagline
