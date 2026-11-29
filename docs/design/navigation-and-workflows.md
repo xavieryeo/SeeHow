@@ -35,12 +35,8 @@ Each workflow lists its steps, feedback and failure handling. These are the flow
 
 ### W1. Start working
 
-1. Launch. One terminal tab opens with the user's login shell, native, in the home folder.
-2. The status bar shows the session, its authority ("Native") and readiness.
+1. Launch. One terminal tab opens with the user's login shell in the home folder.
+2. The status bar shows the session and its readiness.
 3. Type. Nothing else needs to happen first.
 
 **Failure:** if the shell cannot start, the pane says why and offers **Retry**. It never falls back to a different shell silently.
-
-### W2. Connect to a remote host
-
-Typing `ssh` in the native shell leaves the session "Native". The app cannot verify the remote side, so it does not claim it.

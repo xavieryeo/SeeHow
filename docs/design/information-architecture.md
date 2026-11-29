@@ -9,7 +9,6 @@ Window
 
 Session: program, launch directory, environment
 ├── Transport: local PTY
-├── Authority: native
 └── Processes: the shell and its foreground program
 ```
 
@@ -17,12 +16,11 @@ Session: program, launch directory, environment
 
 Use these words consistently in the UI, documentation, issues and, where practical, code.
 
-| Term      | Meaning                                                               | Not to be confused with |
-| --------- | --------------------------------------------------------------------- | ----------------------- |
-| Tab       | A top-level place in the window                                       | A pane                  |
-| Pane      | The region of a tab that shows a session                              | A window                |
-| Session   | One terminal connection with its own program, transport and authority | A tab                   |
-| Authority | What a session may do, and what enforces it                           | A user role             |
+| Term    | Meaning                                                    | Not to be confused with |
+| ------- | ---------------------------------------------------------- | ----------------------- |
+| Tab     | A top-level place in the window                            | A pane                  |
+| Pane    | The region of a tab that shows a session                   | A window                |
+| Session | One terminal connection with its own program and transport | A tab                   |
 
 ## Placement rule
 
@@ -38,12 +36,12 @@ When a feature needs UI, place it like this:
 +----------------------------------------------------------------------+
 | Title bar: menu · title · window controls                            |
 +----------------------------------------------------------------------+
-| Tab strip: the terminal tab, with its authority badge                |
+| Tab strip: the terminal tab                                          |
 +----------------------------------------------------------------------+
 | Pane (terminal session)                                              |
 |                                                                      |
 +----------------------------------------------------------------------+
-| Status bar: session and its state · directory if known · authority   |
+| Status bar: session and its state · directory if known               |
 +----------------------------------------------------------------------+
 ```
 

@@ -18,12 +18,11 @@
 
 ## Sessions
 
-| Behaviour                       | Default                                                                       | Why                                           |
-| ------------------------------- | ----------------------------------------------------------------------------- | --------------------------------------------- |
-| First launch                    | One terminal tab: the user's login shell, native, home folder                 | Start working immediately                     |
-| New session's authority         | Native, shown neutrally as "Native"                                           | Ordinary shells run with the user's authority |
-| Quitting with a running program | Ask first, naming the program                                                 | Prevent lost work                             |
-| Session exits                   | Keep the pane with "Exited _n_" when the exit is non-zero; close it on exit 0 | Failures stay visible                         |
+| Behaviour                       | Default                                                                       | Why                       |
+| ------------------------------- | ----------------------------------------------------------------------------- | ------------------------- |
+| First launch                    | One terminal tab: the user's login shell in the home folder                   | Start working immediately |
+| Quitting with a running program | Ask first, naming the program                                                 | Prevent lost work         |
+| Session exits                   | Keep the pane with "Exited _n_" when the exit is non-zero; close it on exit 0 | Failures stay visible     |
 
 ## Terminal input and output
 

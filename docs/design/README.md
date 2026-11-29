@@ -4,7 +4,7 @@ These documents describe how SeeHow looks, behaves and is checked at the end of 
 
 ## Milestone 1
 
-SeeHow opens into one terminal tab that runs the user's login shell in the home folder as a native session. The tab and the status bar show the session's state and its "Native" authority. The terminal renders full-screen programs faithfully, and app shortcuts leave the keys those programs use alone.
+SeeHow opens into one terminal tab that runs the user's login shell in the home folder. The tab and the status bar show the session's state. The terminal renders full-screen programs faithfully, and app shortcuts leave the keys those programs use alone.
 
 ## Documents
 
@@ -89,11 +89,11 @@ The [behavioural defaults](behavioural-defaults.md) list each default with its r
 
 Design guardrails are the rules a design must never break, each paired with the check that enforces it. They come from the [design philosophy](design-philosophy.md) and the security invariants. Principles guide judgement; guardrails do not depend on judgement. A guardrail is only useful if a test, a lint rule or a named review step can catch a violation before merge.
 
-Guardrails are not preferences. "Use the accent for primary actions" is design language. "Never show a security state the backend has not reported" is a guardrail.
+Guardrails are not preferences. "Use the accent for primary actions" is design language. "Never render terminal output as HTML" is a guardrail.
 
 ### Visual regression testing
 
-Visual regression testing (VRT) catches **unintended** visual change before merge. It renders known screens in a fixed environment, compares them with approved images (baselines), and fails when the difference goes past a threshold. Intended changes update the baselines in the same pull request, so reviewers see the before-and-after images. VRT enforces [G-10](design-guardrails.md).
+Visual regression testing (VRT) catches **unintended** visual change before merge. It renders known screens in a fixed environment, compares them with approved images (baselines), and fails when the difference goes past a threshold. Intended changes update the baselines in the same pull request, so reviewers see the before-and-after images. VRT enforces [G-09](design-guardrails.md).
 
 VRT checks appearance, not behaviour. Keyboard behaviour and performance have their own tests.
 

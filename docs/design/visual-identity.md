@@ -20,7 +20,7 @@ The application ID is `io.github.xavieryeo.SeeHow`. Linux desktop entries, AppSt
 ## Colour
 
 - The **brand accent** is the logo salmon, `#FA8072`: the `--accent` token in both themes. On light surfaces, accent-coloured text and borders use `--accent-strong` (`#B8473B`).
-- Brand colour and semantic colour are separate. The accent never means success, safety or a particular authority; those have their own roles in the [design language](design-language.md#colour-roles).
+- Brand colour and semantic colour are separate. The accent never means success or safety; those have their own roles in the [design language](design-language.md#colour-roles).
 - The neutrals are `--canvas`, `--surface`, `--raised`, `--text`, `--muted` and `--border` ([design system](design-system.md)).
 - The terminal's ANSI palette is not brand colour. It serves readability of program output ([design system](design-system.md#terminal-theming)).
 

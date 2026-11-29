@@ -17,13 +17,12 @@
 
 Colour is a signal, not decoration.
 
-| Role      | Meaning                                  | Token                |
-| --------- | ---------------------------------------- | -------------------- |
-| Accent    | Primary action, current selection, brand | `--accent`           |
-| Focus     | Keyboard focus only                      | `--focus`            |
-| Error     | Failure or destructive action            | `--error`            |
-| Warning   | Needs attention but has not failed       | `--warning`          |
-| Authority | Native                                   | `--authority-native` |
+| Role    | Meaning                                  | Token       |
+| ------- | ---------------------------------------- | ----------- |
+| Accent  | Primary action, current selection, brand | `--accent`  |
+| Focus   | Keyboard focus only                      | `--focus`   |
+| Error   | Failure or destructive action            | `--error`   |
+| Warning | Needs attention but has not failed       | `--warning` |
 
 Rules:
 
@@ -40,19 +39,6 @@ Sessions use the same words everywhere: in the UI and in docs.
 | Disconnected    | Warning icon and "Disconnected"                                     |
 | Exited          | "Exited 0", or the actual code; history kept and marked as not live |
 | Failed to start | Error icon and the reason                                           |
-
-## Authority vocabulary
-
-| Authority | Badge               | Meaning                                                |
-| --------- | ------------------- | ------------------------------------------------------ |
-| Native    | "Native"            | Runs with your user account's permissions. No sandbox. |
-| Unknown   | "Authority unknown" | Cannot be determined; treat it as native               |
-
-Rules:
-
-- Authority comes from the runtime, never from terminal output.
-- "Native" is the normal case for your own shell. It is shown neutrally, not as an alarm.
-- Typing `ssh` in a native shell leaves the session native, because the app cannot verify the remote side.
 
 ## Provenance vocabulary
 

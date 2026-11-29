@@ -2,7 +2,7 @@
 
 ## Approach
 
-Use the real app in the real engine. SeeHow renders in the system WebKitGTK inside Tauri, so screenshots from Chromium, or from a separately bundled WebKit build, would test a different engine ([G-13](design-guardrails.md)). VRT extends the desktop smoke harness (`tests/desktop-smoke.py`), which runs the release build under headless Mutter on Ubuntu 26.04 LTS and drives it through WebKitWebDriver.
+Use the real app in the real engine. SeeHow renders in the system WebKitGTK inside Tauri, so screenshots from Chromium, or from a separately bundled WebKit build, would test a different engine ([G-12](design-guardrails.md)). VRT extends the desktop smoke harness (`tests/desktop-smoke.py`), which runs the release build under headless Mutter on Ubuntu 26.04 LTS and drives it through WebKitWebDriver.
 
 | Layer     | What it checks                                                                       | How                                                                                                                        |
 | --------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |

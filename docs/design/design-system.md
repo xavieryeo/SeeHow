@@ -8,13 +8,13 @@
   - state variants as suffixes: `-hover`, `-active`;
   - spacing by its size in px at the default root size, from `--space-4` to `--space-32`.
 - **Themes:** `:root` defines Light; `:root[data-theme="dark"]` overrides colour roles only. System follows `prefers-color-scheme` as WebKitGTK reports it.
-- **Rule:** components use semantic tokens only. No raw colours, font families or durations outside the token definitions ([guardrail G-03](design-guardrails.md)).
+- **Rule:** components use semantic tokens only. No raw colours, font families or durations outside the token definitions ([guardrail G-02](design-guardrails.md)).
 
 ## Tokens
 
 - **Type and layout:** `--font-ui`, `--font-mono`, `--text-small`, `--space-4` to `--space-32` in 4 px steps, `--radius-control`, `--radius-panel`, `--border-width`.
 - **Depth and motion:** `--elevation-overlay`, `--scrim`, `--z-overlay`, `--z-tooltip`, `--duration-interaction`.
-- **Themed colours:** `--canvas`, `--surface`, `--raised`, `--text`, `--muted`, `--border`, `--accent`, `--on-accent`, `--accent-hover`, `--accent-strong`, `--focus`, `--error`, `--on-error`, `--warning`, `--on-warning`, `--authority-native`.
+- **Themed colours:** `--canvas`, `--surface`, `--raised`, `--text`, `--muted`, `--border`, `--accent`, `--on-accent`, `--accent-hover`, `--accent-strong`, `--focus`, `--error`, `--on-error`, `--warning`, `--on-warning`.
 - **Terminal colours:** see [terminal theming](#terminal-theming).
 
 ## Themes
@@ -32,7 +32,7 @@ Terminal colours are a separate set, because they serve programs rather than the
 - **Tokens:** `--term-fg`, `--term-bg`, `--term-cursor`, `--term-cursor-text`, `--term-selection` and `--term-ansi-0` to `--term-ansi-15`.
 - **Default palettes:** one per app theme.
 - **Translucency:** none.
-- **Meaning:** terminal colours never carry app meaning. A red line of output is the program's choice, not an app error. The terminal palette cannot change how authority or status looks.
+- **Meaning:** terminal colours never carry app meaning. A red line of output is the program's choice, not an app error. The terminal palette cannot change how status looks.
 
 ## Components
 
@@ -46,7 +46,6 @@ Terminal colours are a separate set, because they serve programs rather than the
 - Terminal pane
 - Session tab strip (distinct from tabs within a view)
 - Status bar and segments (Powerline style, truthful)
-- Authority badge
 - Status label, provenance tag
 - Toast, confirmation dialog
 
@@ -70,7 +69,7 @@ Every shared component documents, demonstrates in the showcase and tests:
 ## Governance
 
 - **Promote a component** to the shared set when a second feature needs it; until then keep it local to its feature.
-- **New UI dependencies** (headless primitives such as Radix, an icon set or a font) need a note in the [design-system implementation notes](../architecture/adr/ADR-011-design-system.md) and a licence check ([G-11](design-guardrails.md)).
+- **New UI dependencies** (headless primitives such as Radix, an icon set or a font) need a note in the [design-system implementation notes](../architecture/adr/ADR-011-design-system.md) and a licence check ([G-10](design-guardrails.md)).
 - **Token changes** include updated visual baselines in the same pull request.
-- **The showcase** lists every shared component in every state. It is development-only ([G-06](design-guardrails.md)).
+- **The showcase** lists every shared component in every state. It is development-only ([G-05](design-guardrails.md)).
 - **Deprecation:** mark it in code, open a removal issue, and remove it within one milestone.
