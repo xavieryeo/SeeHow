@@ -86,13 +86,7 @@ Visual identity is the set of concrete, recognisable elements and the rules for 
 
 ### Design language
 
-**Exists:** control conventions in the [ADR-011 implementation notes](../architecture/adr/ADR-011-design-system.md).
-
-**Gaps:**
-
-- colour roles beyond accent, focus and error;
-- the status, authority and provenance vocabularies;
-- iconography, motion rules, voice and tone, and data formats.
+The design language is the vocabulary and grammar of the interface: layout, shape, colour roles, type roles, iconography, motion, states and words. It says what each part **means**. The [design system](design-system.md) implements it in tokens and components; this document is what those must express.
 
 ### Design system
 

@@ -1,30 +1,11 @@
 # Design language
 
-- **Status:** Proposed
-- **Date:** 2026-11-29
-- **Changes need:** review; owner sign-off for new colour roles or vocabulary
-- **Builds on:** [Design philosophy](design-philosophy.md), [Brand aesthetics](brand-aesthetics.md)
-- **Implemented by:** [Design system](design-system.md)
-
-## What this is
-
-The design language is the vocabulary and grammar of the interface: layout, shape, colour roles, type roles, iconography, motion, states and words. It says what each part **means**. The [design system](design-system.md) implements it in tokens and components; this document is what those must express.
-
-## Current state
-
-The [ADR-011 implementation notes](../architecture/adr/ADR-011-design-system.md) define conventions for buttons, fields, switches, tooltips, dialogs and tabs. Not yet defined:
-
-- colour roles beyond accent, focus and error;
-- the vocabulary for status, authority and provenance;
-- diff colours, iconography and motion rules beyond one interaction duration;
-- voice and tone, and data formats.
-
 ## Layout grammar
 
 - **Regions.** Title bar, tab strip, panes, optional side panels, status bar and overlays. Placement rules are in [information architecture](information-architecture.md#placement-rule).
 - **The terminal grid is protected.** Chrome never covers terminal cells, except overlays the user summoned (search, command palette, selection preview).
 - **Spacing scale.** 4, 8, 16, 24 and 32 px (`--space-xs` to `--space-xl` at the default 16 px root size).
-- **Density.** Chrome rows target 32 px. Pointer targets are at least 24×24 px (WCAG 2.5.8); prefer 32 px.
+- **Density.** Chrome rows target 32 px. Pointer targets are at least 24×24 px; prefer 32 px.
 
 ## Shape and line
 
@@ -49,7 +30,7 @@ Colour is a signal, not decoration.
 
 Rules:
 
-- Never use colour alone; pair it with an icon, text or shape (WCAG 1.4.1).
+- Never use colour alone; pair it with an icon, text or shape.
 - Success is quiet. A command that exits 0 gets no emphasis by default; only known failures show their exit code.
 - Red is reserved for failure and destruction. It never decorates.
 - Diff colours must stay distinguishable for common colour-vision deficiencies. Always pair them with `+` and `−` markers.
