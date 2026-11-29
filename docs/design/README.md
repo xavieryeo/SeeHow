@@ -70,14 +70,9 @@ Visual regression testing .... how unintended visual change is caught
 
 ### Design philosophy
 
-**Exists:** principles scattered through the backlog:
+A design philosophy is the small set of beliefs every design decision is tested against, ranked so that it can settle disagreements. Features and styles can change, principles should not.
 
-- terminal first;
-- UI claims must reflect real enforcement;
-- accessibility;
-- core work without inspectors.
-
-**Gap:** one ranked statement that settles trade-offs, with examples.
+It answers **why** a design is right, not **how** it looks. It is not a style guide (that is the [design language](design-language.md)), a feature list (that is the backlog) or a mood (that is the [creative direction](creative-direction.md)).
 
 ### Creative direction
 
