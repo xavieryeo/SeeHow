@@ -4,7 +4,7 @@
 
 - **Regions.** Title bar, tab strip, terminal pane, status bar and overlays. Placement rules are in [information architecture](information-architecture.md#placement-rule).
 - **The terminal grid is protected.** The app UI never covers terminal cells, except overlays the user summoned, such as the app menu.
-- **Spacing scale.** 4, 8, 16, 24 and 32 px (`--space-xs` to `--space-xl` at the default 16 px root size).
+- **Spacing scale.** 4, 8, 12, 16, 20, 24, 28 and 32 px: `--space-4` to `--space-32`, each named by its size at the default 16 px root size.
 - **Density.** Rows in the app UI, such as tabs, menus and the status bar, target 32 px.
 
 ## Shape and line
@@ -99,10 +99,11 @@ Provenance says where a fact came from.
 
 ## Data formats
 
-| Data        | Format                                              |
-| ----------- | --------------------------------------------------- |
-| Exit status | "exit 1"; signals by name, for example "SIGINT"     |
-| Paths       | Monospace; `~` for the home folder in compact views |
+| Data        | Format                                                                  |
+| ----------- | ----------------------------------------------------------------------- |
+| Exit status | "exit 1"; signals by name, for example "SIGINT"                         |
+| Paths       | Monospace; `~` for the home folder in compact views                     |
+| Counts      | Thousands separators for the current locale, for example "12,480 lines" |
 
 ## Open questions
 

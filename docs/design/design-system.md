@@ -6,13 +6,13 @@
 - **Naming:**
   - `--<role>` for a role, with its paired foreground as `--on-<role>`;
   - state variants as suffixes: `-hover`, `-active`;
-  - sizes from `xs` to `xl`.
+  - spacing by its size in px at the default root size, from `--space-4` to `--space-32`.
 - **Themes:** `:root` defines Light; `:root[data-theme="dark"]` overrides colour roles only. System follows `prefers-color-scheme` as WebKitGTK reports it.
 - **Rule:** components use semantic tokens only. No raw colours, font families or durations outside the token definitions ([guardrail G-03](design-guardrails.md)).
 
 ## Tokens
 
-- **Type and layout:** `--font-ui`, `--font-mono`, `--text-small`, `--space-xs` to `--space-xl`, `--radius-control`, `--radius-panel`, `--border-width`.
+- **Type and layout:** `--font-ui`, `--font-mono`, `--text-small`, `--space-4` to `--space-32` in 4 px steps, `--radius-control`, `--radius-panel`, `--border-width`.
 - **Depth and motion:** `--elevation-overlay`, `--scrim`, `--z-overlay`, `--z-tooltip`, `--duration-interaction`.
 - **Themed colours:** `--canvas`, `--surface`, `--raised`, `--text`, `--muted`, `--border`, `--accent`, `--on-accent`, `--accent-hover`, `--accent-strong`, `--focus`, `--error`, `--on-error`, `--warning`, `--on-warning`, `--authority-native`.
 - **Terminal colours:** see [terminal theming](#terminal-theming).

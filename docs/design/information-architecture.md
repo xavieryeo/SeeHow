@@ -47,6 +47,8 @@ When a feature needs UI, place it like this:
 +----------------------------------------------------------------------+
 ```
 
+Hovering the status bar's session segment shows the length of its scrollback in lines. The count is read when the tooltip opens and does not update while it is open.
+
 ## Hierarchy inside a terminal tab
 
 Terminal content comes first, then metadata. Metadata never pushes terminal content around.
