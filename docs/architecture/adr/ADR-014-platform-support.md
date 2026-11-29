@@ -1,8 +1,8 @@
 # ADR-014 — Ubuntu 26.04 LTS (x86-64) platform scope
 
 - **Status:** Platform selected. Component verification is tracked separately.
-- **Issue:** [#168](https://github.com/xavieryeo/lets-see/issues/168)
-- **Related:** [ADR-001](ADR-001-desktop-shell.md), [DEV-001 #223](https://github.com/xavieryeo/lets-see/issues/223), [DEV-007 #229](https://github.com/xavieryeo/lets-see/issues/229)
+- **Issue:** [#168](https://github.com/xavieryeo/SeeHow/issues/168)
+- **Related:** [ADR-001](ADR-001-desktop-shell.md), [DEV-001 #223](https://github.com/xavieryeo/SeeHow/issues/223), [DEV-007 #229](https://github.com/xavieryeo/SeeHow/issues/229)
 
 ## Decision and rationale
 

@@ -14,9 +14,9 @@ export function App() {
       {desktop && <WindowBar desktop={desktop} />}
       <div className="window-content">
         <main className="welcome">
-          <img className="brand" src="/lets-see.svg" alt="" />
+          <img className="brand" src="/seehow.svg" alt="" />
           <p className="eyebrow">DEV-001 / DESKTOP FOUNDATION</p>
-          <h1>lets-see</h1>
+          <h1>SeeHow</h1>
           <p className="intro">
             A workbench for developing, inspecting and securing AI agents.
           </p>
