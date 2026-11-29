@@ -3,9 +3,9 @@
 ## Layout grammar
 
 - **Regions.** Title bar, tab strip, panes, optional side panels, status bar and overlays. Placement rules are in [information architecture](information-architecture.md#placement-rule).
-- **The terminal grid is protected.** Chrome never covers terminal cells, except overlays the user summoned (search, command palette, selection preview).
+- **The terminal grid is protected.** The app UI never covers terminal cells, except overlays the user summoned (search, command palette, selection preview).
 - **Spacing scale.** 4, 8, 16, 24 and 32 px (`--space-xs` to `--space-xl` at the default 16 px root size).
-- **Density.** Chrome rows target 32 px. Pointer targets are at least 24×24 px; prefer 32 px.
+- **Density.** Rows in the app UI, such as tabs, menus and the status bar, target 32 px. Pointer targets are at least 24×24 px; prefer 32 px.
 
 ## Shape and line
 
@@ -91,13 +91,13 @@ Provenance says where a fact came from.
 
 - **Font choice.** System fonts are the default. Settings › Appearance lets the user choose other fonts for the UI and for monospace text. The picker recommends Nerd Fonts, marks them as recommended and lists installed ones first: a Nerd Font Mono variant for the terminal and literal data, which keeps icon glyphs one cell wide, and a Nerd Font Propo variant for the UI. When none is installed, it says how to install one.
 
-- Body text at 1rem; `--text-small` (0.85rem) for secondary chrome.
+- Body text at 1rem; `--text-small` (0.85rem) for secondary UI text.
 - Headings are rare: the app has few page titles.
 - Use tabular figures (`font-variant-numeric: tabular-nums`) for durations, counts and times that update or line up.
 
 ## Iconography
 
-- One icon set, line style, on a 16 px grid in chrome. **Open question:** GNOME's symbolic icons for native consistency, or a general set such as Lucide (ISC licence) for coverage. Check licence and coverage before choosing, and record the choice in the [ADR-011 notes](../architecture/adr/ADR-011-design-system.md).
+- One icon set, line style, on a 16 px grid in the app UI. **Open question:** GNOME's symbolic icons for native consistency, or a general set such as Lucide (ISC licence) for coverage. Check licence and coverage before choosing, and record the choice in the [ADR-011 notes](../architecture/adr/ADR-011-design-system.md).
 - Icon-only buttons have an accessible name and a tooltip.
 - No sparkle icon for AI. AI features are labelled by what they do.
 
