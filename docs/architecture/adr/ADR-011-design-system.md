@@ -1,6 +1,6 @@
 # ADR-011 design system implementation notes
 
-This records the DEV-003 component and styling choice for [ADR-011](https://github.com/xavieryeo/lets-see/issues/165). The terminal layout decision remains in the parent issue.
+This records the DEV-003 component and styling choice for [ADR-011](https://github.com/xavieryeo/SeeHow/issues/165). The terminal layout decision remains in the parent issue.
 
 ## Component and styling choice
 
@@ -18,7 +18,7 @@ The theme dropdown uses a native select. The title bar reuses its disclosure and
 
 ## Walkthrough for DEV-003
 
-[Implementation issue #225](https://github.com/xavieryeo/lets-see/issues/225). Related requirements are [FR-U08](https://github.com/xavieryeo/lets-see/issues/105), [FR-U10](https://github.com/xavieryeo/lets-see/issues/107) and [FR-U07](https://github.com/xavieryeo/lets-see/issues/104).
+[Implementation issue #225](https://github.com/xavieryeo/SeeHow/issues/225). Related requirements are [FR-U08](https://github.com/xavieryeo/SeeHow/issues/105), [FR-U10](https://github.com/xavieryeo/SeeHow/issues/107) and [FR-U07](https://github.com/xavieryeo/SeeHow/issues/104).
 
 - `frontend/src/App.tsx` owns the theme picker and gates the showcase to development. `theme.ts` applies Light or Dark on the root and subscribes to system changes while System is selected. Theme choices reset on reload.
 - `frontend/src/styles.css` defines the theme values and shared control styles. `controls.tsx` provides button, field, switch, tooltip and tab behavior. `Showcase.tsx` demonstrates their composition and validation.

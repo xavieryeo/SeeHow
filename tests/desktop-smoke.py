@@ -16,7 +16,7 @@ from selenium.webdriver.support.ui import Select, WebDriverWait
 from selenium.webdriver.webkitgtk.service import Service
 
 
-APP = Path("src-tauri/target/release/lets-see").resolve()
+APP = Path("src-tauri/target/release/seehow").resolve()
 MONITOR = [1280, 900]
 
 
@@ -217,12 +217,12 @@ def check_window(driver, seat, process):
     wait.until(lambda _: viewport()[0] != width, "Compositor resize did not reach WebKit")
 
     keys(68)
-    wait.until(lambda d: d.switch_to.active_element.text == "About lets-see")
+    wait.until(lambda d: d.switch_to.active_element.text == "About SeeHow")
     keys(15)  # Tab goes straight from About to Quit.
     wait.until(lambda d: d.switch_to.active_element.get_attribute("aria-keyshortcuts") == "Control+Q")
     check_focus_ring(driver)
     keys(42, 15)  # Shift+Tab
-    wait.until(lambda d: d.switch_to.active_element.text == "About lets-see")
+    wait.until(lambda d: d.switch_to.active_element.text == "About SeeHow")
     keys(28)
     wait.until(conditions.visibility_of_element_located((By.CSS_SELECTOR, "dialog[open]")))
     keys(1)  # Escape

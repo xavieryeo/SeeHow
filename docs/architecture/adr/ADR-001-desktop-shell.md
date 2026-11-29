@@ -2,7 +2,7 @@
 
 - **Status:** Proposed — Tauri preferred; validation pending
 - **Date:** 2026-11-27
-- **Issue:** [#1](https://github.com/xavieryeo/lets-see/issues/1)
+- **Issue:** [#1](https://github.com/xavieryeo/SeeHow/issues/1)
 - **Scope:** Desktop host only; the independent execution broker is a separate security concern
 - **Supporting rationale:** [Technology stack](../technology-stack.md)
 
@@ -44,4 +44,4 @@ Evaluate both desktop shell candidates in a native GNOME Wayland session on Ubun
 
 ## Consequences
 
-Tauri becomes the preferred starting point for a proof of concept, not a release guarantee. Do not close [#1](https://github.com/xavieryeo/lets-see/issues/1) before the prototype demonstrates the required workflows and security boundary. See [Technology stack](../technology-stack.md) for other language/framework rationales.
+Tauri becomes the preferred starting point for a proof of concept, not a release guarantee. Do not close [#1](https://github.com/xavieryeo/SeeHow/issues/1) before the prototype demonstrates the required workflows and security boundary. See [Technology stack](../technology-stack.md) for other language/framework rationales.

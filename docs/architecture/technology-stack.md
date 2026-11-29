@@ -108,7 +108,7 @@ The application will execute or coordinate potentially untrusted workflows, mana
 
 Tauri's frontend capability restrictions help reduce what a compromised WebView can request; **they do not restrict arbitrary Rust code in the host** and cannot replace our **independent execution broker**. Every command exposed to the UI is a potential privileged entry point. Avoid a generic shell command, unrestricted filesystem API or user-configurable network proxy in the shell. Restrict IPC commands by capability and validate inputs in the trusted boundary.
 
-**Prototype-based acceptance gate — [ADR-001 / issue #1](https://github.com/xavieryeo/lets-see/issues/1):**
+**Prototype-based acceptance gate — [ADR-001 / issue #1](https://github.com/xavieryeo/SeeHow/issues/1):**
 
 1. Verify streaming Markdown/code, selectable text, accessibility and keyboard/mouse behaviour.
 2. Verify embedded **xterm.js** PTY interaction, **Monaco** editing and diff rendering.

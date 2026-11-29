@@ -22,7 +22,7 @@ export function App() {
           <div className="brand" aria-hidden="true">
             &gt;_
           </div>
-          <h1>lets-see</h1>
+          <h1>SeeHow</h1>
           <p className="intro">A terminal-first engineering workbench.</p>
           <label className="theme-picker">
             Theme

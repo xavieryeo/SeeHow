@@ -137,7 +137,7 @@ export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
                 about.current?.showModal();
               }}
             >
-              About lets-see
+              About SeeHow
             </Button>
             <Button
               aria-keyshortcuts="Control+Q"
@@ -175,7 +175,7 @@ export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
           }}
           onDoubleClick={() => void run(toggleSize)}
         >
-          lets-see
+          SeeHow
         </span>
         <div className="window-buttons">
           <IconButton
@@ -205,7 +205,7 @@ export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
         aria-labelledby="about-heading"
         onClose={() => menuButton.current?.focus()}
       >
-        <h2 id="about-heading">About lets-see</h2>
+        <h2 id="about-heading">About SeeHow</h2>
         <p>A local, terminal-first engineering workbench.</p>
         <form method="dialog">
           <Button type="submit" autoFocus>
