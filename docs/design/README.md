@@ -82,7 +82,7 @@ Visual regression testing .... how unintended visual change is caught
 
 ### Creative direction
 
-**Exists:** nothing written. The welcome screen still uses the agent-era tagline.
+**Exists:** nothing written. [PR #314] replaces the agent-era tagline with ADR-016's description as an interim line.
 
 **Gap:** a north star, mood, anti-references and signature moments.
 
@@ -179,7 +179,7 @@ These are not yet created; open them once the documents are accepted.
 3. Visual regression phase 1: baselines and comparison in the smoke test ([visual regression testing](visual-regression-testing.md#coverage-plan)).
 4. Guardrail checks G-02, G-05 and G-04 as Node tests ([guardrails](design-guardrails.md#building-the-checks)).
 5. An SVG app icon, a symbolic icon and an outlined wordmark ([visual identity](visual-identity.md#app-icon-deliverables)).
-6. Replace the agent-era tagline after PR #314 merges ([visual identity](visual-identity.md#tagline)).
+6. Choose the tagline that replaces PR #314's interim line ([visual identity](visual-identity.md#tagline)).
 7. Add tokens for status, authority, selection and the terminal palette as M1 and M2 need them ([design system](design-system.md#proposed-token-additions)).
 8. Choose an icon set, recording the decision in the ADR-011 notes ([design language](design-language.md#iconography)).
 

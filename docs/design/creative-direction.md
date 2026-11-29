@@ -14,7 +14,7 @@ It sits between the philosophy (why) and the concrete work: [brand aesthetics](b
 ## Current state
 
 - No creative direction has been written down.
-- The welcome screen still carries the agent-era tagline: "A workbench for developing, inspecting and securing AI agents."
+- [PR #314] replaces the agent-era tagline ("A workbench for developing, inspecting and securing AI agents") with ADR-016's description, "A terminal-first engineering workbench." That is an interim line until a tagline is chosen.
 - The visual baseline in [PR #314] (DEV-003) is restrained: neutral surfaces, one blue accent, hairline borders and system fonts. This direction keeps that baseline.
 
 ## North star

@@ -18,7 +18,7 @@ Visual identity is the set of concrete, recognisable elements and the rules for 
 | App icon | `src-tauri/icons/icon.png`, 32×32 PNG of the same motif                      | No scalable or symbolic icon; too small for packaging       |
 | Accent   | `--accent`: #234c90 light, #a8c7ff dark ([PR #314])                          | Brand and semantic colour not separated in writing          |
 | Wordmark | System UI sans, bold, tracking −0.04em                                       | Depends on installed fonts                                  |
-| Tagline  | Agent-era: "A workbench for developing, inspecting and securing AI agents"   | Out of date since ADR-016 [#233]                            |
+| Tagline  | Interim: "A terminal-first engineering workbench" ([PR #314])                | No tagline chosen yet                                       |
 | App ID   | Tauri identifier `dev.lets-see.desktop`                                      | See below: decide before packaging and settings persistence |
 
 ## Name
@@ -76,7 +76,7 @@ Needed before DEV-007 packaging [#229]. Check the current GNOME app icon guideli
 
 ## Tagline
 
-**Proposed:** "See what ran, what changed, and what it was allowed to do." ([Creative direction](creative-direction.md#north-star)). Replace the agent-era line after [PR #314] merges, since that PR also edits `App.tsx`.
+**Proposed:** "See what ran, what changed, and what it was allowed to do." ([Creative direction](creative-direction.md#north-star)). [PR #314] replaces the agent-era line with ADR-016's description as an interim. Replace the interim line once this tagline is accepted.
 
 ## Imagery and screenshots
 
