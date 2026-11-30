@@ -239,6 +239,15 @@ def check_window(driver, seat, process):
     """), "Packaged SeeHow artwork")
     press_keys(seat, 1)  # Escape
     wait.until(lambda d: d.switch_to.active_element.tag_name == "summary")
+    decoration, thickness, outline, contrast = driver.execute_script(CONTRAST_JS + """
+      const menu = document.activeElement;
+      const style = getComputedStyle(menu);
+      return [style.textDecorationLine, parseFloat(style.textDecorationThickness),
+              style.outlineStyle, measure(menu, "textDecorationColor", menu)];
+    """)
+    assert decoration == "underline" and thickness >= 2 and outline == "none", (
+        decoration, thickness, outline)
+    assert contrast >= NON_TEXT, f"Menu focus underline is {contrast:.2f}:1"
 
     rejection = driver.execute_async_script("""
       const done = arguments[arguments.length - 1];
