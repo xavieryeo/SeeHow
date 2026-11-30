@@ -288,6 +288,7 @@ def check_window(driver, seat, process):
 
 
 def test_bundled_app():
+    assert not Path("frontend/dist/tests/showcase.html").exists(), "Showcase page included in release"
     # Check the same diagnostic for a missing socket and a forced X11 backend.
     for override in ({"WAYLAND_DISPLAY": "missing-socket"}, {"GDK_BACKEND": "x11"}):
         refused = subprocess.run([APP], env={**os.environ, **override},
@@ -314,13 +315,16 @@ def test_bundled_app():
 def check_showcase(driver, seat):
     wait = WebDriverWait(driver, 10)
     driver.get("http://127.0.0.1:1420")
-    wait.until(conditions.visibility_of_element_located((By.ID, "showcase-title")))
-    selector = Select(driver.find_element(By.CSS_SELECTOR, ".theme-picker select"))
     wait.until(lambda d: d.execute_script("""
       const img = document.querySelector('img.brand');
-      return img.complete && img.naturalWidth > 0 &&
-        img.currentSrc === document.querySelector('link[rel="icon"]').href;
+      return img?.complete && img.naturalWidth > 0 &&
+        img.currentSrc === document.querySelector('link[rel="icon"]')?.href;
     """), "Development logo and favicon")
+    assert not driver.find_elements(By.ID, "showcase-title"), "Showcase appeared on the welcome screen"
+
+    driver.get("http://127.0.0.1:1420/tests/showcase.html")
+    wait.until(conditions.visibility_of_element_located((By.ID, "showcase-title")))
+    selector = Select(driver.find_element(By.CSS_SELECTOR, ".theme-picker select"))
     first, second = driver.find_elements(By.CSS_SELECTOR, '[role="tab"]')
     form = driver.find_element(By.CSS_SELECTOR, ".showcase form")
     field = form.find_element(By.TAG_NAME, "input")

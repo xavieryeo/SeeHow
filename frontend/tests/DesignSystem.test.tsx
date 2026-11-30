@@ -2,7 +2,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { App } from "../src/App";
-import { Showcase } from "../src/Showcase";
+import { Showcase } from "./Showcase";
 
 let container: HTMLDivElement;
 let root: Root;

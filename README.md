@@ -39,6 +39,7 @@ sudo apt-get install -y webkitgtk-webdriver python3-selenium python3-dbus procps
 
 ## Develop and build
 
+- To open the component showcase, run `pnpm dev` and visit `http://127.0.0.1:1420/tests/showcase.html`.
 - To work on the app, run `pnpm run desktop:dev` from a Wayland desktop session. It opens the native window and reloads the frontend as you edit.
 - To build a release executable, run `pnpm run desktop:build`. It builds the frontend and writes the desktop executable to `src-tauri/target/release/seehow`.
 

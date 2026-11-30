@@ -351,7 +351,7 @@ select {
 }
 
 .field,
-.showcase-controls {
+.control-stack {
   display: grid;
   gap: var(--space-sm);
   margin-block-end: var(--space-md);

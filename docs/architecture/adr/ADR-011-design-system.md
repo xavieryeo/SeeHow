@@ -34,7 +34,7 @@ The theme dropdown uses a native select. The title bar reuses its disclosure and
 
 The [Ant Design visual guide](../../design/design.md) sets the type scale, control dimensions, button hierarchy and tab indicator. Static CSS implements these rules under the desktop content policy. Floating UI React (MIT) positions the supplementary tooltip, handles hover and keyboard dismissal, and adjusts placement at viewport edges. Adding the full Ant Design component package would also supply these controls and require integrating its theme and style delivery with the WebView. The native select, dialog and disclosure already supply the platform interactions this increment needs.
 
-The welcome screen, About dialog and favicon share the same [SeeHow SVG](../../design/seehow.svg). A link in Vite’s public directory serves the artwork in development and copies it into the release so the production image policy can load it.
+The welcome screen, About dialog and favicon share the same [SeeHow SVG](../../design/seehow.svg). Vite serves the imported SVG in development and emits it as a local file in release builds so the production image policy can load it.
 
 ## Accent
 
@@ -53,8 +53,8 @@ The welcome screen, About dialog and favicon share the same [SeeHow SVG](../../d
 
 [Implementation issue #225](https://github.com/xavieryeo/SeeHow/issues/225). Related requirements are [FR-U08](https://github.com/xavieryeo/SeeHow/issues/105), [FR-U10](https://github.com/xavieryeo/SeeHow/issues/107) and [FR-U07](https://github.com/xavieryeo/SeeHow/issues/104).
 
-- `frontend/src/App.tsx` owns the theme picker and gates the showcase to development. `theme.ts` applies Light or Dark on the root and subscribes to system changes while System is selected. Theme choices reset on reload.
-- `frontend/src/styles.css` defines the theme values and shared control styles. `controls.tsx` provides button, field, switch, tooltip and tab behavior. `Showcase.tsx` demonstrates their composition and validation.
+- The app and the standalone showcase share `frontend/src/ThemePicker.tsx`. `theme.ts` applies Light or Dark on the root and subscribes to system changes while System is selected. Theme choices reset on reload.
+- `frontend/src/styles.css` defines the theme values and shared control styles. `controls.tsx` provides button, field, switch, tooltip and tab behavior. The development page at `/tests/showcase.html` renders `frontend/tests/Showcase.tsx` to demonstrate their composition and validation.
 - `frontend/src/WindowBar.tsx` uses the shared buttons and tokens. Tauri commands, permissions and production CSP are unchanged. If system preference detection is unavailable, System resolves to Light. A denied title-bar action still surfaces the existing error message.
 
 ### Verification
