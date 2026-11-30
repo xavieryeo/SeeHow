@@ -1,6 +1,30 @@
-# ADR-011 design system implementation notes
+# ADR-011 — Terminal-first desktop component architecture
 
-This records the DEV-003 component and styling choice for [ADR-011](https://github.com/xavieryeo/SeeHow/issues/165). The terminal layout decision remains in the parent issue.
+**Decision for M0, 2026-11-30.** Give the active terminal the main workspace. Put command details and change review within reach through optional views. M0 delivers the window and shared controls. The workspace described here guides the later terminal and review implementations. [Decision issue #165](https://github.com/xavieryeo/SeeHow/issues/165) · [Terminal-first product direction](https://github.com/xavieryeo/SeeHow/issues/233)
+
+## Workspace and focus
+
+A tab contains one pane or a split of panes. Each terminal pane references a session by stable ID. The workspace remembers the active pane in each tab. Returning to a tab restores that pane, and terminal input goes only to the focused terminal. Moving focus, resizing a split or opening an inspector leaves the shell running. The headless runtime owns the session lifetime and reports exit or disconnect to every attached view. [Tabs, panes and session navigation](https://github.com/xavieryeo/SeeHow/issues/102)
+
+The status bar follows the active pane. Its segments identify the workspace or session, working directory when known, profile and actual readiness. Switching panes replaces those values together. An unavailable value is omitted or labelled unknown. A requested profile and shell-reported directory cannot establish that isolation is active. Only the enforcement backend can confirm that state. [Contextual status and layout](https://github.com/xavieryeo/SeeHow/issues/226) · [Security status invariant](https://github.com/xavieryeo/SeeHow/issues/154)
+
+The inspector starts closed. Open it for a selected session, command or change, resize it by pointer or keyboard, and dismiss it to return focus to the control or pane that opened it. While the inspector has focus, its keystrokes stay in the inspector.
+
+## Renderer, command records and change review
+
+- **Terminal renderer.** Feed the standalone renderer ordered terminal bytes and viewport dimensions. A recorded stream can drive it without a live shell, workspace or inspector. In a live session, input and resize requests use the session-scoped runtime interface. A busy shell can then update its own screen independently of React layout updates. [Renderer fixtures and engine decision](https://github.com/xavieryeo/SeeHow/issues/295) · [Live PTY integration](https://github.com/xavieryeo/SeeHow/issues/296)
+- **Command records.** The VT stream drives the screen, including full-screen programs. An independent index associates observed command boundaries with session and command IDs for inspection and copying. If shell hooks are missing or boundaries are uncertain, ordinary rendering and text selection still work. ADR-021 owns the details of wrapping, truncation, alternate-screen records and export. [ADR-021 #238](https://github.com/xavieryeo/SeeHow/issues/238) · [Command selection](https://github.com/xavieryeo/SeeHow/issues/231)
+- **Change review.** A standalone source/diff view takes a file and revision pair or a change set. It can open from an inspector or directly from the workspace without a terminal selection. Show the evidence for attribution and label uncertainty. Applying or reversing a change requires explicit approval and a backend conflict check. [Source and diff review](https://github.com/xavieryeo/SeeHow/issues/111)
+
+Terminal output, escape sequences and shell hooks are untrusted data. A writable native PTY carries the user's shell authority. The WebView sends typed, session-scoped requests through narrow IPC. The runtime validates the target and permitted operation, and restricted sessions require verified broker enforcement. If it is unavailable, the operation fails closed. [Desktop host boundary](ADR-001-desktop-shell.md) · [Session trust boundaries](https://github.com/xavieryeo/SeeHow/issues/63)
+
+## Alternatives and verification
+
+A docking framework would allow arbitrary panel arrangements, at the cost of more focus, sizing and restoration behavior to test. Start with tabs, splits and one optional inspector. Rendering the terminal as a list of command cards would simplify block selection but lose cursor-addressed screen updates as soon as a full-screen program starts. Keeping the screen and index independent preserves both interactions.
+
+The M0 WebKitGTK tests exercised native window controls, theme changes and keyboard focus. The security checks verified the five window permissions and the production content policy. [Window controls PR](https://github.com/xavieryeo/SeeHow/pull/312) · [Design system PR](https://github.com/xavieryeo/SeeHow/pull/314) · [Desktop CI evidence](https://github.com/xavieryeo/SeeHow/actions/runs/46389608687)
+
+For layout acceptance, switch between sessions with different states, resize by keyboard, dismiss the inspector and confirm input returns to the intended pane. Test the renderer with a full-screen fixture that has no shell hooks. Open a diff with no live terminal, edit the file independently, and verify that attempting to reverse the reviewed change preserves the intervening edit. Docking, layout persistence, terminal conformance and change-review implementation remain later work.
 
 ## Component and styling choice
 
