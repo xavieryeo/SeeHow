@@ -159,7 +159,19 @@ def check_themes(driver, wait):
                   document.querySelector(".check")].map(el => getComputedStyle(el).backgroundColor);
         """)
         check_contrast(driver, theme)
-        Path(f"desktop-smoke-{theme}.png").write_bytes(driver.get_screenshot_as_png())
+        # WebKit can report the new styles before Mutter presents the new frame.
+        # Wait for identical captures on consecutive WebDriver polls.
+        previous_frame = None
+
+        def settled_frame(d):
+            nonlocal previous_frame
+            frame = d.get_screenshot_as_png()
+            if frame == previous_frame:
+                return frame
+            previous_frame = frame
+            return False
+
+        Path(f"desktop-smoke-{theme}.png").write_bytes(wait.until(settled_frame))
     assert all(light != dark for light, dark in zip(colors["light"], colors["dark"])), colors
 
     selector.select_by_value("system")
