@@ -6,7 +6,11 @@ This records the DEV-003 component and styling choice for [ADR-011](https://gith
 
 Use React composition, native HTML controls and one semantic CSS token set. A token names a purpose, such as the surface behind text or the outline for keyboard focus. Components consume the purpose, and the root theme supplies its value. The same component markup therefore works in both themes. React owns the selected theme and derives the document theme from the system when requested. CSS handles reduced motion independently so it follows the system in every theme.
 
-The theme dropdown uses a native select. The title bar reuses its disclosure and native modal dialog from DEV-002. These primitives provide platform interaction and browser-managed modality. Tabs supply their own roving focus and selected panel because HTML has no native tab control. A headless library such as Radix Primitives would supply tabs and overlays with more edge-case handling, at the cost of new dependencies and a larger component API. The small current component set uses the browser and existing React dependencies.
+The theme dropdown uses a native select. The title bar reuses its disclosure and native modal dialog from DEV-002. These primitives provide platform interaction and browser-managed modality. Tabs supply their own roving focus and selected panel because HTML has no native tab control.
+
+The [Ant Design visual guide](../../design/design.md) sets the type scale, control dimensions, button hierarchy and tab indicator. Static CSS implements these rules under the desktop content policy. Floating UI React (MIT) positions the supplementary tooltip, handles hover and keyboard dismissal, and adjusts placement at viewport edges. Adding the full Ant Design component package would also supply these controls and require integrating its theme and style delivery with the WebView. The native select, dialog and disclosure already supply the platform interactions this increment needs.
+
+The welcome screen, About dialog and favicon import the same [SeeHow SVG](../../design/seehow.svg). Vite emits it as a local asset so the production image policy can load it.
 
 ## Accent
 
@@ -15,7 +19,7 @@ The theme dropdown uses a native select. The title bar reuses its disclosure and
 
 ## Component conventions
 
-- Use `Button` for actions and `IconButton` for icon-only actions with an explicit accessible name. Use native disabled behavior when an action is unavailable. For an in-progress action, supply a visible busy label and set `loading` to expose `aria-busy` and prevent repeat activation. Keep completion status in a separate live region when an async operation needs an announcement.
+- Use `Button variant="primary"` for the main action in a decision and the default outlined `Button` for secondary actions. Use `Button` for text actions and `IconButton` for icon-only actions with an explicit accessible name. Use native disabled behavior when an action is unavailable. For an in-progress action, supply a visible busy label and set `loading` to expose `aria-busy` and prevent repeat activation. Keep completion status in a separate live region when an async operation needs an announcement.
 - Give each text field a visible label. Provide a specific correction through `error` to connect the message with the field and expose its invalid state. Pair a switch with a stable visible label so its checked state carries the on/off meaning.
 - Keep tooltip text supplementary. It appears on focus or hover and Escape dismisses it. Keep essential instructions visible.
 - Use a labelled native modal dialog with a clear initial focus and a visible dismissal action. Escape dismisses the modal and focus returns to the trigger. The title-bar disclosure supports F10, Tab and Escape.
@@ -31,10 +35,10 @@ The theme dropdown uses a native select. The title bar reuses its disclosure and
 
 ### Verification
 
-- `pnpm run check` passed formatting, lint, type checking, 11 component tests and 7 security checks. `pnpm run build` built the production frontend.
-- **Acceptance evidence: Ubuntu 26.04 LTS (x86-64), release executable, WebKitGTK under headless Mutter ([ADR-014](ADR-014-platform-support.md)).** The smoke test opens the menu with F10, moves with Tab and Shift+Tab, opens About with Enter, closes it with Escape and checks that focus returns to Menu. It checks that keyboard focus draws an outline at least 2px wide with 3:1 contrast. It selects Light and Dark, checks that the canvas, title bar and welcome card repaint, and measures every visible text pair on the welcome screen and title bar against 4.5:1 and the theme selector's border against 3:1. It then returns to System. The CI log prints the lowest measured values. Computed from the token values, they are 6.94:1 for text (dark text on the salmon accent, both themes) and 4.00:1 for the border (Light).
-- **Not yet verified in WebKitGTK.** The tabs, tooltip, switch and text field appear only in the development showcase, which the release build omits. The jsdom component tests cover their behaviour. Reduced motion is not exercised, because the smoke test runs with default GNOME settings.
-- **Historical, not acceptance evidence.** With `pnpm run dev`, headless Chromium on Debian 13 exercised the same keyboard paths, the showcase tabs, tooltip dismissal and reduced motion, with a Tauri stub rendering the title bar. Its reported lowest text contrast, 7.60:1, is above the 7.21:1 computed from the tokens of that time, so that run missed at least one pair. The [Light](../evidence/dev-003-light.png) and [Dark](../evidence/dev-003-dark.png) screenshots come from that run.
+Run `pnpm run check` for the component and security regression tests and `pnpm run build` to type-check and bundle the production frontend. Follow the [desktop test steps](../../../README.md#run-the-tests) on Ubuntu 26.04 LTS x86-64.
+
+- The release smoke test checks the packaged artwork, title-bar keyboard focus, dialog dismissal and focus restoration. In Light and Dark it measures visible text contrast (4.5:1 minimum), the selector border and keyboard focus outline (3:1 minimum), checks the repaint, and saves screenshots to the CI artifact `desktop-smoke-screenshot`.
+- The development showcase runs in WebKitGTK MiniBrowser on the same Wayland display. It checks field validation, the switch, keyboard tab selection, the selected underline, button sizing and hierarchy, tooltip placement and Escape dismissal, and the system reduced-motion preference.
 
 ### Review questions
 

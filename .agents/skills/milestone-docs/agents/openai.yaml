@@ -1,0 +1,6 @@
+interface:
+  display_name: "Milestone docs handover"
+  short_description: "Check the design docs at a milestone's end and rewrite them for the next one"
+
+policy:
+  allow_implicit_invocation: false

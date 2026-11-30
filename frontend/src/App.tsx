@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { isTauri } from "@tauri-apps/api/core";
+import logoUrl from "../../docs/design/seehow.svg?no-inline";
 import { Button } from "./controls";
 import { Showcase } from "./Showcase";
 import { themes, useTheme, type Theme } from "./theme";
@@ -19,7 +20,7 @@ export function App() {
       {desktop && <WindowBar desktop={desktop} />}
       <div className="window-content">
         <main className="welcome">
-          <img className="brand" src="/seehow.svg" alt="" />
+          <img className="brand" src={logoUrl} alt="" />
           <h1>SeeHow</h1>
           <p className="intro">A terminal-first engineering workbench.</p>
           <label className="theme-picker">
@@ -41,7 +42,10 @@ export function App() {
               Verify that the interface responds to a local action. No native
               command, network request or agent is involved.
             </p>
-            <Button onClick={() => setChecked((value) => !value)}>
+            <Button
+              variant="primary"
+              onClick={() => setChecked((value) => !value)}
+            >
               {checked ? "Reset check" : "Run UI check"}
             </Button>
             <p className="result" role="status">

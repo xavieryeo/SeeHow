@@ -1,5 +1,18 @@
 import {
-  useEffect,
+  autoUpdate,
+  flip,
+  FloatingPortal,
+  offset,
+  safePolygon,
+  shift,
+  useDismiss,
+  useFloating,
+  useFocus,
+  useHover,
+  useInteractions,
+  useRole,
+} from "@floating-ui/react";
+import {
   useId,
   useRef,
   useState,
@@ -8,10 +21,14 @@ import {
   type ReactNode,
 } from "react";
 
-type ButtonProps = ComponentPropsWithRef<"button"> & { loading?: boolean };
+type ButtonProps = ComponentPropsWithRef<"button"> & {
+  loading?: boolean;
+  variant?: "default" | "primary";
+};
 
 export function Button({
   loading = false,
+  variant = "default",
   disabled,
   type = "button",
   ...props
@@ -19,6 +36,7 @@ export function Button({
   return (
     <button
       type={type}
+      data-variant={variant}
       {...props}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
@@ -88,41 +106,42 @@ export function Switch({
 }
 
 export function Tooltip({ label, text }: { label: string; text: string }) {
-  const id = useId();
-  const [dismissed, setDismissed] = useState(false);
-  const anchor = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    function dismiss(event: KeyboardEvent) {
-      if (
-        event.key === "Escape" &&
-        !dismissed &&
-        anchor.current?.matches(":hover, :focus-within")
-      ) {
-        event.preventDefault();
-        setDismissed(true);
-      }
-    }
-    window.addEventListener("keydown", dismiss);
-    return () => window.removeEventListener("keydown", dismiss);
-  }, [dismissed]);
-
+  const [open, setOpen] = useState(false);
+  const { refs, floatingStyles, context } = useFloating({
+    open,
+    onOpenChange: setOpen,
+    placement: "top",
+    middleware: [offset(4), flip(), shift({ padding: 4 })],
+    whileElementsMounted: autoUpdate,
+  });
+  const hover = useHover(context, { handleClose: safePolygon() });
+  const focus = useFocus(context);
+  const dismiss = useDismiss(context);
+  const role = useRole(context, { role: "tooltip" });
+  const { getReferenceProps, getFloatingProps } = useInteractions([
+    hover,
+    focus,
+    dismiss,
+    role,
+  ]);
   return (
-    <span
-      ref={anchor}
-      className="tooltip-anchor"
-      onMouseEnter={() => setDismissed(false)}
-    >
-      <Button
-        aria-describedby={id}
-        onFocus={() => setDismissed(false)}
-        onClick={() => setDismissed(false)}
-      >
+    <>
+      <Button ref={refs.setReference} {...getReferenceProps()}>
         {label}
       </Button>
-      <span role="tooltip" id={id} className="tooltip" hidden={dismissed}>
-        {text}
-      </span>
-    </span>
+      {open && (
+        <FloatingPortal>
+          <span
+            ref={refs.setFloating}
+            className="tooltip"
+            style={floatingStyles}
+            {...getFloatingProps()}
+          >
+            {text}
+          </span>
+        </FloatingPortal>
+      )}
+    </>
   );
 }
 

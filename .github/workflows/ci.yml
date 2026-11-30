@@ -2,18 +2,22 @@ name: Desktop foundation
 
 on:
   pull_request:
-    paths-ignore:
-      - "docs/**"
-      - "**/*.md"
-      - "LICENSE"
+    paths:
+      - "**"
+      - "!docs/**"
+      - "!**/*.md"
+      - "!licenses/**"
+      - "docs/design/seehow.svg"
   # Test main after every merge. Each PR is tested against the main it started
   # from, so merging several PRs in a row can combine changes no run has seen.
   push:
     branches: [main]
-    paths-ignore:
-      - "docs/**"
-      - "**/*.md"
-      - "LICENSE"
+    paths:
+      - "**"
+      - "!docs/**"
+      - "!**/*.md"
+      - "!licenses/**"
+      - "docs/design/seehow.svg"
   workflow_dispatch:
 
 permissions:

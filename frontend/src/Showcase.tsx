@@ -42,7 +42,9 @@ export function Showcase() {
                     error={showError ? "Enter a workspace name." : undefined}
                   />
                   <div className="control-row">
-                    <Button type="submit">Validate</Button>
+                    <Button variant="primary" type="submit">
+                      Validate
+                    </Button>
                     <IconButton
                       label="Clear workspace name"
                       onClick={() => {
@@ -92,7 +94,7 @@ export function Showcase() {
         <h2 id="preview-dialog-title">Example dialog</h2>
         <p>Press Escape or choose Done to return to the trigger.</p>
         <form method="dialog">
-          <Button type="submit" autoFocus>
+          <Button variant="primary" type="submit" autoFocus>
             Done
           </Button>
         </form>

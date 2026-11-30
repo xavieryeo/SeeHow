@@ -1,10 +1,8 @@
 # SeeHow
 
-<img src="frontend/public/seehow.svg" width="80" height="80" alt="" />
+<img src="docs/design/seehow.svg" width="80" height="80" alt="" />
 
 The desktop app shows a React welcome screen inside a native Tauri window. React code lives in `frontend/src/`, React tests in `frontend/tests/`, and the native host in `src-tauri/`. The top-level `tests/` directory holds checks that read the desktop project or launch the built app.
-
-For the logo artwork and desktop icon export instructions, see the [product logo guide](docs/design/product-logo.md).
 
 ## Set up on Ubuntu 26.04 LTS
 
@@ -73,11 +71,11 @@ cargo clippy --manifest-path src-tauri/Cargo.toml --locked --all-targets -- -D w
 cargo test --locked --manifest-path src-tauri/Cargo.toml
 ```
 
-**3. Test the built app.** Compile the release executable using the frontend assets from step 1. The smoke test starts a private Mutter Wayland session with XWayland disabled. It checks the custom title bar, drag and double-click, resizing, maximize/restore, minimize/reactivate, keyboard navigation and close. It also checks the startup error for an unavailable Wayland display, rejection of a request to enable system decorations, and the welcome button. It saves `desktop-smoke.png` in the repository root.
+**3. Test the built app.** Compile the release executable using the frontend assets from step 1. The smoke test starts a private Mutter Wayland session with XWayland disabled. It checks the custom title bar, drag and double-click, resizing, maximize/restore, minimize/reactivate, keyboard navigation and close. It also checks the startup error for an unavailable Wayland display, rejection of a request to enable system decorations, and the welcome button. It saves the release screenshots in the repository root, including one for each explicit theme. The same test then opens the Vite development showcase in WebKitGTK and exercises the controls with reduced motion enabled.
 
 ```sh
 cargo build --locked --release --features tauri/custom-protocol --manifest-path src-tauri/Cargo.toml
 /usr/bin/python3 tests/desktop-smoke.py
 ```
 
-Pull requests that change only Markdown files, files under `docs/`, or the root `LICENSE` skip CI. A pull request that also changes code, tests, or configuration runs the checks in the **Desktop / linux-x64** job. A successful run publishes the tested executable and the `desktop-smoke-screenshot` artifact. [CI workflow](.github/workflows/ci.yml)
+Markdown, documentation and licence changes skip CI. The canonical product mark at `docs/design/seehow.svg` is a bundled app asset and triggers CI. A pull request that also changes code, tests, or configuration runs the checks in the **Desktop / linux-x64** job. A successful run publishes the tested executable and the `desktop-smoke-screenshot` artifact. [CI workflow](.github/workflows/ci.yml)

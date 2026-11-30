@@ -1,15 +1,18 @@
-"""Exercise the release executable on a private native Wayland display."""
+"""Exercise the release app and the development controls on a private Wayland display."""
 import os
 import subprocess
 import sys
 import tempfile
 import time
 from pathlib import Path
+from urllib.error import URLError
+from urllib.request import urlopen
 
 import dbus
 from selenium import webdriver
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.common.options import ArgOptions
 from selenium.webdriver.support import expected_conditions as conditions
 from selenium.webdriver.support.ui import Select, WebDriverWait
@@ -225,6 +228,14 @@ def check_window(driver, seat, process):
     wait.until(lambda d: d.switch_to.active_element.text == "About SeeHow")
     keys(28)
     wait.until(conditions.visibility_of_element_located((By.CSS_SELECTOR, "dialog[open]")))
+    # The favicon and both product images must resolve inside the packaged app.
+    wait.until(lambda d: d.execute_script("""
+      const images = [...document.querySelectorAll("img.brand")];
+      const icon = document.querySelector('link[rel="icon"]').href;
+      return images.length === 2 && images.every(img =>
+        img.complete && img.naturalWidth > 0 && img.currentSrc === icon
+        && new URL(img.currentSrc).protocol === location.protocol);
+    """), "Packaged SeeHow artwork")
     keys(1)  # Escape
     wait.until(lambda d: d.switch_to.active_element.tag_name == "summary")
 
@@ -278,16 +289,100 @@ def test_bundled_app():
         seat.Stop()
 
 
+def check_showcase(driver):
+    wait = WebDriverWait(driver, 10)
+    driver.get("http://127.0.0.1:1420")
+    wait.until(conditions.visibility_of_element_located((By.ID, "showcase-title")))
+    selector = Select(driver.find_element(By.CSS_SELECTOR, ".theme-picker select"))
+    first, second = driver.find_elements(By.CSS_SELECTOR, '[role="tab"]')
+    form = driver.find_element(By.CSS_SELECTOR, ".showcase form")
+    field = form.find_element(By.TAG_NAME, "input")
+    switch = driver.find_element(By.CSS_SELECTOR, '[role="switch"]')
+    for theme in ("light", "dark"):
+        selector.select_by_value(theme)
+        first.click()
+        form.find_element(By.CSS_SELECTOR, '[type="submit"]').click()
+        assert field.get_attribute("aria-invalid") == "true"
+        error = driver.find_element(By.ID, field.get_attribute("aria-describedby"))
+        assert error.is_displayed() and error.text == "Enter a workspace name."
+        switch.send_keys(Keys.SPACE)
+        assert switch.is_selected()
+        switch.send_keys(Keys.SPACE)
+        assert not switch.is_selected()
+        # Check the active indicator, control density and action hierarchy in the rendered UI.
+        assert driver.execute_script("""
+          const [tab, field, form] = arguments;
+          const active = getComputedStyle(tab);
+          const [submit, clear] = form.querySelectorAll('button');
+          return active.borderBottomWidth === '2px'
+            && active.borderBottomColor === active.color
+            && active.backgroundColor === 'rgba(0, 0, 0, 0)'
+            && getComputedStyle(document.body).fontSize === '14px'
+            && [field, submit, clear].every(el => el.offsetHeight === 32)
+            && getComputedStyle(submit).backgroundColor !== getComputedStyle(clear).backgroundColor;
+        """, first, field, form)
+        for element in (first, field, error):
+            assert driver.execute_script(CONTRAST_JS + """
+              return measure(arguments[0], 'color', arguments[0]);
+            """, element) >= TEXT
+        first.send_keys(Keys.ARROW_RIGHT)
+        wait.until(lambda d: d.switch_to.active_element == second)
+        assert second.get_attribute("aria-selected") == "true"
+        help_button = driver.find_element(By.XPATH, "//button[.='Help']")
+        driver.find_element(By.XPATH, "//button[.='Open dialog']").send_keys(Keys.TAB)
+        tip = wait.until(conditions.visibility_of_element_located((By.CSS_SELECTOR, '[role="tooltip"]')))
+        assert help_button.get_attribute("aria-describedby") == tip.get_attribute("id")
+        assert driver.execute_script(CONTRAST_JS + """
+          return measure(arguments[0], 'color', arguments[0]);
+        """, tip) >= TEXT
+        wait.until(lambda d: d.execute_script("""
+          const tip = arguments[0].getBoundingClientRect();
+          const button = arguments[1].getBoundingClientRect();
+          return tip.left >= 0 && tip.right <= innerWidth && tip.top >= 0
+            && tip.bottom <= innerHeight && (tip.bottom <= button.top || tip.top >= button.bottom);
+        """, tip, help_button))
+        help_button.send_keys(Keys.ESCAPE)
+        wait.until(conditions.invisibility_of_element_located((By.CSS_SELECTOR, '[role="tooltip"]')))
+        assert driver.switch_to.active_element == help_button
+        assert driver.execute_script("""
+          return matchMedia('(prefers-reduced-motion: reduce)').matches &&
+            getComputedStyle(arguments[0]).transitionDuration === '0s';
+        """, help_button), "Reduced motion must remove the button transition"
+
+
+def test_development_controls():
+    # Use WebKitGTK's MiniBrowser for the Vite-only showcase; the release binary omits it.
+    with subprocess.Popen(["node", "node_modules/vite/bin/vite.js", "frontend"]) as server:
+        try:
+            def vite_ready(_):
+                if server.poll() is not None:
+                    raise RuntimeError("Vite exited before serving the showcase")
+                try:
+                    with urlopen("http://127.0.0.1:1420", timeout=1) as page:
+                        return page.status == 200
+                except URLError:
+                    return False
+
+            WebDriverWait(server, 15).until(vite_ready)
+            subprocess.run(["gsettings", "set", "org.gnome.desktop.interface",
+                            "enable-animations", "false"], check=True)
+            with webdriver.WebKitGTK(service=Service("/usr/bin/WebKitWebDriver")) as driver:
+                check_showcase(driver)
+        finally:
+            server.terminate()
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["--check-window"]:
         test_bundled_app()
+        test_development_controls()
     else:
         # Mutter launches the check once its virtual monitor is ready and forwards failure.
         with tempfile.TemporaryDirectory() as runtime:
             env = os.environ.copy()
             for name in ("DISPLAY", "WAYLAND_DISPLAY", "WAYLAND_SOCKET", "GDK_BACKEND"):
                 env.pop(name, None)
-            env.update(XDG_RUNTIME_DIR=runtime, GSETTINGS_BACKEND="memory",
+            env.update(XDG_RUNTIME_DIR=runtime, XDG_CONFIG_HOME=runtime, GSETTINGS_BACKEND="keyfile",
                        LIBGL_ALWAYS_SOFTWARE="1", TAURI_WEBVIEW_AUTOMATION="true")
             subprocess.run(["dbus-run-session", "--", "mutter", "--headless", "--no-x11",
                             "--virtual-monitor", "x".join(map(str, MONITOR)),
