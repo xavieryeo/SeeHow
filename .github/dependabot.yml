@@ -17,7 +17,9 @@ updates:
           - "patch"
 
   - package-ecosystem: "cargo"
-    directory: "/src-tauri"
+    directories:
+      - "/src-tauri"
+      - "/crates/seehow-pty"
     schedule:
       interval: "weekly"
     groups:
