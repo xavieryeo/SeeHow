@@ -5,6 +5,7 @@ node_modules/
 /coverage/
 /frontend/coverage/
 /src-tauri/target/
+/crates/seehow-pty/target/
 /src-tauri/gen/schemas/
 *.local
 .env

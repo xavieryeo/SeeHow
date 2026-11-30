@@ -43,6 +43,14 @@ sudo apt-get install -y webkitgtk-webdriver python3-selenium python3-dbus procps
 - To work on the app, run `pnpm run desktop:dev` from a Wayland desktop session. It opens the native window and reloads the frontend as you edit.
 - To build a release executable, run `pnpm run desktop:build`. It builds the frontend and writes the desktop executable to `src-tauri/target/release/seehow`.
 
+## Run the headless terminal proof
+
+On Ubuntu 26.04 LTS x86-64, run the following command from the repository root with the pinned Rust toolchain. The tests start real Bash sessions, exchange bytes, resize a terminal, interrupt a foreground job and verify exit and cleanup. They run independently of the desktop build and require no display. [PTY decision and test evidence](docs/architecture/adr/ADR-018-native-pty.md)
+
+```sh
+cargo test --locked --manifest-path crates/seehow-pty/Cargo.toml
+```
+
 ## Window controls on Wayland
 
 The desktop app always uses its custom title bar. Drag the title in the center to move the window. Double-click it or use the square button to maximize or restore. The adjacent buttons minimize and close. The Menu contains About and Quit. Browser preview uses the browser’s own window controls.

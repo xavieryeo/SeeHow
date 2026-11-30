@@ -13,7 +13,7 @@ Related: [ADR-016: terminal-first direction (#233)](https://github.com/xavieryeo
 | Desktop host | **Tauri** | Selected ([ADR-001](adr/ADR-001-desktop-shell.md)) | WebKitGTK on Ubuntu 26.04 LTS, Rust integration and explicit IPC/capability configuration |
 | Frontend build | **Vite** | Selected | In use since DEV-001 for the development server and production WebView bundle |
 | Terminal emulation | xterm.js is a candidate, not preselected | **Open:** [ADR-017 (#234)](https://github.com/xavieryeo/SeeHow/issues/234) | Chosen on conformance, Unicode/IME, performance, accessibility and escape-sequence safety evidence |
-| PTY and sessions | **Native Linux PTY managed from Rust** | **Open:** [ADR-003 (#157)](https://github.com/xavieryeo/SeeHow/issues/157), [ADR-018 (#235)](https://github.com/xavieryeo/SeeHow/issues/235) | Keeps process lifecycle and authority out of the WebView |
+| PTY and sessions | **Native Linux PTY managed from Rust** | Local PTY selected in [ADR-018](adr/ADR-018-native-pty.md). Process topology remains open in [ADR-003 (#157)](https://github.com/xavieryeo/SeeHow/issues/157). | Keeps process lifecycle and authority out of the WebView |
 | Core runtime | **Rust** | Selected | Ownership-based memory safety, controlled concurrency, OS-facing integration and standalone/headless operation |
 | TUI client | **Ink** | **Optional, deferred** | React rendering for a possible future Node.js TUI client, **not** for the windowed interface or its terminal emulator |
 | CLI, automation and CI | Headless runtime protocol; simple client first | Required | The terminal execution core must function without a desktop window ([AC-11, #202](https://github.com/xavieryeo/SeeHow/issues/202)) |
