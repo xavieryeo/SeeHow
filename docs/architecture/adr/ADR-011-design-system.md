@@ -10,7 +10,7 @@ The theme dropdown uses a native select. The title bar reuses its disclosure and
 
 The [Ant Design visual guide](../../design/design.md) sets the type scale, control dimensions, button hierarchy and tab indicator. Static CSS implements these rules under the desktop content policy. Floating UI React (MIT) positions the supplementary tooltip, handles hover and keyboard dismissal, and adjusts placement at viewport edges. Adding the full Ant Design component package would also supply these controls and require integrating its theme and style delivery with the WebView. The native select, dialog and disclosure already supply the platform interactions this increment needs.
 
-The welcome screen, About dialog and favicon import the same [SeeHow SVG](../../design/seehow.svg). Vite emits it as a local asset so the production image policy can load it.
+The welcome screen, About dialog and favicon share the same [SeeHow SVG](../../design/seehow.svg). A link in Vite’s public directory serves the artwork in development and copies it into the release so the production image policy can load it.
 
 ## Accent
 

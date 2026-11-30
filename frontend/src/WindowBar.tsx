@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Window as TauriWindow } from "@tauri-apps/api/window";
 
-import logoUrl from "../../docs/design/seehow.svg?no-inline";
 import { Button, IconButton } from "./controls";
 
 type DesktopWindow = Pick<
@@ -206,7 +205,7 @@ export function WindowBar({ desktop }: { desktop: DesktopWindow }) {
         aria-labelledby="about-heading"
         onClose={() => menuButton.current?.focus()}
       >
-        <img className="brand" src={logoUrl} alt="" />
+        <img className="brand" src="/seehow.svg" alt="" />
         <h2 id="about-heading">About SeeHow</h2>
         <p>A local, terminal-first engineering workbench.</p>
         <form method="dialog">

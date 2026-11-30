@@ -2,7 +2,6 @@ import { useState } from "react";
 
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { isTauri } from "@tauri-apps/api/core";
-import logoUrl from "../../docs/design/seehow.svg?no-inline";
 import { Button } from "./controls";
 import { Showcase } from "./Showcase";
 import { themes, useTheme, type Theme } from "./theme";
@@ -20,7 +19,7 @@ export function App() {
       {desktop && <WindowBar desktop={desktop} />}
       <div className="window-content">
         <main className="welcome">
-          <img className="brand" src={logoUrl} alt="" />
+          <img className="brand" src="/seehow.svg" alt="" />
           <h1>SeeHow</h1>
           <p className="intro">A terminal-first engineering workbench.</p>
           <label className="theme-picker">

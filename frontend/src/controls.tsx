@@ -115,7 +115,7 @@ export function Tooltip({ label, text }: { label: string; text: string }) {
     whileElementsMounted: autoUpdate,
   });
   const hover = useHover(context, { handleClose: safePolygon() });
-  const focus = useFocus(context);
+  const focus = useFocus(context, { visibleOnly: false });
   const dismiss = useDismiss(context);
   const role = useRole(context, { role: "tooltip" });
   const { getReferenceProps, getFloatingProps } = useInteractions([

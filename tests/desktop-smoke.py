@@ -37,6 +37,14 @@ def input_session():
     return session
 
 
+def press_keys(seat, *keycodes):
+    # Linux input keycodes sent to Mutter's virtual seat.
+    for code in keycodes:
+        seat.NotifyKeyboardKeycode(code, True)
+    for code in reversed(keycodes):
+        seat.NotifyKeyboardKeycode(code, False)
+
+
 # WCAG 2.2 contrast measured from WebKitGTK's computed colours, so the result
 # describes what the release WebView paints. Backgrounds are blended up the
 # ancestor chain, so a transparent control is measured against what is behind it.
@@ -169,13 +177,6 @@ def check_window(driver, seat, process):
             (By.CSS_SELECTOR, f'[aria-label="{label}"]')
         ))
 
-    def keys(*keycodes):
-        # Linux input keycodes sent to Mutter's virtual seat.
-        for code in keycodes:
-            seat.NotifyKeyboardKeycode(code, True)
-        for code in reversed(keycodes):
-            seat.NotifyKeyboardKeycode(code, False)
-
     def viewport():
         return driver.execute_script("return [innerWidth, innerHeight]")
 
@@ -208,25 +209,25 @@ def check_window(driver, seat, process):
         seat.NotifyPointerButton(272, False)
 
     # Compositor shortcuts change real window state outside the WebView.
-    keys(56, 68)  # Alt+F10
+    press_keys(seat, 56, 68)  # Alt+F10
     control("Restore")
     control("Restore").click()
     control("Maximize")
     width = viewport()[0]
-    keys(56, 66)  # Alt+F8 starts keyboard resize
-    keys(106)  # Right chooses the edge
-    keys(106)
-    keys(28)
+    press_keys(seat, 56, 66)  # Alt+F8 starts keyboard resize
+    press_keys(seat, 106)  # Right chooses the edge
+    press_keys(seat, 106)
+    press_keys(seat, 28)
     wait.until(lambda _: viewport()[0] != width, "Compositor resize did not reach WebKit")
 
-    keys(68)
+    press_keys(seat, 68)
     wait.until(lambda d: d.switch_to.active_element.text == "About SeeHow")
-    keys(15)  # Tab goes straight from About to Quit.
+    press_keys(seat, 15)  # Tab goes straight from About to Quit.
     wait.until(lambda d: d.switch_to.active_element.get_attribute("aria-keyshortcuts") == "Control+Q")
     check_focus_ring(driver)
-    keys(42, 15)  # Shift+Tab
+    press_keys(seat, 42, 15)  # Shift+Tab
     wait.until(lambda d: d.switch_to.active_element.text == "About SeeHow")
-    keys(28)
+    press_keys(seat, 28)
     wait.until(conditions.visibility_of_element_located((By.CSS_SELECTOR, "dialog[open]")))
     # The favicon and both product images must resolve inside the packaged app.
     wait.until(lambda d: d.execute_script("""
@@ -236,7 +237,7 @@ def check_window(driver, seat, process):
         img.complete && img.naturalWidth > 0 && img.currentSrc === icon
         && new URL(img.currentSrc).protocol === location.protocol);
     """), "Packaged SeeHow artwork")
-    keys(1)  # Escape
+    press_keys(seat, 1)  # Escape
     wait.until(lambda d: d.switch_to.active_element.tag_name == "summary")
 
     rejection = driver.execute_async_script("""
@@ -258,10 +259,10 @@ def check_window(driver, seat, process):
 
     control("Minimize").click()
     wait.until(lambda d: not d.execute_script("return document.hasFocus()"), "Window kept focus after minimize")
-    keys(56, 15)  # Alt+Tab selects the single minimized window
+    press_keys(seat, 56, 15)  # Alt+Tab selects the single minimized window
     wait.until(lambda d: d.execute_script("return document.hasFocus()"), "Window did not regain focus")
     driver.execute_script("arguments[0].focus()", control("Close window"))
-    keys(57)  # Space activates the focused close button
+    press_keys(seat, 57)  # Space activates the focused close button
     wait.until(lambda _: not process.exists(), "Close left the application running")
 
 
@@ -289,11 +290,16 @@ def test_bundled_app():
         seat.Stop()
 
 
-def check_showcase(driver):
+def check_showcase(driver, seat):
     wait = WebDriverWait(driver, 10)
     driver.get("http://127.0.0.1:1420")
     wait.until(conditions.visibility_of_element_located((By.ID, "showcase-title")))
     selector = Select(driver.find_element(By.CSS_SELECTOR, ".theme-picker select"))
+    wait.until(lambda d: d.execute_script("""
+      const img = document.querySelector('img.brand');
+      return img.complete && img.naturalWidth > 0 &&
+        img.currentSrc === document.querySelector('link[rel="icon"]').href;
+    """), "Development logo and favicon")
     first, second = driver.find_elements(By.CSS_SELECTOR, '[role="tab"]')
     form = driver.find_element(By.CSS_SELECTOR, ".showcase form")
     field = form.find_element(By.TAG_NAME, "input")
@@ -329,7 +335,10 @@ def check_showcase(driver):
         wait.until(lambda d: d.switch_to.active_element == second)
         assert second.get_attribute("aria-selected") == "true"
         help_button = driver.find_element(By.XPATH, "//button[.='Help']")
-        driver.find_element(By.XPATH, "//button[.='Open dialog']").send_keys(Keys.TAB)
+        opener = driver.find_element(By.XPATH, "//button[.='Open dialog']")
+        driver.execute_script("arguments[0].focus()", opener)
+        press_keys(seat, 15)  # Tab from Open dialog to Help.
+        wait.until(lambda d: d.switch_to.active_element == help_button, "Tab did not focus Help")
         tip = wait.until(conditions.visibility_of_element_located((By.CSS_SELECTOR, '[role="tooltip"]')))
         assert help_button.get_attribute("aria-describedby") == tip.get_attribute("id")
         assert driver.execute_script(CONTRAST_JS + """
@@ -341,7 +350,7 @@ def check_showcase(driver):
           return tip.left >= 0 && tip.right <= innerWidth && tip.top >= 0
             && tip.bottom <= innerHeight && (tip.bottom <= button.top || tip.top >= button.bottom);
         """, tip, help_button))
-        help_button.send_keys(Keys.ESCAPE)
+        press_keys(seat, 1)  # Escape dismisses the focused tooltip.
         wait.until(conditions.invisibility_of_element_located((By.CSS_SELECTOR, '[role="tooltip"]')))
         assert driver.switch_to.active_element == help_button
         assert driver.execute_script("""
@@ -366,8 +375,12 @@ def test_development_controls():
             WebDriverWait(server, 15).until(vite_ready)
             subprocess.run(["gsettings", "set", "org.gnome.desktop.interface",
                             "enable-animations", "false"], check=True)
-            with webdriver.WebKitGTK(service=Service("/usr/bin/WebKitWebDriver")) as driver:
-                check_showcase(driver)
+            seat = input_session()
+            try:
+                with webdriver.WebKitGTK(service=Service("/usr/bin/WebKitWebDriver")) as driver:
+                    check_showcase(driver, seat)
+            finally:
+                seat.Stop()
         finally:
             server.terminate()
 
