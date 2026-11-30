@@ -6,7 +6,8 @@ import {
   Tabs,
   TextField,
   Tooltip,
-} from "./controls";
+} from "../src/controls";
+import { ThemePicker } from "../src/ThemePicker";
 
 export function Showcase() {
   const [name, setName] = useState("");
@@ -17,7 +18,8 @@ export function Showcase() {
 
   return (
     <section className="check showcase" aria-labelledby="showcase-title">
-      <h2 id="showcase-title">Component showcase</h2>
+      <h1 id="showcase-title">Component showcase</h1>
+      <ThemePicker />
       <Tabs
         label="Component examples"
         items={[
@@ -26,7 +28,7 @@ export function Showcase() {
             content: (
               <>
                 <form
-                  className="showcase-controls"
+                  className="control-stack"
                   onSubmit={(event) => {
                     event.preventDefault();
                     setShowError(!name.trim());
