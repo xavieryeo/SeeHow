@@ -2,6 +2,9 @@ import { useState } from "react";
 
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { isTauri } from "@tauri-apps/api/core";
+import { Button } from "./controls";
+import { Showcase } from "./Showcase";
+import { themes, useTheme, type Theme } from "./theme";
 import { WindowBar } from "./WindowBar";
 
 const desktop = isTauri() ? getCurrentWindow() : null;
@@ -9,30 +12,46 @@ const desktop = isTauri() ? getCurrentWindow() : null;
 export function App() {
   const [checked, setChecked] = useState(false);
 
+  const [theme, setTheme] = useTheme();
+
   return (
     <div className={desktop ? "desktop-shell" : undefined}>
       {desktop && <WindowBar desktop={desktop} />}
       <div className="window-content">
         <main className="welcome">
           <img className="brand" src="/seehow.svg" alt="" />
-          <p className="eyebrow">DEV-001 / DESKTOP FOUNDATION</p>
           <h1>SeeHow</h1>
-          <p className="intro">
-            A workbench for developing, inspecting and securing AI agents.
-          </p>
+          <p className="intro">A terminal-first engineering workbench.</p>
+          <label className="theme-picker">
+            Theme
+            <select
+              value={theme}
+              onChange={(event) => setTheme(event.target.value as Theme)}
+            >
+              {themes.map((option) => (
+                <option key={option} value={option}>
+                  {option[0].toUpperCase() + option.slice(1)}
+                </option>
+              ))}
+            </select>
+          </label>
           <section className="check" aria-labelledby="check-title">
             <h2 id="check-title">First interaction</h2>
             <p>
               Verify that the interface responds to a local action. No native
               command, network request or agent is involved.
             </p>
-            <button type="button" onClick={() => setChecked((value) => !value)}>
+            <Button
+              variant="primary"
+              onClick={() => setChecked((value) => !value)}
+            >
               {checked ? "Reset check" : "Run UI check"}
-            </button>
+            </Button>
             <p className="result" role="status">
               {checked ? "UI interaction confirmed." : "Ready to test."}
             </p>
           </section>
+          {import.meta.env.DEV && <Showcase />}
           <footer>Local prototype · Agent execution not implemented</footer>
         </main>
       </div>

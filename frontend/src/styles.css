@@ -1,10 +1,70 @@
 :root {
-  font-family: system-ui, sans-serif;
-  color: #e8edf5;
-  background: #11151c;
-  line-height: 1.55;
+  --font-ui: system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+  --text-small: 0.75rem;
+  --text-body: 0.875rem;
+  --text-title: 1rem;
+  --text-heading: 1.875rem;
+  --control-height: 2rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --radius-control: 6px;
+  --radius-tooltip: 4px;
+  --radius-panel: 8px;
+  --border-width: 1px;
+  --elevation-overlay: 0 4px 16px #0005;
+  --duration-interaction: 100ms;
+  --scrim: rgb(0 0 0 / 45%);
+  --tooltip-surface: #262626;
+  --tooltip-text: #fff;
+  --canvas: #f4f6fb;
+  --surface: #fff;
+  --raised: #e7edf7;
+  --text: #192438;
+  --muted: #43536c;
+  --border: #677b96;
+  --accent: #fa8072;
+  --on-accent: #2b1410;
+  --accent-hover: #ff998e;
+  --accent-active: #ed7062;
+  --accent-strong: #b8473b;
+  --focus: #674319;
+  --error: #9c263f;
+  --on-error: #fff;
+  color-scheme: light;
+  font-family: var(--font-ui);
+  color: var(--text);
+  background: var(--canvas);
+  line-height: 1.57143;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #11151c;
+  --surface: #1a202b;
+  --raised: #283345;
+  --text: #e8edf5;
+  --muted: #b6c1d2;
+  --border: #8192ad;
+  --accent: #fa8072;
+  --on-accent: #2b1410;
+  --accent-hover: #ff998e;
+  --accent-active: #ed7062;
+  --accent-strong: #fa8072;
+  --focus: #f0c980;
+  --error: #ff79c6;
+  --on-error: #33091f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-interaction: 0ms;
+  }
 }
 
 * {
@@ -13,12 +73,13 @@
 
 body {
   margin: 0;
+  font-size: var(--text-body);
 }
 
 .welcome {
   width: min(100% - 3rem, 38rem);
   margin-inline: auto;
-  padding-block: clamp(2rem, 9vh, 5rem);
+  padding-block: var(--space-xl);
 }
 
 .brand {
@@ -27,62 +88,71 @@ body {
   height: auto;
 }
 
-.eyebrow {
-  margin-block: 1.75rem 0.5rem;
-  color: #9baac0;
-  font-size: 0.75rem;
-  font-weight: 650;
-  letter-spacing: 0.1em;
-}
-
 h1 {
   margin: 0;
-  font-size: clamp(2rem, 5vw, 3rem);
-  line-height: 1.1;
-  letter-spacing: -0.04em;
+  font-size: var(--text-heading);
+  line-height: 1.2667;
+  font-weight: 600;
 }
 
 .intro {
   max-width: 32rem;
-  color: #b6c1d2;
-  font-size: 1.1rem;
+  color: var(--muted);
+  font-size: var(--text-title);
 }
 
 .check {
-  margin-block: 2rem;
-  padding: 1.5rem;
-  border: 1px solid #364253;
-  border-radius: 0.75rem;
-  background: #1a202b;
+  margin-block: var(--space-xl);
+  padding: var(--space-lg);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
 }
 
 h2 {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--text-title);
+  font-weight: 600;
 }
 
 .check p {
-  color: #b6c1d2;
+  color: var(--muted);
 }
 
 button {
-  border: 1px solid transparent;
-  border-radius: 0.4rem;
-  padding: 0.65rem 1rem;
+  min-block-size: var(--control-height);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
+  padding: 0 var(--space-md);
   font: inherit;
-  font-weight: 650;
-  color: #152032;
-  background: #a8c7ff;
+  color: var(--text);
+  background: var(--surface);
   cursor: pointer;
+  transition: background-color var(--duration-interaction) ease-in-out;
 }
 
-button:hover {
-  background: #c0d6ff;
+button:where(:enabled:hover, :enabled:active) {
+  border-color: var(--accent-strong);
+  color: var(--accent-strong);
 }
 
-button:focus-visible {
-  outline: 3px solid #f0c980;
-  outline-offset: 3px;
+button[data-variant="primary"]:enabled {
+  border-color: var(--accent-strong);
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+button[data-variant="primary"]:enabled:hover {
+  background: var(--accent-hover);
+}
+
+button[data-variant="primary"]:enabled:active {
+  background: var(--accent-active);
+}
+
+:where(button, input, select, [role="tabpanel"]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .result {
@@ -91,8 +161,8 @@ button:focus-visible {
 }
 
 footer {
-  font-size: 0.8rem;
-  color: #9baac0;
+  font-size: var(--text-small);
+  color: var(--muted);
 }
 
 .desktop-shell {
@@ -113,37 +183,46 @@ footer {
   align-items: stretch;
   position: relative;
   z-index: 1;
-  background: #1a202b;
-  border-bottom: 1px solid #364253;
+  background: var(--surface);
+  border-bottom: var(--border-width) solid var(--border);
   user-select: none;
 }
 .window-title {
   flex: 1;
   align-content: center;
   text-align: center;
-  font-size: 0.85rem;
+  font-size: var(--text-small);
 }
 .window-buttons {
   display: flex;
 }
 .window-bar button,
 .app-menu summary {
-  color: #e8edf5;
+  color: var(--text);
   background: transparent;
   border-radius: 0;
   cursor: pointer;
-  padding: 0.45rem 0.9rem;
+  border-color: transparent;
+  min-block-size: var(--control-height);
+  padding: var(--space-xs) var(--space-md);
 }
 .window-bar button:hover,
-.app-menu summary:hover {
-  background: #364253;
+.app-menu summary:hover,
+.app-menu[open] > summary {
+  background: var(--raised);
 }
 .window-buttons button:last-child:hover {
-  background: #a33146;
+  background: var(--error);
+  color: var(--on-error);
 }
-.window-bar :is(button, summary):focus-visible {
-  outline: 2px solid #f0c980;
+.window-bar button:focus-visible {
+  outline: 2px solid var(--focus);
   outline-offset: -3px;
+}
+.app-menu summary:focus-visible {
+  outline: none;
+  text-decoration: underline var(--focus) 2px;
+  text-underline-offset: var(--space-xs);
 }
 .app-menu {
   position: relative;
@@ -151,30 +230,175 @@ footer {
 .menu-items {
   display: grid;
   position: absolute;
-  left: 0.25rem;
+  left: var(--space-xs);
   min-width: 13rem;
-  background: #222a37;
-  border: 1px solid #596d8c;
-  box-shadow: 0 4px 16px #0005;
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  box-shadow: var(--elevation-overlay);
 }
 .menu-items button {
   text-align: left;
 }
 .menu-items kbd {
+  font-family: var(--font-mono);
   float: right;
-  color: #b6c1d2;
+  color: var(--muted);
 }
 .window-message {
-  margin: 0.5rem 1rem;
+  margin: var(--space-sm) var(--space-md);
 }
 dialog {
   max-width: min(24rem, 90vw);
-  color: #e8edf5;
-  background: #1a202b;
-  border: 1px solid #596d8c;
-  border-radius: 0.75rem;
-  padding: 1.5rem;
+  color: var(--text);
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-panel);
+  padding: calc(var(--space-md) + var(--space-xs)) var(--space-lg);
+  box-shadow: var(--elevation-overlay);
 }
 dialog::backdrop {
-  background: #0008;
+  background: var(--scrim);
+}
+
+button:disabled {
+  background: var(--raised);
+  color: var(--muted);
+  cursor: default;
+}
+
+.icon-button {
+  min-inline-size: var(--control-height);
+  padding-inline: var(--space-sm);
+}
+
+.theme-picker,
+.switch,
+.control-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+input[type="text"],
+select {
+  max-inline-size: 100%;
+  min-block-size: var(--control-height);
+  padding: 0 var(--space-sm);
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-control);
+}
+
+.switch input {
+  appearance: none;
+  display: inline-grid;
+  align-items: center;
+  flex: none;
+  inline-size: 2.75rem;
+  block-size: 1.5rem;
+  margin: 0;
+  padding-inline: var(--space-xs);
+  border: var(--border-width) solid var(--border);
+  border-radius: 1rem;
+  color: var(--muted);
+  background: var(--raised);
+  cursor: pointer;
+}
+
+.switch input::before {
+  content: "";
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.switch input:checked {
+  border-color: var(--accent-strong);
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+.switch input:checked::before {
+  justify-self: end;
+}
+
+.switch input:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+@media (forced-colors: active) {
+  .switch input {
+    forced-color-adjust: none;
+    color: ButtonText;
+    background: ButtonFace;
+    border-color: ButtonText;
+  }
+
+  .switch input:checked {
+    color: HighlightText;
+    background: Highlight;
+    border-color: Highlight;
+  }
+
+  .switch input:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+.field,
+.showcase-controls {
+  display: grid;
+  gap: var(--space-sm);
+  margin-block-end: var(--space-md);
+}
+
+.field-error {
+  color: var(--error);
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-block: var(--space-md);
+  border-bottom: var(--border-width) solid var(--border);
+}
+
+.tab-list button {
+  padding: 0 var(--space-sm);
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+}
+
+.tab-list button:hover,
+.tab-list button[aria-selected="true"] {
+  color: var(--accent-strong);
+}
+
+.tab-list button[aria-selected="true"] {
+  border-bottom-color: currentColor;
+}
+
+.tooltip {
+  z-index: 2;
+  width: max-content;
+  max-width: min(16rem, calc(100vw - 8px));
+  color: var(--tooltip-text);
+  background: var(--tooltip-surface);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-tooltip);
+  box-shadow: var(--elevation-overlay);
+  overflow-wrap: anywhere;
 }
