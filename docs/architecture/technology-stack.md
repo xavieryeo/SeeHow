@@ -17,7 +17,7 @@ Related: [ADR-016: terminal-first direction (#233)](https://github.com/xavieryeo
 | Core runtime | **Rust** | Selected | Ownership-based memory safety, controlled concurrency, OS-facing integration and standalone/headless operation |
 | TUI client | **Ink** | **Optional, deferred** | React rendering for a possible future Node.js TUI client, **not** for the windowed interface or its terminal emulator |
 | CLI, automation and CI | Headless runtime protocol; simple client first | Required | The terminal execution core must function without a desktop window ([AC-11, #202](https://github.com/xavieryeo/SeeHow/issues/202)) |
-| Execution isolation | Independent trusted broker for restricted and agent sessions; nono preferred initially | Architecture selected; implementation in M4 | The desktop shell, terminal output and agents must never be security authorities |
+| Execution isolation | Independent trusted broker for restricted and agent sessions; nono preferred initially | Architecture selected; implementation in M5 | The desktop shell, terminal output and agents must never be security authorities |
 
 **Important:** React and Ink are not competing frontend languages. React is the UI model; React DOM renders the **desktop WebView**, while Ink renders a **TUI** inside another terminal. Neither is the workbench's terminal emulator, which ADR-017 selects. Choosing React for the desktop does *not* imply that Ink belongs in the roadmap, or that browser components can be reused directly in Ink.
 

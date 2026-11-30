@@ -4,8 +4,6 @@
 
 The desktop app shows a React welcome screen inside a native Tauri window. React code lives in `frontend/src/`, React tests in `frontend/tests/`, and the native host in `src-tauri/`. The top-level `tests/` directory holds checks that read the desktop project or launch the built app.
 
-For the logo artwork and desktop icon export instructions, see the [product logo guide](docs/design/product-logo.md).
-
 ## Set up on Ubuntu 26.04 LTS
 
 Ubuntu 26.04 LTS (x86-64) is the project’s only target platform for development, builds, testing and packaging. The desktop app requires a native Wayland session. GNOME on Wayland is the reference desktop. X11 and XWayland are unsupported. Run these commands from the repository root on that platform. [Platform decision](docs/architecture/adr/ADR-014-platform-support.md)
