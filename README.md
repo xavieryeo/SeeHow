@@ -4,7 +4,7 @@
 
 The desktop app shows a React welcome screen inside a native Tauri window. React code lives in `frontend/src/`, React tests in `frontend/tests/`, and the native host in `src-tauri/`. The top-level `tests/` directory holds checks that read the desktop project or launch the built app.
 
-For logo artwork and desktop icon exports, see the [SeeHow logo guide](docs/design/product-logo.md). The repository also includes offline Ant Design references for [visual design](docs/design/ant-design/design.md), [component APIs and examples](docs/design/ant-design/llms-full.txt), and [component styling hooks](docs/design/ant-design/llms-semantic.md).
+For logo artwork and desktop icon exports, see the [SeeHow logo guide](docs/design/product-logo.md). The repository also includes offline Ant Design references for [visual design](docs/design/design.md), [component APIs and examples](docs/design/llms-full.txt), and [component styling hooks](docs/design/llms-semantic.md).
 
 ## Set up on Ubuntu 26.04 LTS
 
