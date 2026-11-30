@@ -7,7 +7,7 @@ Related: [ADR-016: terminal-first direction (#233)](https://github.com/xavieryeo
 
 | Concern | Decision | Status | Main reason |
 |---|---|---|---|
-| Product interface | **Windowed desktop application, terminal-first** | Selected | Native terminal sessions alongside command records, inspectors, change review and security status |
+| Product interface | **Windowed desktop application, terminal-first** | Selected ([ADR-011](adr/ADR-011-design-system.md)) | Native terminal sessions alongside command records, inspectors, change review and security status |
 | Frontend language | **TypeScript** | Selected | Typed application contracts, rapid UI iteration and mature desktop-web tooling |
 | Desktop UI | **React** | Selected | Composable stateful interfaces and broad editor, terminal, docking and visualisation ecosystem |
 | Desktop host | **Tauri** | Selected ([ADR-001](adr/ADR-001-desktop-shell.md)) | WebKitGTK on Ubuntu 26.04 LTS, Rust integration and explicit IPC/capability configuration |
