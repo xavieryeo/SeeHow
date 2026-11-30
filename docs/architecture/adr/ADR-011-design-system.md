@@ -40,6 +40,8 @@ Run `pnpm run check` for the component and security regression tests and `pnpm r
 - The release smoke test checks the packaged artwork, title-bar keyboard focus, dialog dismissal and focus restoration. In Light and Dark it measures visible text contrast (4.5:1 minimum), the selector border and keyboard focus outline (3:1 minimum), checks the repaint, and saves screenshots to the CI artifact `desktop-smoke-screenshot`.
 - The development showcase runs in WebKitGTK MiniBrowser on the same Wayland display. It checks field validation, the switch, keyboard tab selection, the selected underline, button sizing and hierarchy, tooltip placement and Escape dismissal, and the system reduced-motion preference.
 
+The Ubuntu run measured a minimum text contrast of 6.94:1 in both themes, a selector border contrast of 4.00:1 in Light and 5.79:1 in Dark, and a 2 px keyboard outline at 8.77:1. [Desktop CI run](https://github.com/xavieryeo/SeeHow/actions/runs/46385870298) · [Light screenshot](../evidence/dev-003-light.png) · [Dark screenshot](../evidence/dev-003-dark.png)
+
 ### Review questions
 
 1. Do these semantic color roles cover the title bar, welcome screen and controls without per-theme component overrides?
